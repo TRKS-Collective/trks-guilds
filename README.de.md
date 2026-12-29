@@ -1,0 +1,196 @@
+<p align="center">
+  <a href="https://github.com/TRKS-Collective"><img src="docs/banner.png" width="600" alt="TRKS Collective"></a>
+</p>
+
+<h1 align="center">TRKS Guilds</h1>
+
+<p align="center">Gilden für deinen Vintage-Story-Server: eigene Ränge,<br>Gilden-Homes, Allianzen und Farben, in einem Fenster.</p>
+
+<p align="center">
+  <a href="https://github.com/TRKS-Collective/trks-guilds/releases"><img src="https://img.shields.io/github/v/release/TRKS-Collective/trks-essentials?include_prereleases&amp;label=Version&amp;color=f08c00&amp;style=for-the-badge&amp;labelColor=2b3040&amp;logo=data:image/svg%2Bxml;base64,PHN2ZyBmaWxsPSJ3aGl0ZSIgdmlld0JveD0iMCAwIDI0IDI0IiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTAuOTA0MiAyLjEwMDI1TDIwLjgwMzcgMy41MTQ0NkwyMi4yMTc5IDEzLjQxNEwxMy4wMjU1IDIyLjYwNjNDMTIuNjM1IDIyLjk5NjkgMTIuMDAxOSAyMi45OTY5IDExLjYxMTMgMjIuNjA2M0wxLjcxMTg0IDEyLjcwNjlDMS4zMjEzMSAxMi4zMTYzIDEuMzIxMzEgMTEuNjgzMiAxLjcxMTg0IDExLjI5MjZMMTAuOTA0MiAyLjEwMDI1Wk0xMS42MTEzIDQuMjIxNTdMMy44MzMxNiAxMS45OTk3TDEyLjMxODQgMjAuNDg1TDIwLjA5NjYgMTIuNzA2OUwxOS4wMzYgNS4yODIyM0wxMS42MTEzIDQuMjIxNTdaTTEzLjczMjcgMTAuNTg1NUMxMi45NTE2IDkuODA0NDggMTIuOTUxNiA4LjUzODE1IDEzLjczMjcgNy43NTcxQzE0LjUxMzcgNi45NzYwNiAxNS43OCA2Ljk3NjA2IDE2LjU2MTEgNy43NTcxQzE3LjM0MjEgOC41MzgxNSAxNy4zNDIxIDkuODA0NDggMTYuNTYxMSAxMC41ODU1QzE1Ljc4IDExLjM2NjYgMTQuNTEzNyAxMS4zNjY2IDEzLjczMjcgMTAuNTg1NVoiLz48L3N2Zz4%3D" alt="Version"></a>
+  <a href="https://github.com/TRKS-Collective/trks-guilds/releases"><img src="https://img.shields.io/github/downloads/TRKS-Collective/trks-guilds/total?label=Downloads&amp;color=0ea5d9&amp;style=for-the-badge&amp;labelColor=2b3040&amp;logo=data:image/svg%2Bxml;base64,PHN2ZyBmaWxsPSJ3aGl0ZSIgdmlld0JveD0iMCAwIDI0IDI0IiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTMgMTBIMThMMTIgMTZMNiAxMEgxMVYzSDEzVjEwWk00IDE5SDIwVjEySDIyVjIwQzIyIDIwLjU1MjMgMjEuNTUyMyAyMSAyMSAyMUgzQzIuNDQ3NzIgMjEgMiAyMC41NTIzIDIgMjBWMTJINFYxOVoiLz48L3N2Zz4%3D" alt="Downloads"></a>
+  <a href="https://www.vintagestory.at/"><img src="https://img.shields.io/badge/Vintage_Story-1.23.0--pre.5-8b3ff0?style=for-the-badge&amp;labelColor=2b3040&amp;logo=data:image/svg%2Bxml;base64,PHN2ZyBmaWxsPSJ3aGl0ZSIgdmlld0JveD0iMCAwIDI0IDI0IiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTcgNEMyMC4zMTM3IDQgMjMgNi42ODYyOSAyMyAxMFYxNEMyMyAxNy4zMTM3IDIwLjMxMzcgMjAgMTcgMjBIN0MzLjY4NjI5IDIwIDEgMTcuMzEzNyAxIDE0VjEwQzEgNi42ODYyOSAzLjY4NjI5IDQgNyA0SDE3Wk0xNyA2SDdDNC44NTc4IDYgMy4xMDg5MiA3LjY4Mzk3IDMuMDA0OSA5LjgwMDM2TDMgMTBWMTRDMyAxNi4xNDIyIDQuNjgzOTcgMTcuODkxMSA2LjgwMDM2IDE3Ljk5NTFMNyAxOEgxN0MxOS4xNDIyIDE4IDIwLjg5MTEgMTYuMzE2IDIwLjk5NTEgMTQuMTk5NkwyMSAxNFYxMEMyMSA3Ljg1NzggMTkuMzE2IDYuMTA4OTIgMTcuMTk5NiA2LjAwNDlMMTcgNlpNMTAgOVYxMUgxMlYxM0g5Ljk5OUwxMCAxNUg4TDcuOTk5IDEzSDZWMTFIOFY5SDEwWk0xOCAxM1YxNUgxNlYxM0gxOFpNMTYgOVYxMUgxNFY5SDE2WiIvPjwvc3ZnPg%3D%3D" alt="Vintage Story: 1.23.0-pre.5"></a>
+  <img src="https://img.shields.io/badge/Seite-Server,_beim_Spieler_optional-0ea5d9?style=for-the-badge&amp;labelColor=2b3040&amp;logo=data:image/svg%2Bxml;base64,PHN2ZyBmaWxsPSJ3aGl0ZSIgdmlld0JveD0iMCAwIDI0IDI0IiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNNSAxMUgxOVY1SDVWMTFaTTIxIDRWMjBDMjEgMjAuNTUyMyAyMC41NTIzIDIxIDIwIDIxSDRDMy40NDc3MiAyMSAzIDIwLjU1MjMgMyAyMFY0QzMgMy40NDc3MiAzLjQ0NzcyIDMgNCAzSDIwQzIwLjU1MjMgMyAyMSAzLjQ0NzcyIDIxIDRaTTE5IDEzSDVWMTlIMTlWMTNaTTcgMTVIMTBWMTdIN1YxNVpNNyA3SDEwVjlIN1Y3WiIvPjwvc3ZnPg%3D%3D" alt="Seite: Server, beim Spieler optional">
+  <img src="https://img.shields.io/badge/.NET-10-8b3ff0?style=for-the-badge&amp;labelColor=2b3040&amp;logo=data:image/svg%2Bxml;base64,PHN2ZyBmaWxsPSJ3aGl0ZSIgdmlld0JveD0iMCAwIDI0IDI0IiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMjQgMTJMMTguMzQzMSAxNy42NTY5TDE2LjkyODkgMTYuMjQyNkwyMS4xNzE2IDEyTDE2LjkyODkgNy43NTczNkwxOC4zNDMxIDYuMzQzMTVMMjQgMTJaTTIuODI4NDMgMTJMNy4wNzEwNyAxNi4yNDI2TDUuNjU2ODUgMTcuNjU2OUwwIDEyTDUuNjU2ODUgNi4zNDMxNUw3LjA3MTA3IDcuNzU3MzZMMi44Mjg0MyAxMlpNOS43ODg0NSAyMUg3LjY2MDA5TDE0LjIxMTYgM0gxNi4zMzk5TDkuNzg4NDUgMjFaIi8%2BPC9zdmc%2B" alt=".NET: 10">
+  <a href="https://discord.gg/jAdVBVCfq"><img src="https://img.shields.io/badge/Discord-Komm_dazu-8b3ff0?style=for-the-badge&amp;labelColor=2b3040&amp;logo=discord&amp;logoColor=white" alt="Discord: Komm dazu"></a>
+  <a href="https://github.com/TRKS-Collective"><img src="https://img.shields.io/badge/GitHub-TRKS--Collective-f08c00?style=for-the-badge&amp;labelColor=2b3040&amp;logo=github&amp;logoColor=white" alt="GitHub: TRKS-Collective"></a>
+</p>
+
+<p align="center"><a href="README.md">English</a> | <b>Deutsch</b></p>
+
+## <img src="docs/icons/server.svg" width="24" height="24" align="top" alt=""> Server oder Client?
+
+| Wo | Installieren? | Was es bewirkt |
+| --- | --- | --- |
+| **Server** | **Pflicht** | Ohne die Mod auf dem Server funktioniert nichts. |
+| **Client** (dein eigenes Spiel) | **Freiwillig**, empfohlen | Bringt das Fenster, die Lebensanzeige und farbige Namen dazu. Wer sie nicht hat, kann trotzdem beitreten. |
+| **Einzelspieler** | **Einmal installieren** | Dein Spiel ist zugleich der Server, daher funktioniert alles. |
+
+Was wo funktioniert:
+
+| Funktion | Mod nur auf dem Server | Auch auf dem Client |
+| --- | --- | --- |
+| **Deine Gilde** | `/guild` und `/group` | + Gildenfenster (`Strg+P`) |
+| **Ränge** | Ränge geben mit `/guild rank` | + Ränge anlegen und ihre Rechte festlegen |
+| **Gilden-Homes** | `/guild home`, `/guild sethome`, `/guild delhome` | + im Fenster, auch für Verbündete |
+| **Allianzen und Farben** | Sie gelten für alle | + im Fenster anfragen, zustimmen und wählen |
+| **Auf dem Bildschirm** | Nichts | + Lebensanzeige, farbige Namen |
+| **Admins** | `/op-guild`, `/reload guilds` | Nichts weiter nötig |
+| **Chat** | `/help guilds` | + `.guild` geht wie `/guild` |
+
+Ist die Mod nur auf dem Client, kannst du Servern ohne sie ganz normal beitreten. Das Spiel schaltet sie dort ab.
+
+## <img src="docs/icons/features.svg" width="24" height="24" align="top" alt=""> Funktionen
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3><img src="docs/icons/ranks.svg" width="24" height="24" align="top" alt=""> Eigene Ränge</h3>
+      <p>Lege bis zu zehn Ränge an und bestimme, was jeder darf.</p>
+    </td>
+    <td width="50%" valign="top">
+      <h3><img src="docs/icons/home.svg" width="24" height="24" align="top" alt=""> Gilden-Homes</h3>
+      <p>Bis zu zwei Orte für die ganze Gilde, auf Wunsch auch für eure Verbündeten.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3><img src="docs/icons/alliance.svg" width="24" height="24" align="top" alt=""> Allianzen</h3>
+      <p>Schließt euch mit anderen Gilden zusammen. Beide Seiten müssen zustimmen.</p>
+    </td>
+    <td width="50%" valign="top">
+      <h3><img src="docs/icons/health.svg" width="24" height="24" align="top" alt=""> Leben und Farben</h3>
+      <p>Sieh das Leben deiner Mitglieder am Bildschirmrand und ihre Namen in der Gildenfarbe.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3><img src="docs/icons/guild.svg" width="24" height="24" align="top" alt=""> Passt zum Spiel</h3>
+      <p>Eine Gilde ist eine Gruppe des Spiels, deshalb funktionieren Gruppenchat und Grundstücke wie gewohnt. Ein Knopf macht deine Gruppe zur Gilde.</p>
+    </td>
+    <td width="50%" valign="top">
+      <h3><img src="docs/icons/settings.svg" width="24" height="24" align="top" alt=""> Für Admins</h3>
+      <p><code>/op-guild</code> ändert jede Gilde, <code>/reload guilds</code> liest die Einstellungen ohne Neustart neu ein.</p>
+    </td>
+  </tr>
+</table>
+
+## <img src="docs/icons/install.svg" width="24" height="24" align="top" alt=""> Installieren
+
+1. Die Zip unter [Releases](https://github.com/TRKS-Collective/trks-guilds/releases) herunterladen. **Server:** in den `Mods`-Ordner des Servers legen. **Client, freiwillig:** dieselbe Zip in `VintagestoryData/Mods` deines eigenen Spiels legen. Im Einzelspieler reicht das allein.
+2. Nutzt du TRKS Essentials 0.5.0 oder 0.6.0, aktualisiere es gleichzeitig auf 0.6.1 oder neuer.
+3. Spiel oder Server einmal starten. Dabei entsteht die Datei mit den Einstellungen.
+
+> [!IMPORTANT]
+> **Du kommst von TRKS Essentials?** Bis 0.6.0 waren die Gilden ein Teil davon. Gilden, Ränge, Homes, Allianzen und Einstellungen werden übernommen, du musst nichts tun. Solange noch eine alte Version von TRKS Essentials installiert ist, bleibt TRKS Guilds aus und sagt den Admins Bescheid. Nichts läuft doppelt.
+
+Du brauchst keine andere Mod. Mit [TRKS Essentials](https://github.com/TRKS-Collective/trks-essentials) ergänzt der Chat auch die Gildenbefehle mit `Tab`.
+
+## <img src="docs/icons/guild.svg" width="24" height="24" align="top" alt=""> Gilden
+
+Drück `Strg+P` oder gib `/guild` ein, um das Fenster zu öffnen. Die Taste kannst du in den Steuerungseinstellungen des Spiels ändern. `/party` macht dasselbe.
+
+| Reiter | Was du dort machen kannst |
+|---|---|
+| Mitglieder | Alle sehen, mit Rang, Leben und ob sie online sind. Ränge geben, Mitglieder entfernen, die Leitung übergeben. |
+| Einladungen | Spieler einladen, die online sind. Erhaltene Einladungen annehmen oder ablehnen. |
+| Homes | Bis zu zwei Gilden-Homes setzen und dorthin teleportieren. Auf Wunsch dürfen auch Verbündete sie benutzen. |
+| Allianzen | Andere Gilden anfragen, zustimmen oder eine Allianz beenden. |
+| Ränge | Ränge anlegen, benennen, sortieren und löschen und festlegen, was jeder darf. |
+| Verwalten | Eine Gilde gründen, eine Gruppe zur Gilde machen, sie umbenennen, eine Farbe wählen, sie verlassen oder auflösen. |
+
+**Ränge.** Jede Gilde beginnt mit Offizier, Mitglied und Neuling unter dem Leiter. Du kannst sie ändern oder eigene anlegen, bis zu zehn. Diese Rechte lassen sich je Rang einschalten: Gilden-Homes benutzen, einladen, Mitglieder entfernen, Ränge vergeben, Gilden-Homes setzen, Allianzen schließen, Name und Farbe ändern, Ränge bearbeiten. Jeder kann nur vergeben und ändern, was unter ihm steht und was sein eigener Rang erlaubt. Neue Mitglieder beginnen mit dem untersten Rang. Die Leitung übergeben und die Gilde auflösen kann immer nur der Leiter.
+
+**Auf dem Bildschirm.** Die Namen deiner Gilde und deiner Verbündeten erscheinen in den Gildenfarben. Eine kleine Anzeige am Bildschirmrand zeigt das Leben deiner Mitglieder, bei mehr als acht die nächsten. Unter Verwalten kannst du sie ausblenden.
+
+**Kurze Hinweise.** Im Gilden-Chat steht, wenn ein Mitglied stirbt, einen anderen Rang bekommt oder eine Allianz beginnt oder endet. Jeder kann das für sich ausschalten. Die Meldungen über Beitritt und Verlassen kommen vom Spiel und bleiben immer.
+
+**Gegen ständiges Wechseln.** Du kannst in einer Gilde gleichzeitig sein. Nachdem du eine verlassen oder aufgelöst hast, wartest du 24 Stunden, und innerhalb von sieben Tagen kannst du zwei neue Gilden betreten oder gründen. Wer entfernt wurde, muss nicht warten, für ihn zählt nur die Grenze von zwei. Das alles lässt sich in den Einstellungen ändern.
+
+**Gilden und Gruppen.**
+
+- Eine Gilde ist eine Spielergruppe des Spiels mit diesen Extras. Gruppenchat, Mitglieder auf der Karte, Grundstücke und verstärkte Blöcke funktionieren damit wie gewohnt.
+- Gewöhnliche Gruppen bleiben, wie sie sind, und du kannst sie weiterhin im Fenster verwalten. Ihr Besitzer kann sie mit einem Knopf zur Gilde machen. Das lässt sich nicht zurücknehmen. Wer in dem Moment keiner Gilde beitreten kann, bleibt als Gast im Chat und kann später beitreten.
+- `/group` hält sich bei Gilden an die Ränge. `/group op` geht dort nicht, nimm stattdessen `/guild rank`.
+- Admins können Spieler weiterhin mit `/group addplayer` und `/group removeplayer` in eine Gilde setzen oder herausnehmen. Stufe 3 macht jemanden zum Leiter, zum Beispiel wenn der alte nicht mehr spielt.
+- Ränge anlegen, Allianzen schließen und die Farbe wählen geht nur im Fenster, deshalb sollte mindestens der Leiter die Mod auch bei sich installieren. Alles andere geht auch mit den Befehlen unten und mit `/group`.
+- Namen von Gilden dürfen nur A bis Z, Zahlen und `_` enthalten.
+
+| Befehl | Was er macht |
+|---|---|
+| `/guild` | Öffnet das Fenster. Ohne die Mod bei dir zeigt er die Mitglieder im Chat. |
+| `/guild home {Name}` | Teleportiert dich zu einem Gilden-Home. |
+| `/guild sethome {Name}`, `/guild delhome {Name}` | Setzt oder löscht ein Gilden-Home. |
+| `/guild create {Name}` | Gründet eine Gilde. |
+| `/guild convert` | Macht aus deiner Gruppe eine Gilde. |
+| `/guild join` | Macht dich zum Mitglied, wenn du nur Gast bist. |
+| `/guild rank {Spieler} {Rang}` | Gibt einem Mitglied einen Rang. |
+| `/guild leader {Spieler}` | Übergibt die Leitung, nachdem du es bestätigt hast. |
+| `/guild notices {on\|off}` | Schaltet die kurzen Hinweise ein oder aus. |
+
+**Für Admins.** `/op-guild` ändert jede Gilde, auch aus der Server-Konsole und ohne Mitglied zu sein. Dafür brauchst du das Recht `controlserver`.
+
+| Befehl | Was er macht |
+|---|---|
+| `/op-guild list` | Zeigt alle Gilden mit ihren Leitern und alle gewöhnlichen Gruppen. |
+| `/op-guild convert {Gruppe}` | Macht aus jeder Gruppe eine Gilde, auch wenn der Besitzer offline ist oder warten müsste. |
+| `/op-guild leader {Gilde} {Spieler}` | Macht ein Mitglied zum Leiter. |
+| `/op-guild rank {Gilde} {Spieler} {Rang}` | Gibt einem Mitglied einen Rang. |
+| `/op-guild rename {Gilde} {Name}` | Benennt eine Gilde um. |
+| `/op-guild delhome {Gilde} {Home}` | Löscht ein Gilden-Home. |
+| `/op-guild disband {Gilde}` | Löst eine Gilde auf, nachdem du es bestätigt hast. |
+| `/op-guild clearwait {Spieler}` | Lässt einen Spieler sofort einer Gilde beitreten oder eine gründen. |
+
+## <img src="docs/icons/settings.svg" width="24" height="24" align="top" alt=""> Einstellungen
+
+Die Datei ist `ModConfig/trksguilds.json` im Datenordner. `/reload guilds` liest sie bei laufendem Server neu ein, für Spieler mit dem Recht `controlserver` und in der Server-Konsole. Nur `JoinMessage` und `UpdateCheck` brauchen einen Neustart, ebenso eine neue Version der Mod.
+
+```json
+{
+  "JoinMessage": true,
+  "UpdateCheck": true,
+  "ShowHealth": true,
+  "MaxHomes": 2,
+  "HomeCooldownSeconds": 0,
+  "MaxGuildsPerPlayer": 1,
+  "HoursBeforeNextGuild": 24.0,
+  "MaxNewGuildsPerWeek": 2
+}
+```
+
+| Einstellung | Standard | Bedeutung |
+|---|---|---|
+| `ShowHealth` | `true` | Gildenmitglieder sehen das Leben der anderen. |
+| `MaxHomes` | `2` | Wie viele Homes eine Gilde haben kann, höchstens 2. `0` schaltet sie aus. |
+| `HomeCooldownSeconds` | `0` | Wartezeit zwischen zwei Teleports zu einem Gilden-Home. |
+| `MaxGuildsPerPlayer` | `1` | In wie vielen Gilden ein Spieler gleichzeitig sein kann. |
+| `HoursBeforeNextGuild` | `24` | Echte Stunden bis zur nächsten Gilde, nachdem man eine verlassen oder aufgelöst hat. `0` schaltet es aus. |
+| `MaxNewGuildsPerWeek` | `2` | Wie viele neue Gilden ein Spieler innerhalb von sieben Tagen betreten oder gründen kann. `0` heißt ohne Grenze. |
+| `JoinMessage` | `true` | Zeigt Admins im Chat eine Liste der installierten TRKS-Mods mit Version und Links. |
+| `UpdateCheck` | `true` | Sucht beim Start und einmal pro Stunde auf GitHub und in der ModDB nach neueren Versionen und weiteren TRKS-Mods. Nur zusammen mit `JoinMessage` aktiv. |
+
+Die Antworten der Befehle folgen der Sprache des jeweiligen Spielers, auf Deutsch oder Englisch.
+
+## <img src="docs/icons/build.svg" width="24" height="24" align="top" alt=""> Bauen
+
+.NET 10 SDK installieren, die Umgebungsvariable `VINTAGE_STORY` auf den Spielordner setzen, dann:
+
+```
+dotnet build -c Release
+```
+
+Die fertige Zip liegt danach in `Releases/`.
+
+## <img src="docs/icons/contact.svg" width="24" height="24" align="top" alt=""> Kontakt
+
+Fragen, Ideen oder ein Fehler? Am schnellsten erreichst du uns auf unserem [Discord](https://discord.gg/jAdVBVCfq). Du kannst auch ein [Issue auf GitHub](https://github.com/TRKS-Collective/trks-guilds/issues) eröffnen.
+
+## <img src="docs/icons/license.svg" width="24" height="24" align="top" alt=""> Lizenz
+
+Es ist keine Lizenz vergeben, alle Rechte vorbehalten. Du darfst mit der Mod spielen, frag aber bitte, bevor du den Code weiterverwendest.
+
+---
+
+<p align="center">
+  <sub>Von <a href="https://github.com/TRKS-Collective">TRKS-Collective</a> | Icons von <a href="https://remixicon.com">Remix Icon</a> | Badges von <a href="https://shields.io">Shields.io</a></sub>
+</p>

@@ -1,0 +1,196 @@
+<p align="center">
+  <a href="https://github.com/TRKS-Collective"><img src="docs/banner.png" width="600" alt="TRKS Collective"></a>
+</p>
+
+<h1 align="center">TRKS Guilds</h1>
+
+<p align="center">Guilds for your Vintage Story server: your own ranks,<br>guild homes, alliances and colours, in one window.</p>
+
+<p align="center">
+  <a href="https://github.com/TRKS-Collective/trks-guilds/releases"><img src="https://img.shields.io/github/v/release/TRKS-Collective/trks-essentials?include_prereleases&amp;label=Version&amp;color=f08c00&amp;style=for-the-badge&amp;labelColor=2b3040&amp;logo=data:image/svg%2Bxml;base64,PHN2ZyBmaWxsPSJ3aGl0ZSIgdmlld0JveD0iMCAwIDI0IDI0IiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTAuOTA0MiAyLjEwMDI1TDIwLjgwMzcgMy41MTQ0NkwyMi4yMTc5IDEzLjQxNEwxMy4wMjU1IDIyLjYwNjNDMTIuNjM1IDIyLjk5NjkgMTIuMDAxOSAyMi45OTY5IDExLjYxMTMgMjIuNjA2M0wxLjcxMTg0IDEyLjcwNjlDMS4zMjEzMSAxMi4zMTYzIDEuMzIxMzEgMTEuNjgzMiAxLjcxMTg0IDExLjI5MjZMMTAuOTA0MiAyLjEwMDI1Wk0xMS42MTEzIDQuMjIxNTdMMy44MzMxNiAxMS45OTk3TDEyLjMxODQgMjAuNDg1TDIwLjA5NjYgMTIuNzA2OUwxOS4wMzYgNS4yODIyM0wxMS42MTEzIDQuMjIxNTdaTTEzLjczMjcgMTAuNTg1NUMxMi45NTE2IDkuODA0NDggMTIuOTUxNiA4LjUzODE1IDEzLjczMjcgNy43NTcxQzE0LjUxMzcgNi45NzYwNiAxNS43OCA2Ljk3NjA2IDE2LjU2MTEgNy43NTcxQzE3LjM0MjEgOC41MzgxNSAxNy4zNDIxIDkuODA0NDggMTYuNTYxMSAxMC41ODU1QzE1Ljc4IDExLjM2NjYgMTQuNTEzNyAxMS4zNjY2IDEzLjczMjcgMTAuNTg1NVoiLz48L3N2Zz4%3D" alt="Version"></a>
+  <a href="https://github.com/TRKS-Collective/trks-guilds/releases"><img src="https://img.shields.io/github/downloads/TRKS-Collective/trks-guilds/total?label=Downloads&amp;color=0ea5d9&amp;style=for-the-badge&amp;labelColor=2b3040&amp;logo=data:image/svg%2Bxml;base64,PHN2ZyBmaWxsPSJ3aGl0ZSIgdmlld0JveD0iMCAwIDI0IDI0IiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTMgMTBIMThMMTIgMTZMNiAxMEgxMVYzSDEzVjEwWk00IDE5SDIwVjEySDIyVjIwQzIyIDIwLjU1MjMgMjEuNTUyMyAyMSAyMSAyMUgzQzIuNDQ3NzIgMjEgMiAyMC41NTIzIDIgMjBWMTJINFYxOVoiLz48L3N2Zz4%3D" alt="Downloads"></a>
+  <a href="https://www.vintagestory.at/"><img src="https://img.shields.io/badge/Vintage_Story-1.23.0--pre.5-8b3ff0?style=for-the-badge&amp;labelColor=2b3040&amp;logo=data:image/svg%2Bxml;base64,PHN2ZyBmaWxsPSJ3aGl0ZSIgdmlld0JveD0iMCAwIDI0IDI0IiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTcgNEMyMC4zMTM3IDQgMjMgNi42ODYyOSAyMyAxMFYxNEMyMyAxNy4zMTM3IDIwLjMxMzcgMjAgMTcgMjBIN0MzLjY4NjI5IDIwIDEgMTcuMzEzNyAxIDE0VjEwQzEgNi42ODYyOSAzLjY4NjI5IDQgNyA0SDE3Wk0xNyA2SDdDNC44NTc4IDYgMy4xMDg5MiA3LjY4Mzk3IDMuMDA0OSA5LjgwMDM2TDMgMTBWMTRDMyAxNi4xNDIyIDQuNjgzOTcgMTcuODkxMSA2LjgwMDM2IDE3Ljk5NTFMNyAxOEgxN0MxOS4xNDIyIDE4IDIwLjg5MTEgMTYuMzE2IDIwLjk5NTEgMTQuMTk5NkwyMSAxNFYxMEMyMSA3Ljg1NzggMTkuMzE2IDYuMTA4OTIgMTcuMTk5NiA2LjAwNDlMMTcgNlpNMTAgOVYxMUgxMlYxM0g5Ljk5OUwxMCAxNUg4TDcuOTk5IDEzSDZWMTFIOFY5SDEwWk0xOCAxM1YxNUgxNlYxM0gxOFpNMTYgOVYxMUgxNFY5SDE2WiIvPjwvc3ZnPg%3D%3D" alt="Vintage Story: 1.23.0-pre.5"></a>
+  <img src="https://img.shields.io/badge/Side-Server_+_optional_client-0ea5d9?style=for-the-badge&amp;labelColor=2b3040&amp;logo=data:image/svg%2Bxml;base64,PHN2ZyBmaWxsPSJ3aGl0ZSIgdmlld0JveD0iMCAwIDI0IDI0IiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNNSAxMUgxOVY1SDVWMTFaTTIxIDRWMjBDMjEgMjAuNTUyMyAyMC41NTIzIDIxIDIwIDIxSDRDMy40NDc3MiAyMSAzIDIwLjU1MjMgMyAyMFY0QzMgMy40NDc3MiAzLjQ0NzcyIDMgNCAzSDIwQzIwLjU1MjMgMyAyMSAzLjQ0NzcyIDIxIDRaTTE5IDEzSDVWMTlIMTlWMTNaTTcgMTVIMTBWMTdIN1YxNVpNNyA3SDEwVjlIN1Y3WiIvPjwvc3ZnPg%3D%3D" alt="Side: Server, optional on the client">
+  <img src="https://img.shields.io/badge/.NET-10-8b3ff0?style=for-the-badge&amp;labelColor=2b3040&amp;logo=data:image/svg%2Bxml;base64,PHN2ZyBmaWxsPSJ3aGl0ZSIgdmlld0JveD0iMCAwIDI0IDI0IiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMjQgMTJMMTguMzQzMSAxNy42NTY5TDE2LjkyODkgMTYuMjQyNkwyMS4xNzE2IDEyTDE2LjkyODkgNy43NTczNkwxOC4zNDMxIDYuMzQzMTVMMjQgMTJaTTIuODI4NDMgMTJMNy4wNzEwNyAxNi4yNDI2TDUuNjU2ODUgMTcuNjU2OUwwIDEyTDUuNjU2ODUgNi4zNDMxNUw3LjA3MTA3IDcuNzU3MzZMMi44Mjg0MyAxMlpNOS43ODg0NSAyMUg3LjY2MDA5TDE0LjIxMTYgM0gxNi4zMzk5TDkuNzg4NDUgMjFaIi8%2BPC9zdmc%2B" alt=".NET: 10">
+  <a href="https://discord.gg/jAdVBVCfq"><img src="https://img.shields.io/badge/Discord-Join_us-8b3ff0?style=for-the-badge&amp;labelColor=2b3040&amp;logo=discord&amp;logoColor=white" alt="Discord: Join us"></a>
+  <a href="https://github.com/TRKS-Collective"><img src="https://img.shields.io/badge/GitHub-TRKS--Collective-f08c00?style=for-the-badge&amp;labelColor=2b3040&amp;logo=github&amp;logoColor=white" alt="GitHub: TRKS-Collective"></a>
+</p>
+
+<p align="center"><b>English</b> | <a href="README.de.md">Deutsch</a></p>
+
+## <img src="docs/icons/server.svg" width="24" height="24" align="top" alt=""> Server or client?
+
+| Where | Install it? | What it does |
+| --- | --- | --- |
+| **Server** | **Required** | Without the mod on the server, nothing works. |
+| **Client** (your own game) | **Optional**, recommended | Adds the window, the health display and coloured names. Players without it can still join. |
+| **Single player** | **Install it once** | Your game is the server too, so everything works. |
+
+What works where:
+
+| Feature | Mod only on the server | Also on the client |
+| --- | --- | --- |
+| **Your guild** | `/guild` and `/group` | + guild window (`Ctrl+P`) |
+| **Ranks** | Give ranks with `/guild rank` | + create ranks and choose their rights |
+| **Guild homes** | `/guild home`, `/guild sethome`, `/guild delhome` | + in the window, also open to allies |
+| **Alliances and colours** | They count for everyone | + ask, agree and choose in the window |
+| **On the screen** | Nothing | + health display, coloured names |
+| **Admins** | `/op-guild`, `/reload guilds` | Nothing more needed |
+| **Chat** | `/help guilds` | + `.guild` works like `/guild` |
+
+If the mod is only on the client, you can join servers without it as usual. The game switches it off there.
+
+## <img src="docs/icons/features.svg" width="24" height="24" align="top" alt=""> Features
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3><img src="docs/icons/ranks.svg" width="24" height="24" align="top" alt=""> Your own ranks</h3>
+      <p>Create up to ten ranks and choose what each one may do.</p>
+    </td>
+    <td width="50%" valign="top">
+      <h3><img src="docs/icons/home.svg" width="24" height="24" align="top" alt=""> Guild homes</h3>
+      <p>Up to two places for the whole guild, on request also for your allies.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3><img src="docs/icons/alliance.svg" width="24" height="24" align="top" alt=""> Alliances</h3>
+      <p>Team up with other guilds. Both sides have to agree.</p>
+    </td>
+    <td width="50%" valign="top">
+      <h3><img src="docs/icons/health.svg" width="24" height="24" align="top" alt=""> Health and colours</h3>
+      <p>See the health of your members at the edge of the screen, and their names in the guild colour.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3><img src="docs/icons/guild.svg" width="24" height="24" align="top" alt=""> Works with the game</h3>
+      <p>A guild is a group of the game, so group chat and land claims work as usual. One button turns your group into a guild.</p>
+    </td>
+    <td width="50%" valign="top">
+      <h3><img src="docs/icons/settings.svg" width="24" height="24" align="top" alt=""> For admins</h3>
+      <p><code>/op-guild</code> changes every guild, <code>/reload guilds</code> reads the settings again without a restart.</p>
+    </td>
+  </tr>
+</table>
+
+## <img src="docs/icons/install.svg" width="24" height="24" align="top" alt=""> Install
+
+1. Download the zip from the [releases](https://github.com/TRKS-Collective/trks-guilds/releases). **Server:** put it into the `Mods` folder of the server. **Client, optional:** put the same zip into `VintagestoryData/Mods` of your own game. For single player, only that one.
+2. If you use TRKS Essentials 0.5.0 or 0.6.0, update it to 0.6.1 or newer at the same time.
+3. Start the game or server once. The settings file is created.
+
+> [!IMPORTANT]
+> **Coming from TRKS Essentials?** Until 0.6.0 the guilds were a part of it. Your guilds, ranks, homes, alliances and settings are taken over, you do not have to do anything. As long as an old version of TRKS Essentials is installed, TRKS Guilds stays off and tells admins so. Nothing runs twice.
+
+You do not need any other mod. With [TRKS Essentials](https://github.com/TRKS-Collective/trks-essentials) the chat also completes the guild commands with `Tab`.
+
+## <img src="docs/icons/guild.svg" width="24" height="24" align="top" alt=""> Guilds
+
+Press `Ctrl+P` or type `/guild` to open the window. You can change the key in the controls settings of the game. `/party` does the same.
+
+| Tab | What you can do there |
+|---|---|
+| Members | See everyone with rank, health and whether they are online. Give ranks, remove members, hand over the leadership. |
+| Invitations | Invite players who are online. Accept or decline invitations you received. |
+| Homes | Set up to two guild homes and teleport to them. If you like, allies may use them too. |
+| Alliances | Ask other guilds, agree, or end an alliance. |
+| Ranks | Create, name, sort and delete ranks, and choose what each one may do. |
+| Manage | Found a guild, turn a group into one, rename it, choose a colour, leave or disband it. |
+
+**Ranks.** Every guild starts with Officer, Member and Recruit below the leader. You can change them or create your own, up to ten. These rights can be switched on for each rank: use guild homes, invite, remove members, give ranks, set guild homes, make alliances, change name and colour, edit ranks. Everybody can only give and change what stands below them and what their own rank allows. New members start with the lowest rank. Handing over the leadership and disbanding is always up to the leader.
+
+**On the screen.** The names of your guild and of your allies appear in the guild colours. A small display at the edge of the screen shows the health of your members, with more than eight members the nearest ones. You can hide it under Manage.
+
+**Short messages.** The guild chat tells you when a member dies, gets another rank, or when an alliance starts or ends. Everybody can switch that off for themselves. The messages about joining and leaving come from the game and always stay.
+
+**Against constant switching.** You can be in one guild at a time. After leaving or disbanding one you wait 24 hours, and you can join or found two new guilds within seven days. Players who were removed do not have to wait for that, only the limit of two counts. All of this can be changed in the settings.
+
+**Guilds and groups.**
+
+- A guild is a player group of the game with these extras. The group chat, members on the map, land claims and reinforced blocks work with it as usual.
+- Ordinary groups stay as they are, and you can still manage them in the window. Their owner can turn them into a guild with one button. This cannot be undone. Whoever cannot join a guild at that moment stays as a guest in the chat and can join later.
+- `/group` follows the ranks when it is used for a guild. `/group op` does not work there, use `/guild rank` instead.
+- Admins can still put players into a guild or take them out with `/group addplayer` and `/group removeplayer`. Level 3 makes somebody the leader, for example if the old one no longer plays.
+- Creating ranks, making alliances and choosing a colour need the window, so at least the leader should install the mod too. Everything else also works with the commands below and with `/group`.
+- Names of guilds may only use A to Z, numbers and `_`.
+
+| Command | What it does |
+|---|---|
+| `/guild` | Opens the window. Without the mod on your side, it lists the members in the chat. |
+| `/guild home {name}` | Teleports you to a guild home. |
+| `/guild sethome {name}`, `/guild delhome {name}` | Sets or deletes a guild home. |
+| `/guild create {name}` | Founds a guild. |
+| `/guild convert` | Turns your group into a guild. |
+| `/guild join` | Makes you a member if you are only a guest. |
+| `/guild rank {player} {rank}` | Gives a member a rank. |
+| `/guild leader {player}` | Hands over the leadership, after you confirm it. |
+| `/guild notices {on\|off}` | Switches the short messages on or off. |
+
+**For admins.** `/op-guild` changes every guild, also from the server console and without being a member. It needs the privilege `controlserver`.
+
+| Command | What it does |
+|---|---|
+| `/op-guild list` | Lists all guilds with their leaders, and all ordinary groups. |
+| `/op-guild convert {group}` | Turns any group into a guild, even if its owner is offline or would have to wait. |
+| `/op-guild leader {guild} {player}` | Makes a member the leader. |
+| `/op-guild rank {guild} {player} {rank}` | Gives a member a rank. |
+| `/op-guild rename {guild} {name}` | Renames a guild. |
+| `/op-guild delhome {guild} {home}` | Deletes a guild home. |
+| `/op-guild disband {guild}` | Disbands a guild, after you confirm it. |
+| `/op-guild clearwait {player}` | Lets a player join or found a guild right away. |
+
+## <img src="docs/icons/settings.svg" width="24" height="24" align="top" alt=""> Settings
+
+The file is `ModConfig/trksguilds.json` in the data folder. `/reload guilds` reads it again while the server runs, for players with the privilege `controlserver` and in the server console. Only `JoinMessage` and `UpdateCheck` need a restart, and so does a new version of the mod.
+
+```json
+{
+  "JoinMessage": true,
+  "UpdateCheck": true,
+  "ShowHealth": true,
+  "MaxHomes": 2,
+  "HomeCooldownSeconds": 0,
+  "MaxGuildsPerPlayer": 1,
+  "HoursBeforeNextGuild": 24.0,
+  "MaxNewGuildsPerWeek": 2
+}
+```
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `ShowHealth` | `true` | Lets guild members see the health of each other. |
+| `MaxHomes` | `2` | How many homes a guild can have, at most 2. `0` switches them off. |
+| `HomeCooldownSeconds` | `0` | Wait between two uses of a guild home. |
+| `MaxGuildsPerPlayer` | `1` | How many guilds a player can be in at the same time. |
+| `HoursBeforeNextGuild` | `24` | Real hours until the next guild after leaving or disbanding one. `0` switches it off. |
+| `MaxNewGuildsPerWeek` | `2` | How many new guilds a player can join or found within seven days. `0` means no limit. |
+| `JoinMessage` | `true` | Shows admins a chat list of the installed TRKS mods with version and links. |
+| `UpdateCheck` | `true` | Looks for newer versions and other TRKS mods on GitHub and in the ModDB, at start and once per hour. Only active together with `JoinMessage`. |
+
+The answers of the commands follow the language of each player, in English or German.
+
+## <img src="docs/icons/build.svg" width="24" height="24" align="top" alt=""> Build
+
+Install the .NET 10 SDK, set the environment variable `VINTAGE_STORY` to the game folder, then run:
+
+```
+dotnet build -c Release
+```
+
+The finished zip is in `Releases/`.
+
+## <img src="docs/icons/contact.svg" width="24" height="24" align="top" alt=""> Contact
+
+Questions, ideas or a bug? The quickest way to reach us is our [Discord](https://discord.gg/jAdVBVCfq). You can also open an [issue on GitHub](https://github.com/TRKS-Collective/trks-guilds/issues).
+
+## <img src="docs/icons/license.svg" width="24" height="24" align="top" alt=""> License
+
+No license is granted, all rights reserved. You may play with the mod, but please ask before reusing the code.
+
+---
+
+<p align="center">
+  <sub>Made by <a href="https://github.com/TRKS-Collective">TRKS-Collective</a> | Icons by <a href="https://remixicon.com">Remix Icon</a> | Badges by <a href="https://shields.io">Shields.io</a></sub>
+</p>
