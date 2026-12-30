@@ -1,0 +1,3 @@
+Every guild starts with Officer, Member and Recruit below the leader. You can change them or create your own, up to ten. These rights can be switched on for each rank: use guild homes, invite, remove members, give ranks, set guild homes, make alliances, change name and colour, edit ranks. Everybody can only give and change what stands below them and what their own rank allows. New members start with the lowest rank. Handing over the leadership and disbanding is always up to the leader.
+
+Creating ranks and choosing their rights needs the [window](Guild-Window). Giving a rank also works with `/guild rank {player} {rank}`.
