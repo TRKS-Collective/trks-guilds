@@ -1,4 +1,4 @@
-> **Ab 0.1.1:** `ConsoleReport`, `ConsoleLogo` und `UpdatePopup`. In 0.1.0 liest `/reload guilds` die Datei neu ein.
+> **Ab 0.2.0:** `ConsoleReport`, `ConsoleLogo` und `UpdatePopup`. In 0.1.0 liest `/reload guilds` die Datei neu ein.
 
 Die Datei ist `ModConfig/trksguilds.json` im Datenordner. `/op-trks reload guilds` liest sie bei laufendem Server neu ein, für Spieler mit dem Recht `controlserver` und in der Server-Konsole. Nur `JoinMessage`, `UpdateCheck`, `ConsoleReport`, `ConsoleLogo` und `UpdatePopup` brauchen einen Neustart, ebenso eine neue Version der Mod.
 

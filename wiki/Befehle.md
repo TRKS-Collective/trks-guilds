@@ -1,4 +1,4 @@
-> **Ab 0.1.1:** `/op-trks` und die langen Namen mit `/trks-guilds`. In 0.1.0 nehmen Admins `/op-guild` und `/reload guilds`.
+> **Ab 0.2.0:** `/op-trks` und die langen Namen mit `/trks-guilds`. In 0.1.0 nehmen Admins `/op-guild` und `/reload guilds`.
 
 ## Für alle
 

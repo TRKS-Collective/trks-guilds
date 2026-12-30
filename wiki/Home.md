@@ -8,7 +8,7 @@
 
 TRKS Guilds brings guilds to your Vintage Story server: your own ranks, guild homes, alliances and colours, in one window.
 
-> **Version:** This wiki describes 0.1.1. The newest download is still **0.1.0**. What is missing there is marked on the pages. See [Updates and Test Mode](Updates-and-Test-Mode).
+> **Version:** This wiki describes 0.2.0. The newest download is still **0.1.0**. What is missing there is marked on the pages. See [Updates and Test Mode](Updates-and-Test-Mode).
 
 | Page | What you find there |
 |---|---|
@@ -28,7 +28,7 @@ Download: [GitHub releases](https://github.com/TRKS-Collective/trks-guilds/relea
 
 TRKS Guilds bringt Gilden auf deinen Vintage-Story-Server: eigene Ränge, Gilden-Homes, Allianzen und Farben, in einem Fenster.
 
-> **Version:** Dieses Wiki beschreibt 0.1.1. Zum Herunterladen gibt es bisher **0.1.0**. Was dort noch fehlt, ist auf den Seiten markiert. Mehr dazu unter [Updates und Testmodus](Updates-und-Testmodus).
+> **Version:** Dieses Wiki beschreibt 0.2.0. Zum Herunterladen gibt es bisher **0.1.0**. Was dort noch fehlt, ist auf den Seiten markiert. Mehr dazu unter [Updates und Testmodus](Updates-und-Testmodus).
 
 | Seite | Was du dort findest |
 |---|---|
