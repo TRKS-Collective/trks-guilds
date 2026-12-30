@@ -6,7 +6,9 @@
     <GenerateDependencyFile>false</GenerateDependencyFile>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <OutputPath>bin/$(Configuration)/Mods/trksguilds</OutputPath>
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
+    <!-- The game cannot load a second dll with the same name. With the version in it, an update works without a restart of the game. -->
+    <AssemblyName>TrksGuilds-$(Version)</AssemblyName>
   </PropertyGroup>
 
   <ItemGroup>
@@ -34,6 +36,10 @@
       <HintPath>$(VINTAGE_STORY)/Lib/0Harmony.dll</HintPath>
       <Private>false</Private>
     </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>$(VINTAGE_STORY)/Lib/Newtonsoft.Json.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
     <Reference Include="protobuf-net">
       <HintPath>$(VINTAGE_STORY)/Lib/protobuf-net.dll</HintPath>
       <Private>false</Private>
@@ -43,6 +49,14 @@
   <ItemGroup>
     <Content Include="modinfo.json;modicon.png;assets/**" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
+
+  <!-- The dll of an older version would end up in the zip too. -->
+  <Target Name="RemoveOldVersions" BeforeTargets="BeforeBuild">
+    <ItemGroup>
+      <OldVersions Include="$(OutputPath)/TrksGuilds*.dll;$(OutputPath)/TrksGuilds*.pdb" Exclude="$(OutputPath)/$(AssemblyName).*" />
+    </ItemGroup>
+    <Delete Files="@(OldVersions)" />
+  </Target>
 
   <!-- Release builds also produce Releases/trks_guilds_v<version>.zip, ready for the Mods folder. -->
   <Target Name="PackageMod" AfterTargets="Build" Condition="'$(Configuration)' == 'Release'">

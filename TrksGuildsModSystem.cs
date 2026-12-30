@@ -28,6 +28,7 @@ public class TrksGuildsModSystem : ModSystem
 
     public override void StartServerSide(ICoreServerAPI api)
     {
+        // Another mod may own the guilds, an old version of TRKS Essentials for example. The settings are not touched then.
         if (api.ChatCommands.Get("guild") != null)
         {
             StayOff(api);
@@ -35,6 +36,8 @@ public class TrksGuildsModSystem : ModSystem
         }
 
         var settings = new SettingsFile(api, Mod.Logger);
+        new ConsoleReport(api, Mod, settings.Current.ConsoleReport, settings.Current.ConsoleLogo, _ => []);
+        UpdatePopup.Start(api, settings.Current.UpdatePopup);
         var clients = new ClientPresence(api);
         guilds = new GuildModule(api, settings.Current, clients, new SafeTeleport(api), Mod.Logger);
         guilds.Start();
@@ -59,6 +62,7 @@ public class TrksGuildsModSystem : ModSystem
         ClientPresence.Announce(api, new DotCommands(api).SetNames);
         client = new GuildClient(api, Mod.Logger);
         client.Start();
+        UpdatePopup.Start(api);
     }
 
     public override void Dispose()
@@ -75,6 +79,8 @@ public class TrksGuildsModSystem : ModSystem
         Mod.Logger.Warning(isEssentials
             ? "TRKS Guilds stays off, because this version of TRKS Essentials still has the guilds itself. Update TRKS Essentials to 0.6.1 or newer."
             : "TRKS Guilds stays off, because another mod already uses /guild.");
+        new ConsoleReport(api, Mod, true, null, language => [new(ConsoleReport.Off, PlayerText.In(language, isEssentials ? "console-off-essentials" : "console-off-other"))]);
+        UpdatePopup.Start(api, null);
         api.Event.PlayerNowPlaying += player =>
         {
             if (player.HasPrivilege(Privilege.controlserver)) player.Tell(isEssentials ? "stays-off-essentials" : "stays-off-other");
