@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.1
+## 0.2.0
 
 - New: every command also has a long name, for example `/trks-guilds home`. The short ones stay. If another mod already uses `/guild`, TRKS Guilds no longer stays off, the long names work.
 - Changed: admin commands of all TRKS mods are now together under `/op-trks`. `/op-guild` became `/op-trks guilds`, `/reload guilds` became `/op-trks reload guilds`. The old names still work for now and tell you the new ones.
