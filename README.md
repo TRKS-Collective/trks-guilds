@@ -14,6 +14,7 @@
   <img src="https://img.shields.io/badge/.NET-10-8b3ff0?style=for-the-badge&amp;labelColor=2b3040&amp;logo=data:image/svg%2Bxml;base64,PHN2ZyBmaWxsPSJ3aGl0ZSIgdmlld0JveD0iMCAwIDI0IDI0IiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMjQgMTJMMTguMzQzMSAxNy42NTY5TDE2LjkyODkgMTYuMjQyNkwyMS4xNzE2IDEyTDE2LjkyODkgNy43NTczNkwxOC4zNDMxIDYuMzQzMTVMMjQgMTJaTTIuODI4NDMgMTJMNy4wNzEwNyAxNi4yNDI2TDUuNjU2ODUgMTcuNjU2OUwwIDEyTDUuNjU2ODUgNi4zNDMxNUw3LjA3MTA3IDcuNzU3MzZMMi44Mjg0MyAxMlpNOS43ODg0NSAyMUg3LjY2MDA5TDE0LjIxMTYgM0gxNi4zMzk5TDkuNzg4NDUgMjFaIi8%2BPC9zdmc%2B" alt=".NET: 10">
   <a href="https://discord.gg/jAdVBVCfq"><img src="https://img.shields.io/badge/Discord-Join_us-8b3ff0?style=for-the-badge&amp;labelColor=2b3040&amp;logo=discord&amp;logoColor=white" alt="Discord: Join us"></a>
   <a href="https://github.com/TRKS-Collective"><img src="https://img.shields.io/badge/GitHub-TRKS--Collective-f08c00?style=for-the-badge&amp;labelColor=2b3040&amp;logo=github&amp;logoColor=white" alt="GitHub: TRKS-Collective"></a>
+  <a href="https://trks-collective.dev"><img src="https://img.shields.io/badge/Website-trks--collective.dev-0ea5d9?style=for-the-badge&amp;labelColor=2b3040" alt="Website: trks-collective.dev"></a>
 </p>
 
 <p align="center"><b>English</b> | <a href="README.de.md">Deutsch</a></p>
@@ -177,6 +178,19 @@ The file is `ModConfig/trksguilds.json` in the data folder. `/reload guilds` rea
 
 The answers of the commands follow the language of each player, in English or German.
 
+## <img src="docs/icons/server.svg" width="24" height="24" align="top" alt=""> Test mode for admins
+
+With `/op-debug on` admins can try what otherwise needs a new version or other players. The command also works in the server console, and all TRKS mods share it. Samples are marked with `[Test]`. Nothing of them is saved, and the popup still tells you about real new versions later. `/op-debug off` or a restart of the server ends the test mode.
+
+| Command | What it does |
+|---|---|
+| `/op-debug guild-health` | Shows four invented members in the health display for 30 seconds. |
+| `/op-debug guild-notices` | Shows the messages of the guild chat with invented names, in the general chat. |
+| `/op-debug popup` | The update popup with invented versions. |
+| `/op-debug chat` | The chat message with invented versions. |
+| `/op-debug console` | The start message again in the server console, with invented updates. |
+| `/op-debug check` | Starts a real update check right away, at most once per minute. |
+
 ## <img src="docs/icons/build.svg" width="24" height="24" align="top" alt=""> Build
 
 Install the .NET 10 SDK, set the environment variable `VINTAGE_STORY` to the game folder, then run:
@@ -189,7 +203,7 @@ The finished zip is in `Releases/`.
 
 ## <img src="docs/icons/contact.svg" width="24" height="24" align="top" alt=""> Contact
 
-Questions, ideas or a bug? The quickest way to reach us is our [Discord](https://discord.gg/jAdVBVCfq). You can also open an [issue on GitHub](https://github.com/TRKS-Collective/trks-guilds/issues).
+Questions, ideas or a bug? The quickest way to reach us is our [Discord](https://discord.gg/jAdVBVCfq). You can also open an [issue on GitHub](https://github.com/TRKS-Collective/trks-guilds/issues). More about us is on [trks-collective.dev](https://trks-collective.dev).
 
 ## <img src="docs/icons/license.svg" width="24" height="24" align="top" alt=""> License
 

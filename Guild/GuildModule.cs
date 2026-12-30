@@ -19,6 +19,7 @@ public sealed class GuildModule : IDisposable
 {
     private const string OldCommand = "party";
     private const int RefreshMs = 1000;
+    private const int SampleSeconds = 30;
 
     private readonly ICoreServerAPI api;
     private readonly GuildConfig config;
@@ -34,6 +35,9 @@ public sealed class GuildModule : IDisposable
 
     // What players with the mod know about their guild while the window is closed.
     private readonly Dictionary<string, byte[]> overviews = new();
+
+    // Players who see invented members in the health display for a moment, and until when.
+    private readonly Dictionary<string, long> sampleUntilMs = new();
     private GameGroups groups = null!; // These four are set in Start.
     private Guilds guilds = null!;
     private GuildHomes homes = null!;
@@ -75,6 +79,8 @@ public sealed class GuildModule : IDisposable
 
         api.Event.PlayerDeath += notices.OnDeath;
         api.Event.PlayerDisconnect += OnDisconnect;
+        DebugCommand.Add(api, "guild-health", "debug-guild-health", ShowSampleHealth);
+        DebugCommand.Add(api, "guild-notices", "debug-guild-notices", ShowSampleNotices);
         refreshListener = api.Event.RegisterGameTickListener(_ => Refresh(), RefreshMs);
     }
 
@@ -216,6 +222,47 @@ public sealed class GuildModule : IDisposable
     {
         viewers.Remove(player.PlayerUID);
         overviews.Remove(player.PlayerUID);
+        sampleUntilMs.Remove(player.PlayerUID);
+    }
+
+    // ---- Tests for /op-debug, nothing of them is saved ----
+
+    private Answer ShowSampleHealth(IServerPlayer? player, string language)
+    {
+        string Text(string key, params object[] args) => PlayerText.In(language, "debug-" + key, args);
+
+        if (player == null) return (false, Text("needs-player"));
+        if (!clients.HasMod(player)) return (false, Text("guild-health-nomod"));
+        if (!config.ShowHealth) return (false, Text("guild-health-off"));
+        sampleUntilMs[player.PlayerUID] = api.World.ElapsedMilliseconds + SampleSeconds * 1000;
+        return (true, Text("guild-health-done", SampleSeconds));
+    }
+
+    private Answer ShowSampleNotices(IServerPlayer? asking, string language)
+    {
+        var receivers = DebugCommand.Receivers(api, asking);
+        if (receivers.Count == 0) return (false, PlayerText.In(language, "debug-nobody"));
+        foreach (var player in receivers)
+        {
+            // In the general chat, because a real guild must not read them.
+            void Tell(string key, params object[] args)
+                => player.SendMessage(GlobalConstants.GeneralChatGroup, DebugCommand.Mark + player.Translate("guild-notice-" + key, args), EnumChatType.Notification);
+            Tell("death", "Alva");
+            Tell("rank", "Bero", player.Translate("guild-rank-officer"));
+            Tell("leader", "Cara");
+            Tell("allied", "Wolves");
+            Tell("unallied", "Wolves");
+        }
+        return (true, PlayerText.In(language, "debug-guild-notices-done"));
+    }
+
+    /// <summary>Four invented members in front of the real ones, while the test runs.</summary>
+    private GuildOverview WithSamples(IServerPlayer player, GuildOverview overview)
+    {
+        if (!sampleUntilMs.TryGetValue(player.PlayerUID, out long until)) return overview;
+        if (api.World.ElapsedMilliseconds >= until) sampleUntilMs.Remove(player.PlayerUID);
+        else overview.Members.InsertRange(0, new[] { ("Alva", 15), ("Bero", 9), ("Cara", 3), ("Dorn", 0) }.Select(sample => new GuildPerson { Name = DebugCommand.Mark + sample.Item1, Health = sample.Item2, MaxHealth = 15 }));
+        return overview;
     }
 
     private void Open(IServerPlayer player)
@@ -231,7 +278,7 @@ public sealed class GuildModule : IDisposable
         foreach (var player in OnlinePlayers().ToList())
         {
             groups.RemoveUsedInvites(player);
-            if (clients.HasMod(player)) SendIfChanged(player, overviews, BuildOverview(player));
+            if (clients.HasMod(player)) SendIfChanged(player, overviews, WithSamples(player, BuildOverview(player)));
             SendState(player);
         }
     }

@@ -47,8 +47,9 @@ public class TrksGuildsModSystem : ModSystem
         }
 
         string[] reload = ReloadCommand.Register(api, Mod.Logger, HelpTopic, settings.Reload) ? [ReloadCommand.Command] : [];
-        clients.Commands = () => [.. guilds.Commands, .. guilds.Aliases, HelpTopic, .. reload];
-        new CommandHelp(api, Mod.Info!, HelpTopic, [.. guilds.Commands, .. reload]).Start(Mod.Logger);
+        string[] debug = DebugCommand.Register(api, Mod.Logger) ? [DebugCommand.Command] : [];
+        clients.Commands = () => [.. guilds.Commands, .. guilds.Aliases, HelpTopic, .. reload, .. debug];
+        new CommandHelp(api, Mod.Info!, HelpTopic, [.. guilds.Commands, .. reload, .. debug]).Start(Mod.Logger);
 
         if (!settings.Current.JoinMessage) return;
         var message = new ActiveModsMessage(api, Mod.Info!, Repository, ModDbPage);
