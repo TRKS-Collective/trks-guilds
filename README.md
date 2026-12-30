@@ -36,7 +36,7 @@ What works where:
 | **Guild homes** | `/guild home`, `/guild sethome`, `/guild delhome` | + in the window, also open to allies |
 | **Alliances and colours** | They count for everyone | + ask, agree and choose in the window |
 | **On the screen** | Nothing | + health display, coloured names |
-| **Admins** | `/op-guild`, `/reload guilds` | Nothing more needed |
+| **Admins** | `/op-trks guilds`, `/op-trks reload guilds` | Nothing more needed |
 | **Chat** | `/help guilds` | + `.guild` works like `/guild` |
 
 If the mod is only on the client, you can join servers without it as usual. The game switches it off there.
@@ -71,7 +71,7 @@ If the mod is only on the client, you can join servers without it as usual. The 
     </td>
     <td width="50%" valign="top">
       <h3><img src="docs/icons/settings.svg" width="24" height="24" align="top" alt=""> For admins</h3>
-      <p><code>/op-guild</code> changes every guild, <code>/reload guilds</code> reads the settings again without a restart.</p>
+      <p><code>/op-trks guilds</code> changes every guild, <code>/op-trks reload guilds</code> reads the settings again without a restart.</p>
     </td>
   </tr>
 </table>
@@ -129,22 +129,24 @@ Press `Ctrl+P` or type `/guild` to open the window. You can change the key in th
 | `/guild leader {player}` | Hands over the leadership, after you confirm it. |
 | `/guild notices {on\|off}` | Switches the short messages on or off. |
 
-**For admins.** `/op-guild` changes every guild, also from the server console and without being a member. It needs the privilege `controlserver`.
+Every command also has a long name that starts with `/trks-guilds`: `/trks-guilds home` does the same as `/guild home`. The long names always work. If another mod already uses a short name, only that one is missing, and the start message in the server console tells you. `/trks-guilds open` opens the window, and `/trks-guilds` alone lists the commands.
+
+**For admins.** `/op-trks guilds` changes every guild, also from the server console and without being a member. It needs the privilege `controlserver`. The old name `/op-guild` still works for now, and `/op-trks` lists the admin commands of all TRKS mods.
 
 | Command | What it does |
 |---|---|
-| `/op-guild list` | Lists all guilds with their leaders, and all ordinary groups. |
-| `/op-guild convert {group}` | Turns any group into a guild, even if its owner is offline or would have to wait. |
-| `/op-guild leader {guild} {player}` | Makes a member the leader. |
-| `/op-guild rank {guild} {player} {rank}` | Gives a member a rank. |
-| `/op-guild rename {guild} {name}` | Renames a guild. |
-| `/op-guild delhome {guild} {home}` | Deletes a guild home. |
-| `/op-guild disband {guild}` | Disbands a guild, after you confirm it. |
-| `/op-guild clearwait {player}` | Lets a player join or found a guild right away. |
+| `/op-trks guilds list` | Lists all guilds with their leaders, and all ordinary groups. |
+| `/op-trks guilds convert {group}` | Turns any group into a guild, even if its owner is offline or would have to wait. |
+| `/op-trks guilds leader {guild} {player}` | Makes a member the leader. |
+| `/op-trks guilds rank {guild} {player} {rank}` | Gives a member a rank. |
+| `/op-trks guilds rename {guild} {name}` | Renames a guild. |
+| `/op-trks guilds delhome {guild} {home}` | Deletes a guild home. |
+| `/op-trks guilds disband {guild}` | Disbands a guild, after you confirm it. |
+| `/op-trks guilds clearwait {player}` | Lets a player join or found a guild right away. |
 
 ## <img src="docs/icons/settings.svg" width="24" height="24" align="top" alt=""> Settings
 
-The file is `ModConfig/trksguilds.json` in the data folder. `/reload guilds` reads it again while the server runs, for players with the privilege `controlserver` and in the server console. Only `JoinMessage`, `UpdateCheck`, `ConsoleReport`, `ConsoleLogo` and `UpdatePopup` need a restart, and so does a new version of the mod.
+The file is `ModConfig/trksguilds.json` in the data folder. `/op-trks reload guilds` reads it again while the server runs, for players with the privilege `controlserver` and in the server console. Only `JoinMessage`, `UpdateCheck`, `ConsoleReport`, `ConsoleLogo` and `UpdatePopup` need a restart, and so does a new version of the mod.
 
 ```json
 {
@@ -180,16 +182,16 @@ The answers of the commands follow the language of each player, in English or Ge
 
 ## <img src="docs/icons/server.svg" width="24" height="24" align="top" alt=""> Test mode for admins
 
-With `/op-debug on` admins can try what otherwise needs a new version or other players. The command also works in the server console, and all TRKS mods share it. Samples are marked with `[Test]`. Nothing of them is saved, and the popup still tells you about real new versions later. `/op-debug off` or a restart of the server ends the test mode.
+With `/op-trks debug on` admins can try what otherwise needs a new version or other players. The command also works in the server console, and all TRKS mods share it. Samples are marked with `[Test]`. Nothing of them is saved, and the popup still tells you about real new versions later. `/op-trks debug off` or a restart of the server ends the test mode.
 
 | Command | What it does |
 |---|---|
-| `/op-debug guild-health` | Shows four invented members in the health display for 30 seconds. |
-| `/op-debug guild-notices` | Shows the messages of the guild chat with invented names, in the general chat. |
-| `/op-debug popup` | The update popup with invented versions. |
-| `/op-debug chat` | The chat message with invented versions. |
-| `/op-debug console` | The start message again in the server console, with invented updates. |
-| `/op-debug check` | Starts a real update check right away, at most once per minute. |
+| `/op-trks debug guild-health` | Shows four invented members in the health display for 30 seconds. |
+| `/op-trks debug guild-notices` | Shows the messages of the guild chat with invented names, in the general chat. |
+| `/op-trks debug popup` | The update popup with invented versions. |
+| `/op-trks debug chat` | The chat message with invented versions. |
+| `/op-trks debug console` | The start message again in the server console, with invented updates. |
+| `/op-trks debug check` | Starts a real update check right away, at most once per minute. |
 
 ## <img src="docs/icons/build.svg" width="24" height="24" align="top" alt=""> Build
 

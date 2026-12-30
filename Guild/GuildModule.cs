@@ -17,12 +17,13 @@ namespace TrksGuilds.Guild;
 /// </summary>
 public sealed class GuildModule : IDisposable
 {
-    private const string OldCommand = "party";
+    private const string Command = "guild", OldCommand = "party";
     private const int RefreshMs = 1000;
     private const int SampleSeconds = 30;
 
     private readonly ICoreServerAPI api;
     private readonly GuildConfig config;
+    private readonly ModCommands commands;
     private readonly ClientPresence clients;
     private readonly SafeTeleport teleport;
     private readonly ILogger logger;
@@ -45,10 +46,11 @@ public sealed class GuildModule : IDisposable
     private IServerNetworkChannel? channel;
     private long refreshListener;
 
-    public GuildModule(ICoreServerAPI api, GuildConfig config, ClientPresence clients, SafeTeleport teleport, ILogger logger)
+    public GuildModule(ICoreServerAPI api, GuildConfig config, ModCommands commands, ClientPresence clients, SafeTeleport teleport, ILogger logger)
     {
         this.api = api;
         this.config = config;
+        this.commands = commands;
         this.clients = clients;
         this.teleport = teleport;
         this.logger = logger;
@@ -56,11 +58,6 @@ public sealed class GuildModule : IDisposable
         limits = new GuildLimits(config, store);
         notices = new GuildNotices(api, store);
     }
-
-    /// <summary>Without the slash.</summary>
-    public string[] Commands => ["guild", GuildAdmin.Command];
-    /// <summary>Other names of the commands. Known after Start.</summary>
-    public string[] Aliases { get; private set; } = [];
 
     public void Start()
     {
@@ -72,9 +69,7 @@ public sealed class GuildModule : IDisposable
         foreach (var type in GuildNetwork.MessageTypes) channel.RegisterMessageType(type);
         channel.SetMessageHandler<GuildRequest>(OnRequest);
 
-        RegisterCommand();
-        admin = new GuildAdmin(api, groups, store, guilds, limits);
-        admin.Start();
+        RegisterCommands();
         new GroupCommands(api, groups, store, guilds).Start(logger);
 
         api.Event.PlayerDeath += notices.OnDeath;
@@ -93,29 +88,48 @@ public sealed class GuildModule : IDisposable
 
     // ---- Chat ----
 
-    private void RegisterCommand()
+    private void RegisterCommands()
     {
-        var parsers = api.ChatCommands.Parsers;
-        var command = api.ChatCommands.Create(Commands[0])
+        // "/trks-guilds" lists the commands, "/guild" opens the window. What follows behind them is the same.
+        AddSubcommands(commands.Root);
+        commands.OwnWords = Suggest;
+        commands.AddShortcut(Command, commands.Main, () => CreateShortcut(Command), Suggest);
+        commands.AddHelp(new(Command, commands.Main, Command, $"{commands.Main} open"));
+
+        // The name until TRKS Essentials 0.4.3. Another mod may own it by now.
+        commands.AddShortcut(OldCommand, commands.Main, () => CreateShortcut(OldCommand), Suggest, isOptional: true);
+
+        admin = new GuildAdmin(api, groups, store, guilds, limits);
+        IEnumerable<KeyValuePair<string, string>> AdminWords(IServerPlayer player, string[] arguments) => ToWords(admin.Suggest(player, arguments));
+        if (commands.AddAdmin(GuildAdmin.Area, AdminWords) is not { } command) return;
+        admin.Register(command);
+        AdminCommands.ListSubcommands(command, GuildAdmin.Area, (language, name) => PlayerText.In(language, $"guild-admin-{name}-description"));
+
+        // The name before /op-trks. Remove it in the version after the next release.
+        string newName = $"{AdminCommands.Command} {GuildAdmin.Area}";
+        commands.AddShortcut(GuildAdmin.OldCommand, newName, () => admin.Register(api.ChatCommands.Create(GuildAdmin.OldCommand), handler => ModCommands.Renamed(handler, "/" + newName)), AdminWords, isOptional: true);
+    }
+
+    private IChatCommand CreateShortcut(string name)
+        => AddSubcommands(api.ChatCommands.Create(name)
             .WithDescription(Text("guild-description"))
             .RequiresPrivilege(Privilege.chat)
             .RequiresPlayer()
-            .HandleWith(OnCommand);
+            .HandleWith(OnCommand));
 
-        // The name until TRKS Essentials 0.4.3. Another mod may own it by now.
-        if (api.ChatCommands.Get(OldCommand) == null)
-        {
-            command.WithAlias(OldCommand);
-            Aliases = [OldCommand];
-        }
+    private IChatCommand AddSubcommands(IChatCommand command)
+    {
+        var parsers = api.ChatCommands.Parsers;
 
         void Add(string name, ICommandArgumentParser[] arguments, System.Func<IServerPlayer, TextCommandCallingArgs, Answer> action)
             => command.BeginSubCommand(name)
                 .WithDescription(Text($"guild-{name}-description"))
+                .RequiresPlayer()
                 .WithArgs(arguments)
                 .HandleWith(args => ToResult(action((IServerPlayer)args.Caller.Player!, args)))
                 .EndSubCommand();
 
+        command.BeginSubCommand("open").WithDescription(Text("guild-open-description")).RequiresPlayer().HandleWith(OnCommand).EndSubCommand();
         Add("home", [parsers.OptionalWord("name")], (player, args) => homes.Go(player, guilds.ActiveGuild(player), Word(args, 0)));
         Add("sethome", [parsers.OptionalWord("name")], (player, args) => homes.Set(player, guilds.ActiveGuild(player), Word(args, 0)));
         Add("delhome", [parsers.Word("name")], (player, args) => homes.Delete(player, guilds.ActiveGuild(player), Word(args, 0)));
@@ -128,20 +142,22 @@ public sealed class GuildModule : IDisposable
                 ? guilds.HandOver(player, guilds.ActiveGuild(player), Word(args, 0))
                 : (true, player.Translate("guild-leader-confirm", Word(args, 0))));
         Add("notices", [parsers.WordRange("state", "on", "off")], (player, args) => SetNotices(player, Word(args, 0) == "on"));
+        return command;
     }
 
-    /// <summary>Words the chat can offer for the next argument of a command.</summary>
-    /// <param name="command">One of Commands.</param>
-    /// <param name="arguments">The finished arguments before it.</param>
-    public IEnumerable<Suggestion> Suggest(IServerPlayer player, string command, string[] arguments)
-    {
-        if (command == GuildAdmin.Command) return admin.Suggest(player, arguments);
+    private static IEnumerable<KeyValuePair<string, string>> ToWords(IEnumerable<Suggestion> suggestions) => suggestions.Select(word => KeyValuePair.Create(word.Value, word.Hint));
 
+    private IEnumerable<KeyValuePair<string, string>> Suggest(IServerPlayer player, string[] arguments) => ToWords(FindWords(player, arguments));
+
+    /// <summary>Words the chat can offer for the next argument of /guild and /trks-guilds.</summary>
+    /// <param name="arguments">The finished arguments before it.</param>
+    private IEnumerable<Suggestion> FindWords(IServerPlayer player, string[] arguments)
+    {
         int guild = guilds.ActiveGuild(player);
         if (arguments.Length == 0)
         {
             var rights = guilds.RightsOf(guild, player.PlayerUID);
-            var words = new List<string>();
+            var words = new List<string> { "open" };
             if (homes.Max > 0 && rights.HasFlag(GuildRights.UseHomes)) words.Add("home");
             if (homes.Max > 0 && rights.HasFlag(GuildRights.SetHomes)) words.AddRange(["sethome", "delhome"]);
             if (rights.HasFlag(GuildRights.AssignRanks)) words.Add("rank");
@@ -225,7 +241,7 @@ public sealed class GuildModule : IDisposable
         sampleUntilMs.Remove(player.PlayerUID);
     }
 
-    // ---- Tests for /op-debug, nothing of them is saved ----
+    // ---- Tests for /op-trks debug, nothing of them is saved ----
 
     private Answer ShowSampleHealth(IServerPlayer? player, string language)
     {

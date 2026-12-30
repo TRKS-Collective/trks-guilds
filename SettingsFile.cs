@@ -9,7 +9,7 @@ using Answer = (bool Success, string Text);
 
 namespace TrksGuilds;
 
-/// <summary>Reads trksguilds.json, at the start and again for "/reload guilds".</summary>
+/// <summary>Reads trksguilds.json, at the start and again for "/op-trks reload guilds".</summary>
 public class SettingsFile
 {
     private const string FileName = "trksguilds.json";
