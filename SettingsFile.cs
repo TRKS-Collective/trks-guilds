@@ -16,7 +16,8 @@ public class SettingsFile
     private const string EssentialsFile = "trksessentials.json";
 
     // The list of mods and the update check are only started together with the server.
-    private static readonly string[] NeedRestart = [nameof(GuildsConfig.JoinMessage), nameof(GuildsConfig.UpdateCheck)];
+    private static readonly string[] NeedRestart = [nameof(GuildsConfig.JoinMessage), nameof(GuildsConfig.UpdateCheck),
+        nameof(GuildsConfig.ConsoleReport), nameof(GuildsConfig.ConsoleLogo), nameof(GuildsConfig.UpdatePopup)];
 
     private readonly ICoreServerAPI api;
     private readonly ILogger logger;
@@ -42,7 +43,10 @@ public class SettingsFile
         catch (Exception e)
         {
             logger.Warning("Could not read {0} again, the settings stay as they are: {1}", FileName, e.Message);
-            return (false, PlayerText.In(language, "reload-broken", FileName, e.Message.Replace("<", "&lt;")));
+
+            // The game formats every answer once more, so braces in it would be an error.
+            string reason = e.Message.Replace("<", "&lt;").Replace('{', '(').Replace('}', ')');
+            return (false, PlayerText.In(language, "reload-broken", FileName, reason));
         }
 
         var changed = new List<string>();
@@ -99,6 +103,9 @@ public class SettingsFile
             config = section.AsObject(config) ?? config;
             config.JoinMessage = old["JoinMessage"].AsBool(true);
             config.UpdateCheck = old["UpdateCheck"].AsBool(true);
+            config.ConsoleReport = old["ConsoleReport"].AsBool(true);
+            config.ConsoleLogo = old["ConsoleLogo"].AsString("auto");
+            config.UpdatePopup = old["UpdatePopup"].AsString("admins");
             logger.Notification("Took over the guild settings from {0}.", EssentialsFile);
         }
         catch (Exception e)

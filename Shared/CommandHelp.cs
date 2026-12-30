@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using HarmonyLib;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
@@ -68,7 +69,11 @@ public class CommandHelp
                 .Append(syntax == "" ? "" : Colored(Cyan, syntax + " "))
                 .Append($" {Text($"help-{command}")}");
         }
-        return text.Append("\r\n").Append(Colored(Orange, Text("help-keys"))).ToString();
+        text.Append("\r\n").Append(Colored(Orange, Text("help-keys")));
+        if (args.Caller.Player != null) return text.ToString();
+
+        // The server console shows tags as text and cannot write braces.
+        return Regex.Replace(text.ToString(), "<[^>]+>", "").Replace('{', '[').Replace('}', ']');
     }
 
     private static string Colored(string color, string text) => $"<font color=\"#{color}\">{text}</font>";
