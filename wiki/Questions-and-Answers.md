@@ -19,6 +19,9 @@ An old version of TRKS Essentials is still installed, 0.6.0 or older. Update it 
 **Are my guilds from TRKS Essentials gone?**
 No. Guilds, ranks, homes, alliances and settings are taken over by themselves.
 
+**Is the mod available in my language?**
+It comes in English and German. You can [ask for another language](https://github.com/TRKS-Collective/trks-guilds/issues/new/choose) or [translate it yourself](https://github.com/TRKS-Collective/.github/blob/main/TRANSLATING.md), without any coding.
+
 ## Still stuck?
 
 The quickest way to reach us is our [Discord](https://discord.gg/jAdVBVCfq). You can also open an [issue on GitHub](https://github.com/TRKS-Collective/trks-guilds/issues). Please tell us the version of the mod and of the game, and what the server log says.

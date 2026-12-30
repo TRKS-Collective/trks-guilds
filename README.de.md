@@ -178,7 +178,7 @@ Die Datei ist `ModConfig/trksguilds.json` im Datenordner. `/op-trks reload guild
 | `ConsoleLogo` | `auto` | Das Logo darin. `auto` nimmt einfache Zeichen, wenn die Konsole das echte nicht zeigen kann, `full` und `plain` erzwingen eins davon, `off` lässt das Logo weg. |
 | `UpdatePopup` | `admins` | Wer das Popup im Spiel sieht, wenn es ein Update gibt: `admins`, `all` (alle) oder `off` (niemand). `off` in einer TRKS-Mod gilt für alle. Braucht `UpdateCheck`. |
 
-Die Antworten der Befehle folgen der Sprache des jeweiligen Spielers, auf Deutsch oder Englisch.
+Die Antworten der Befehle folgen der Sprache des jeweiligen Spielers. Deutsch und Englisch sind dabei, Texte ohne Übersetzung erscheinen auf Englisch.
 
 ## <img src="docs/icons/server.svg" width="24" height="24" align="top" alt=""> Testmodus für Admins
 
@@ -202,6 +202,10 @@ dotnet build -c Release
 ```
 
 Die fertige Zip liegt danach in `Releases/`.
+
+## <img src="docs/icons/translate.svg" width="24" height="24" align="top" alt=""> Sprachen
+
+Die Mod gibt es auf Deutsch und Englisch. Du kannst eine [weitere Sprache anfragen](https://github.com/TRKS-Collective/trks-guilds/issues/new/choose) oder [selbst übersetzen](https://github.com/TRKS-Collective/.github/blob/main/TRANSLATING.de.md), ganz ohne Programmieren. Die Texte liegen in [`assets/trksguilds/lang`](https://github.com/TRKS-Collective/trks-guilds/tree/main/assets/trksguilds/lang).
 
 ## <img src="docs/icons/contact.svg" width="24" height="24" align="top" alt=""> Kontakt
 
