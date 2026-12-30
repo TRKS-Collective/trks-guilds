@@ -32,4 +32,4 @@ Die Datei ist `ModConfig/trksguilds.json` im Datenordner. `/op-trks reload guild
 | `ConsoleLogo` | `auto` | Das Logo darin. `auto` nimmt einfache Zeichen, wenn die Konsole das echte nicht zeigen kann, `full` und `plain` erzwingen eins davon, `off` lässt das Logo weg. |
 | `UpdatePopup` | `admins` | Wer das Popup im Spiel sieht, wenn es ein Update gibt: `admins`, `all` (alle) oder `off` (niemand). `off` in einer TRKS-Mod gilt für alle. Braucht `UpdateCheck`. |
 
-Die Antworten der Befehle folgen der Sprache des jeweiligen Spielers, auf Deutsch oder Englisch.
+Die Antworten der Befehle folgen der Sprache des jeweiligen Spielers. Deutsch und Englisch sind dabei, Texte ohne Übersetzung erscheinen auf Englisch.

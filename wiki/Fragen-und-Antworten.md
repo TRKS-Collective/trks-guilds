@@ -19,6 +19,9 @@ Es ist noch eine alte Version von TRKS Essentials installiert, 0.6.0 oder älter
 **Sind meine Gilden aus TRKS Essentials weg?**
 Nein. Gilden, Ränge, Homes, Allianzen und Einstellungen werden von selbst übernommen.
 
+**Gibt es die Mod in meiner Sprache?**
+Es gibt sie auf Deutsch und Englisch. Du kannst eine [weitere Sprache anfragen](https://github.com/TRKS-Collective/trks-guilds/issues/new/choose) oder [selbst übersetzen](https://github.com/TRKS-Collective/.github/blob/main/TRANSLATING.de.md), ganz ohne Programmieren.
+
 ## Nichts davon hilft?
 
 Am schnellsten erreichst du uns auf unserem [Discord](https://discord.gg/jAdVBVCfq). Du kannst auch ein [Issue auf GitHub](https://github.com/TRKS-Collective/trks-guilds/issues) eröffnen. Schreib uns bitte die Version der Mod und des Spiels dazu und was im Server-Log steht.
