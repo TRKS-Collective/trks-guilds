@@ -5,6 +5,7 @@ using TrksGuilds.Guild;
 using TrksGuilds.Shared;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
+using Vintagestory.API.Config;
 using Vintagestory.API.Server;
 
 namespace TrksGuilds;
@@ -17,8 +18,9 @@ public class TrksGuildsModSystem : ModSystem
     private const string HelpTopic = "guilds";
     private const string Repository = "https://github.com/TRKS-Collective/trks-guilds";
     private const string ModDbPage = "";
-    private const string EssentialsId = "trksessentials";
+    private const string EssentialsId = "trksessentials", FirstEssentialsWithoutGuilds = "0.6.1";
 
+    private ModCommands? commands;
     private GuildModule? guilds;
     private GuildClient? client;
     private UpdateCheck? updateCheck;
@@ -28,28 +30,24 @@ public class TrksGuildsModSystem : ModSystem
 
     public override void StartServerSide(ICoreServerAPI api)
     {
-        // Another mod may own the guilds, an old version of TRKS Essentials for example. The settings are not touched then.
-        if (api.ChatCommands.Get("guild") != null)
+        // An old version of TRKS Essentials may own the guilds. The settings are not touched then.
+        if (IsRunByEssentials(api))
         {
             StayOff(api);
             return;
         }
 
         var settings = new SettingsFile(api, Mod.Logger);
-        new ConsoleReport(api, Mod, settings.Current.ConsoleReport, settings.Current.ConsoleLogo, _ => []);
+        new ConsoleReport(api, Mod, settings.Current.ConsoleReport, settings.Current.ConsoleLogo, language => commands?.ConsoleNotes(language) ?? []);
         UpdatePopup.Start(api, settings.Current.UpdatePopup);
         var clients = new ClientPresence(api);
-        guilds = new GuildModule(api, settings.Current, clients, new SafeTeleport(api), Mod.Logger);
+        commands = new ModCommands(api, Mod.Logger, HelpTopic);
+        guilds = new GuildModule(api, settings.Current, commands, clients, new SafeTeleport(api), Mod.Logger);
         guilds.Start();
-        foreach (string command in guilds.Commands.Concat(guilds.Aliases))
-        {
-            SharedCommands.Add(api, command, (player, arguments) => guilds.Suggest(player, command, arguments).Select(word => KeyValuePair.Create(word.Value, word.Hint)));
-        }
-
-        string[] reload = ReloadCommand.Register(api, Mod.Logger, HelpTopic, settings.Reload) ? [ReloadCommand.Command] : [];
-        string[] debug = DebugCommand.Register(api, Mod.Logger) ? [DebugCommand.Command] : [];
-        clients.Commands = () => [.. guilds.Commands, .. guilds.Aliases, HelpTopic, .. reload, .. debug];
-        new CommandHelp(api, Mod.Info!, HelpTopic, [.. guilds.Commands, .. reload, .. debug]).Start(Mod.Logger);
+        ReloadCommand.Register(commands, settings.Reload);
+        DebugCommand.Register(commands);
+        clients.Commands = () => commands.Names;
+        new CommandHelp(commands, Mod.Info!).Start();
 
         if (!settings.Current.JoinMessage) return;
         var message = new ActiveModsMessage(api, Mod.Info!, Repository, ModDbPage);
@@ -73,18 +71,20 @@ public class TrksGuildsModSystem : ModSystem
         updateCheck?.Dispose();
     }
 
+    private static bool IsRunByEssentials(ICoreServerAPI api)
+        => api.ModLoader.GetMod(EssentialsId) is { } essentials
+            && GameVersion.IsNewerVersionThan(FirstEssentialsWithoutGuilds, essentials.Info!.Version)
+            && api.ChatCommands.Get("guild") != null;
+
     /// <summary>TRKS Essentials 0.5.0 and 0.6.0 still have the guilds themselves. Two mods must never change the same guilds.</summary>
     private void StayOff(ICoreServerAPI api)
     {
-        bool isEssentials = api.ModLoader.IsModEnabled(EssentialsId);
-        Mod.Logger.Warning(isEssentials
-            ? "TRKS Guilds stays off, because this version of TRKS Essentials still has the guilds itself. Update TRKS Essentials to 0.6.1 or newer."
-            : "TRKS Guilds stays off, because another mod already uses /guild.");
-        new ConsoleReport(api, Mod, true, null, language => [new(ConsoleReport.Off, PlayerText.In(language, isEssentials ? "console-off-essentials" : "console-off-other"))]);
+        Mod.Logger.Warning("TRKS Guilds stays off, because this version of TRKS Essentials still has the guilds itself. Update TRKS Essentials to 0.6.1 or newer.");
+        new ConsoleReport(api, Mod, true, null, language => [new(ConsoleReport.Off, PlayerText.In(language, "console-off-essentials"))]);
         UpdatePopup.Start(api, null);
         api.Event.PlayerNowPlaying += player =>
         {
-            if (player.HasPrivilege(Privilege.controlserver)) player.Tell(isEssentials ? "stays-off-essentials" : "stays-off-other");
+            if (player.HasPrivilege(Privilege.controlserver)) player.Tell("stays-off-essentials");
         };
     }
 }

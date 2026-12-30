@@ -11,12 +11,11 @@ using Answer = (bool Success, string Text);
 namespace TrksGuilds.Guild;
 
 /// <summary>
-/// /op-guild lets server admins change every guild, also from the server console and without being a member. All TRKS mods name
-/// their admin commands like this: /op- and the name of the feature.
+/// "/op-trks guilds" lets server admins change every guild, also from the server console and without being a member.
 /// </summary>
 public class GuildAdmin
 {
-    public const string Command = "op-guild";
+    public const string Area = "guilds", OldCommand = "op-guild";
 
     private const string Confirm = "confirm";
 
@@ -35,24 +34,25 @@ public class GuildAdmin
         this.limits = limits;
     }
 
-    public void Start()
+    /// <param name="command">Gets all subcommands.</param>
+    /// <param name="wrap">Changes every handler, for the old name of the command.</param>
+    public IChatCommand Register(IChatCommand command, System.Func<OnCommandDelegate, OnCommandDelegate>? wrap = null)
     {
         var parsers = api.ChatCommands.Parsers;
-        var command = api.ChatCommands.Create(Command)
-            .WithDescription(Text(Lang.CurrentLocale, "guild-admin-description"))
+        command.WithDescription(Text(Lang.CurrentLocale, "guild-admin-description"))
             .RequiresPrivilege(Privilege.controlserver);
 
         void Add(string name, ICommandArgumentParser[] arguments, System.Func<string, string[], Answer> action)
             => command.BeginSubCommand(name)
                 .WithDescription(Text(Lang.CurrentLocale, $"guild-admin-{name}-description"))
                 .WithArgs(arguments)
-                .HandleWith(args =>
+                .HandleWith((wrap ?? (handler => handler))(args =>
                 {
                     guilds.TakeOverChanges(); // So the answer fits to what admins did with /group just before.
                     string[] words = arguments.Select((_, index) => args.Parsers[index].IsMissing ? "" : (args[index] as string ?? "").Trim()).ToArray();
                     var (success, text) = action(PlayerText.LanguageOf(args.Caller), words);
                     return success ? TextCommandResult.Success(text) : TextCommandResult.Error(text);
-                })
+                }))
                 .EndSubCommand();
 
         Add("list", [], (language, _) => List(language));
@@ -63,6 +63,7 @@ public class GuildAdmin
         Add("delhome", [parsers.Word("guild"), parsers.Word("home")], (language, words) => DeleteHome(language, words[0], words[1]));
         Add("disband", [parsers.Word("guild"), parsers.OptionalWord(Confirm)], (language, words) => Disband(language, words[0], words[1]));
         Add("clearwait", [parsers.Word("player")], (language, words) => ClearWait(language, words[0]));
+        return command;
     }
 
     public IEnumerable<Suggestion> Suggest(IServerPlayer player, string[] arguments)

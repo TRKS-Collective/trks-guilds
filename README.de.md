@@ -36,7 +36,7 @@ Was wo funktioniert:
 | **Gilden-Homes** | `/guild home`, `/guild sethome`, `/guild delhome` | + im Fenster, auch für Verbündete |
 | **Allianzen und Farben** | Sie gelten für alle | + im Fenster anfragen, zustimmen und wählen |
 | **Auf dem Bildschirm** | Nichts | + Lebensanzeige, farbige Namen |
-| **Admins** | `/op-guild`, `/reload guilds` | Nichts weiter nötig |
+| **Admins** | `/op-trks guilds`, `/op-trks reload guilds` | Nichts weiter nötig |
 | **Chat** | `/help guilds` | + `.guild` geht wie `/guild` |
 
 Ist die Mod nur auf dem Client, kannst du Servern ohne sie ganz normal beitreten. Das Spiel schaltet sie dort ab.
@@ -71,7 +71,7 @@ Ist die Mod nur auf dem Client, kannst du Servern ohne sie ganz normal beitreten
     </td>
     <td width="50%" valign="top">
       <h3><img src="docs/icons/settings.svg" width="24" height="24" align="top" alt=""> Für Admins</h3>
-      <p><code>/op-guild</code> ändert jede Gilde, <code>/reload guilds</code> liest die Einstellungen ohne Neustart neu ein.</p>
+      <p><code>/op-trks guilds</code> ändert jede Gilde, <code>/op-trks reload guilds</code> liest die Einstellungen ohne Neustart neu ein.</p>
     </td>
   </tr>
 </table>
@@ -129,22 +129,24 @@ Drück `Strg+P` oder gib `/guild` ein, um das Fenster zu öffnen. Die Taste kann
 | `/guild leader {Spieler}` | Übergibt die Leitung, nachdem du es bestätigt hast. |
 | `/guild notices {on\|off}` | Schaltet die kurzen Hinweise ein oder aus. |
 
-**Für Admins.** `/op-guild` ändert jede Gilde, auch aus der Server-Konsole und ohne Mitglied zu sein. Dafür brauchst du das Recht `controlserver`.
+Jeder Befehl hat auch einen langen Namen, der mit `/trks-guilds` beginnt: `/trks-guilds home` macht dasselbe wie `/guild home`. Die langen Namen gehen immer. Belegt eine andere Mod schon einen kurzen, fehlt nur dieser, und die Startmeldung in der Server-Konsole sagt es dir. `/trks-guilds open` öffnet das Fenster, und `/trks-guilds` allein listet die Befehle auf.
+
+**Für Admins.** `/op-trks guilds` ändert jede Gilde, auch aus der Server-Konsole und ohne Mitglied zu sein. Dafür brauchst du das Recht `controlserver`. Der alte Name `/op-guild` geht vorerst weiter, und `/op-trks` listet die Admin-Befehle aller TRKS-Mods auf.
 
 | Befehl | Was er macht |
 |---|---|
-| `/op-guild list` | Zeigt alle Gilden mit ihren Leitern und alle gewöhnlichen Gruppen. |
-| `/op-guild convert {Gruppe}` | Macht aus jeder Gruppe eine Gilde, auch wenn der Besitzer offline ist oder warten müsste. |
-| `/op-guild leader {Gilde} {Spieler}` | Macht ein Mitglied zum Leiter. |
-| `/op-guild rank {Gilde} {Spieler} {Rang}` | Gibt einem Mitglied einen Rang. |
-| `/op-guild rename {Gilde} {Name}` | Benennt eine Gilde um. |
-| `/op-guild delhome {Gilde} {Home}` | Löscht ein Gilden-Home. |
-| `/op-guild disband {Gilde}` | Löst eine Gilde auf, nachdem du es bestätigt hast. |
-| `/op-guild clearwait {Spieler}` | Lässt einen Spieler sofort einer Gilde beitreten oder eine gründen. |
+| `/op-trks guilds list` | Zeigt alle Gilden mit ihren Leitern und alle gewöhnlichen Gruppen. |
+| `/op-trks guilds convert {Gruppe}` | Macht aus jeder Gruppe eine Gilde, auch wenn der Besitzer offline ist oder warten müsste. |
+| `/op-trks guilds leader {Gilde} {Spieler}` | Macht ein Mitglied zum Leiter. |
+| `/op-trks guilds rank {Gilde} {Spieler} {Rang}` | Gibt einem Mitglied einen Rang. |
+| `/op-trks guilds rename {Gilde} {Name}` | Benennt eine Gilde um. |
+| `/op-trks guilds delhome {Gilde} {Home}` | Löscht ein Gilden-Home. |
+| `/op-trks guilds disband {Gilde}` | Löst eine Gilde auf, nachdem du es bestätigt hast. |
+| `/op-trks guilds clearwait {Spieler}` | Lässt einen Spieler sofort einer Gilde beitreten oder eine gründen. |
 
 ## <img src="docs/icons/settings.svg" width="24" height="24" align="top" alt=""> Einstellungen
 
-Die Datei ist `ModConfig/trksguilds.json` im Datenordner. `/reload guilds` liest sie bei laufendem Server neu ein, für Spieler mit dem Recht `controlserver` und in der Server-Konsole. Nur `JoinMessage`, `UpdateCheck`, `ConsoleReport`, `ConsoleLogo` und `UpdatePopup` brauchen einen Neustart, ebenso eine neue Version der Mod.
+Die Datei ist `ModConfig/trksguilds.json` im Datenordner. `/op-trks reload guilds` liest sie bei laufendem Server neu ein, für Spieler mit dem Recht `controlserver` und in der Server-Konsole. Nur `JoinMessage`, `UpdateCheck`, `ConsoleReport`, `ConsoleLogo` und `UpdatePopup` brauchen einen Neustart, ebenso eine neue Version der Mod.
 
 ```json
 {
@@ -180,16 +182,16 @@ Die Antworten der Befehle folgen der Sprache des jeweiligen Spielers, auf Deutsc
 
 ## <img src="docs/icons/server.svg" width="24" height="24" align="top" alt=""> Testmodus für Admins
 
-Mit `/op-debug on` probieren Admins aus, was sonst eine neue Version oder andere Spieler braucht. Der Befehl geht auch in der Server-Konsole, und alle TRKS-Mods teilen ihn sich. Beispiele sind mit `[Test]` markiert. Nichts davon wird gespeichert, und echte neue Versionen meldet das Popup danach trotzdem. `/op-debug off` oder ein Neustart des Servers schaltet den Testmodus wieder aus.
+Mit `/op-trks debug on` probieren Admins aus, was sonst eine neue Version oder andere Spieler braucht. Der Befehl geht auch in der Server-Konsole, und alle TRKS-Mods teilen ihn sich. Beispiele sind mit `[Test]` markiert. Nichts davon wird gespeichert, und echte neue Versionen meldet das Popup danach trotzdem. `/op-trks debug off` oder ein Neustart des Servers schaltet den Testmodus wieder aus.
 
 | Befehl | Was er macht |
 |---|---|
-| `/op-debug guild-health` | Zeigt 30 Sekunden lang vier erfundene Mitglieder in der Lebensanzeige. |
-| `/op-debug guild-notices` | Zeigt die Hinweise aus dem Gilden-Chat mit erfundenen Namen, im allgemeinen Chat. |
-| `/op-debug popup` | Das Update-Popup mit erfundenen Versionen. |
-| `/op-debug chat` | Die Chatmeldung mit erfundenen Versionen. |
-| `/op-debug console` | Die Startmeldung noch einmal in der Server-Konsole, dazu erfundene Updates. |
-| `/op-debug check` | Startet sofort eine echte Update-Prüfung, höchstens einmal pro Minute. |
+| `/op-trks debug guild-health` | Zeigt 30 Sekunden lang vier erfundene Mitglieder in der Lebensanzeige. |
+| `/op-trks debug guild-notices` | Zeigt die Hinweise aus dem Gilden-Chat mit erfundenen Namen, im allgemeinen Chat. |
+| `/op-trks debug popup` | Das Update-Popup mit erfundenen Versionen. |
+| `/op-trks debug chat` | Die Chatmeldung mit erfundenen Versionen. |
+| `/op-trks debug console` | Die Startmeldung noch einmal in der Server-Konsole, dazu erfundene Updates. |
+| `/op-trks debug check` | Startet sofort eine echte Update-Prüfung, höchstens einmal pro Minute. |
 
 ## <img src="docs/icons/build.svg" width="24" height="24" align="top" alt=""> Bauen
 
