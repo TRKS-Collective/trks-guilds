@@ -2,12 +2,13 @@
 
 Version **0.2.0**. Zum Herunterladen gibt es bisher **0.1.0**. Neu in 0.2.0 und deshalb in 0.1.0 noch nicht enthalten:
 
+- Die Mod braucht [TRKS Core](https://github.com/TRKS-Collective/trks-core/blob/main/README.de.md), die gemeinsame Basis aller TRKS-Mods
 - Lange Namen für alle Befehle, zum Beispiel `/trks-guilds home`
 - Admin-Befehle unter `/op-trks`, aus `/op-guild` wurde `/op-trks guilds`
 - Neue Startmeldung in der Konsole eines eigenständigen Servers
 - Update-Popup im Spiel
 - Testmodus `/op-trks debug`
-- Die Einstellungen `ConsoleReport`, `ConsoleLogo` und `UpdatePopup`
+- Die Einstellungen für Meldungen und Updates stehen jetzt in `trkscore.json`, einmal für alle TRKS-Mods
 
 Alle Änderungen stehen im [Changelog](https://github.com/TRKS-Collective/trks-guilds/blob/main/CHANGELOG.md) (englisch).
 
@@ -17,10 +18,10 @@ Betritt ein Admin den Server, zeigt eine farbige Liste im Chat die installierten
 
 Ab 0.2.0 kommen zwei Stellen dazu:
 
-- **Popup im Spiel:** Es erscheint einmal pro neuer Version und schließt sich nach einer Minute von selbst. Standardmäßig sehen es nur Admins, im Einzelspieler bist das du. Es braucht eine der TRKS-Mods in deinem eigenen Spiel.
+- **Popup im Spiel:** Es erscheint einmal pro neuer Version und schließt sich nach einer Minute von selbst. Standardmäßig sehen es nur Admins, im Einzelspieler bist das du. Es braucht TRKS Core in deinem eigenen Spiel.
 - **Startmeldung:** Die Konsole eines eigenständigen Servers zeigt alle TRKS-Mods mit Version, fehlende Abhängigkeiten und das Ergebnis der Update-Prüfung.
 
-Alles davon änderst du unter [Einstellungen](Einstellungen).
+Alles davon änderst du in den [Einstellungen von TRKS Core](https://github.com/TRKS-Collective/trks-core/blob/main/README.de.md#einstellungen).
 
 ## Testmodus
 

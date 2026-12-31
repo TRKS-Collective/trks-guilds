@@ -1,5 +1,8 @@
+**Die Mod fehlt nach dem Start.**
+Lege TRKS Core in denselben `Mods`-Ordner. Ohne Core lässt das Spiel TRKS Guilds weg, und im Log steht, dass `trkscore` fehlt.
+
 **Das Fenster öffnet sich nicht.**
-Du brauchst die Mod auch in deinem eigenen Spiel. Ohne sie zeigt `/guild` die Mitglieder im Chat.
+Du brauchst TRKS Guilds und TRKS Core auch in deinem eigenen Spiel, in denselben Versionen wie auf dem Server. Bei einer anderen Version schaltet das Spiel die Mod ohne Hinweis ab. Nach einem Update von TRKS Core das ganze Spiel neu starten. Ohne sie zeigt `/guild` die Mitglieder im Chat.
 
 **Ich kann keiner Gilde beitreten.**
 Nachdem du eine verlassen oder aufgelöst hast, wartest du 24 Stunden, und innerhalb von sieben Tagen kannst du zwei neue Gilden betreten oder gründen. Admins beenden die Wartezeit mit `/op-trks guilds clearwait {Spieler}` (in 0.1.0 `/op-guild`) oder ändern die Grenzen in den [Einstellungen](Einstellungen).

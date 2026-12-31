@@ -4,7 +4,7 @@
 
 | Command | What it does |
 |---|---|
-| `/guild` | Opens the window. Without the mod on your side, it lists the members in the chat. |
+| `/guild` | Opens the window. Without this mod and TRKS Core on your side, it lists the members in the chat. |
 | `/guild home {name}` | Teleports you to a guild home. |
 | `/guild sethome {name}`, `/guild delhome {name}` | Sets or deletes a guild home. |
 | `/guild create {name}` | Founds a guild. |

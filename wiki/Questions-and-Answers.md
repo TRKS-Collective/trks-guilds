@@ -1,5 +1,8 @@
+**The mod is missing after the start.**
+Put TRKS Core into the same `Mods` folder. Without it the game leaves TRKS Guilds out, and the log says `trkscore` is missing.
+
 **The window does not open.**
-It needs the mod in your own game too. Without it, `/guild` lists the members in the chat.
+It needs TRKS Guilds and TRKS Core in your own game too, in the same versions as on the server. With another version the game switches the mod off without telling you. After an update of TRKS Core, restart the whole game. Without them, `/guild` lists the members in the chat.
 
 **I cannot join a guild.**
 After leaving or disbanding one you wait 24 hours, and you can join or found two new guilds within seven days. Admins can end the wait with `/op-trks guilds clearwait {player}` (`/op-guild` in 0.1.0) or change the limits in the [settings](Settings).

@@ -78,14 +78,15 @@ If the mod is only on the client, you can join servers without it as usual. The 
 
 ## <img src="docs/icons/install.svg" width="24" height="24" align="top" alt=""> Install
 
-1. Download the zip from the [releases](https://github.com/TRKS-Collective/trks-guilds/releases). **Server:** put it into the `Mods` folder of the server. **Client, optional:** put the same zip into `VintagestoryData/Mods` of your own game. For single player, only that one.
+1. Download two zips: TRKS Guilds from the [releases](https://github.com/TRKS-Collective/trks-guilds/releases), and [TRKS Core](https://github.com/TRKS-Collective/trks-core/releases), the shared base of all TRKS mods. Without it TRKS Guilds does not start. **Server:** put both into the `Mods` folder of the server. **Client, optional:** put the same two zips into `VintagestoryData/Mods` of your own game, in the same versions as on the server. For single player, only there.
 2. If you use TRKS Essentials 0.5.0 or 0.6.0, update it to 0.6.1 or newer at the same time.
 3. Start the game or server once. The settings file is created.
+4. When you update later, delete the old zips. After an update of TRKS Core, restart the whole game.
 
 > [!IMPORTANT]
 > **Coming from TRKS Essentials?** Until 0.6.0 the guilds were a part of it. Your guilds, ranks, homes, alliances and settings are taken over, you do not have to do anything. As long as an old version of TRKS Essentials is installed, TRKS Guilds stays off and tells admins so. Nothing runs twice.
 
-You do not need any other mod. With [TRKS Essentials](https://github.com/TRKS-Collective/trks-essentials) the chat also completes the guild commands with `Tab`.
+With [TRKS Essentials](https://github.com/TRKS-Collective/trks-essentials) the chat also completes the guild commands with `Tab`.
 
 ## <img src="docs/icons/guild.svg" width="24" height="24" align="top" alt=""> Guilds
 
@@ -119,7 +120,7 @@ Press `Ctrl+P` or type `/guild` to open the window. You can change the key in th
 
 | Command | What it does |
 |---|---|
-| `/guild` | Opens the window. Without the mod on your side, it lists the members in the chat. |
+| `/guild` | Opens the window. Without this mod and TRKS Core on your side, it lists the members in the chat. |
 | `/guild home {name}` | Teleports you to a guild home. |
 | `/guild sethome {name}`, `/guild delhome {name}` | Sets or deletes a guild home. |
 | `/guild create {name}` | Founds a guild. |
@@ -146,15 +147,10 @@ Every command also has a long name that starts with `/trks-guilds`: `/trks-guild
 
 ## <img src="docs/icons/settings.svg" width="24" height="24" align="top" alt=""> Settings
 
-The file is `ModConfig/trksguilds.json` in the data folder. `/op-trks reload guilds` reads it again while the server runs, for players with the privilege `controlserver` and in the server console. Only `JoinMessage`, `UpdateCheck`, `ConsoleReport`, `ConsoleLogo` and `UpdatePopup` need a restart, and so does a new version of the mod.
+The file is `ModConfig/trksguilds.json` in the data folder. `/op-trks reload guilds` reads it again while the server runs, for players with the privilege `controlserver` and in the server console. Only a new version of the mod needs a restart.
 
 ```json
 {
-  "JoinMessage": true,
-  "UpdateCheck": true,
-  "ConsoleReport": true,
-  "ConsoleLogo": "auto",
-  "UpdatePopup": "admins",
   "ShowHealth": true,
   "MaxHomes": 2,
   "HomeCooldownSeconds": 0,
@@ -172,11 +168,8 @@ The file is `ModConfig/trksguilds.json` in the data folder. `/op-trks reload gui
 | `MaxGuildsPerPlayer` | `1` | How many guilds a player can be in at the same time. |
 | `HoursBeforeNextGuild` | `24` | Real hours until the next guild after leaving or disbanding one. `0` switches it off. |
 | `MaxNewGuildsPerWeek` | `2` | How many new guilds a player can join or found within seven days. `0` means no limit. |
-| `JoinMessage` | `true` | Shows admins a chat list of the installed TRKS mods with version and links. |
-| `UpdateCheck` | `true` | Looks for newer versions and other TRKS mods on GitHub and in the ModDB, at start and once per hour. Only active together with `JoinMessage`. |
-| `ConsoleReport` | `true` | Shows the start message in the console of a dedicated server. `false` in one TRKS mod switches it off for all of them. |
-| `ConsoleLogo` | `auto` | The logo in it. `auto` uses simple characters if the console cannot show the real one, `full` and `plain` force one of them, `off` leaves the logo out. |
-| `UpdatePopup` | `admins` | Who sees the popup in the game when there is an update: `admins`, `all` or `off`. `off` in one TRKS mod counts for all of them. Needs `UpdateCheck`. |
+
+The chat message, the update check, the popup and the start message are set in `ModConfig/trkscore.json`, once for all TRKS mods. [TRKS Core](https://github.com/TRKS-Collective/trks-core#settings) takes over your old values at the first start.
 
 The answers of the commands follow the language of each player. English and German are included, texts without a translation appear in English.
 
@@ -195,7 +188,7 @@ With `/op-trks debug on` admins can try what otherwise needs a new version or ot
 
 ## <img src="docs/icons/build.svg" width="24" height="24" align="top" alt=""> Build
 
-Install the .NET 10 SDK, set the environment variable `VINTAGE_STORY` to the game folder, then run:
+Install the .NET 10 SDK, and set the environment variable `VINTAGE_STORY` to the game folder. The mod also needs `TrksCore.dll`: clone [trks-core](https://github.com/TRKS-Collective/trks-core) next to this folder and build it first, or set `TRKS_CORE` to a folder with the unpacked zip of TRKS Core. Then run:
 
 ```
 dotnet build -c Release
