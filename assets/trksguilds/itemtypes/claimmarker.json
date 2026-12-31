@@ -1,0 +1,12 @@
+{
+	// Marks the corners of a claim. Players get it from the guild window and lose it afterwards, so there is no recipe.
+	code: "claimmarker",
+	shape: { base: "trksguilds:item/claimmarker" },
+	creativeinventory: { "general": ["*"], "items": ["*"], "trks": ["*"] },
+	maxstacksize: 1,
+	materialDensity: 600,
+	guiTransform: { translation: { x: 0, y: 0, z: 0 }, rotation: { x: -20, y: 35, z: -35 }, origin: { x: 0.5, y: 0.5, z: 0.5 }, scale: 1.7 },
+	fpHandTransform: { origin: { x: 0.5, y: 0.3, z: 0.5 }, scale: 1.6 },
+	tpHandTransform: { translation: { x: -0.7, y: -0.3, z: -0.55 }, origin: { x: 0.5, y: 0.3, z: 0.5 }, scale: 0.8 },
+	groundTransform: { origin: { x: 0.5, y: 0, z: 0.5 }, rotation: { x: 90, y: 0, z: 0 }, scale: 3 }
+}

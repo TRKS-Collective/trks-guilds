@@ -1,13 +1,15 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Cairo;
+using TrksGuilds.Companions;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
 
 namespace TrksGuilds.Guild;
 
-/// <summary>Name and health of the other online members. The player chooses its place, its size and how it looks, see GuildHudDialog.</summary>
+/// <summary>Name and health of the other online members and of the own companions. The player moves it with the mouse whenever the mouse is free. GuildHudDialog changes its size and how it looks.</summary>
 public class GuildHud : HudElement
 {
     public const int DefaultSize = 100, DefaultOpacity = 50;
@@ -21,20 +23,24 @@ public class GuildHud : HudElement
     private static int DefaultLeft => (int)GuiStyle.DialogToScreenPadding;
 
     private GuildOverview overview = new();
-    private bool isAdjusting;
+    private List<CompanionInfo> companions = new();
+    private bool isAdjusting, isHovered;
 
     // Where the player holds the display while moving it, from its corner. Null if they do not.
     private (double X, double Y)? grip;
 
     public GuildHud(ICoreClientAPI capi) : base(capi)
     {
+        capi.Event.MouseDown += OnGrab;
+        capi.Event.MouseMove += OnMove;
+        capi.Event.MouseUp += OnRelease;
     }
 
     public override bool Focusable => false;
 
     public override bool ShouldReceiveKeyboardEvents() => false;
 
-    public override bool ShouldReceiveMouseEvents() => false; // While it is moved, the events come directly, see IsAdjusting.
+    public override bool ShouldReceiveMouseEvents() => false; // They come directly, see "Moving it".
 
     /// <summary>The server can switch the display off for everybody.</summary>
     public bool IsAllowed => overview.ShowHealth;
@@ -79,33 +85,18 @@ public class GuildHud : HudElement
         Compose();
     }
 
-    /// <summary>While this is on, the mouse can move the display, and it shows invented members if nobody is online.</summary>
+    /// <summary>While this is on, the display has a frame, and it shows invented members if nobody is online.</summary>
     public bool IsAdjusting
     {
         get => isAdjusting;
         set
         {
             if (isAdjusting == value) return;
+            LetGo();
             isAdjusting = value;
-            grip = null;
-            if (value)
-            {
-                capi.Event.MouseDown += OnGrab;
-                capi.Event.MouseMove += OnMove;
-                capi.Event.MouseUp += OnRelease;
-            }
-            else
-            {
-                capi.Event.MouseDown -= OnGrab;
-                capi.Event.MouseMove -= OnMove;
-                capi.Event.MouseUp -= OnRelease;
-            }
             Compose();
         }
     }
-
-    /// <summary>Windows that lie above the display and get the clicks there.</summary>
-    public System.Func<int, int, bool> IsCovered { get; set; } = (_, _) => false;
 
     public void Update(GuildOverview newOverview)
     {
@@ -113,9 +104,19 @@ public class GuildHud : HudElement
         Compose();
     }
 
+    public void Update(List<CompanionInfo> newCompanions)
+    {
+        // The news come each time a companion gets a little hungrier, but only these are visible here.
+        bool isSame = newCompanions.Select(LineOf).SequenceEqual(companions.Select(LineOf));
+        companions = newCompanions;
+        if (!isSame) Compose();
+    }
+
     public override void Dispose()
     {
-        IsAdjusting = false;
+        capi.Event.MouseDown -= OnGrab;
+        capi.Event.MouseMove -= OnMove;
+        capi.Event.MouseUp -= OnRelease;
         base.Dispose();
     }
 
@@ -127,17 +128,39 @@ public class GuildHud : HudElement
 
     // ---- Moving it ----
 
+    // These run before any window gets the mouse, so they have to leave alone what belongs to a window above.
+
+    /// <summary>Whether the mouse is free, lies on the display and no window is in between.</summary>
+    private bool IsUnderMouse(int x, int y)
+    {
+        if (!IsOpened() || capi.Input.MouseGrabbed || SingleComposer?.Bounds.PointInside(x, y) != true) return false;
+        return !capi.Gui.OpenedGuis.Any(window => window != this && window.DialogType == EnumDialogType.Dialog && window.ShouldReceiveMouseEvents()
+            && window.Composers.Values.Any(composer => composer.Bounds.PointInside(x, y)));
+    }
+
     private void OnGrab(MouseEvent args)
     {
-        if (args.Button != EnumMouseButton.Left || !IsOpened() || SingleComposer is not { } composer) return;
-        if (!composer.Bounds.PointInside(args.X, args.Y) || IsCovered(args.X, args.Y)) return;
-        grip = (args.X - composer.Bounds.absX, args.Y - composer.Bounds.absY);
+        // With an item in the hand of the mouse, the click is about the item.
+        if (args.Button != EnumMouseButton.Left || !IsUnderMouse(args.X, args.Y) || capi.World.Player?.InventoryManager?.MouseItemSlot?.Empty == false) return;
+        isHovered = true;
+        Compose(isHeld: true); // Without the hint, it would cover the view.
+        grip = (args.X - SingleComposer.Bounds.absX, args.Y - SingleComposer.Bounds.absY);
         args.Handled = true;
     }
 
     private void OnMove(MouseEvent args)
     {
-        if (grip is not { } held || SingleComposer?.Bounds is not { } bounds) return;
+        // The mouse went back to looking around, for example because the player closed the last window with a key.
+        if (capi.Input.MouseGrabbed) LetGo();
+
+        if (grip is not { } held || SingleComposer?.Bounds is not { } bounds)
+        {
+            bool isUnderMouse = IsUnderMouse(args.X, args.Y);
+            if (isUnderMouse == isHovered) return;
+            isHovered = isUnderMouse;
+            Compose();
+            return;
+        }
         double scale = RuntimeEnv.GUIScale;
         var (left, top) = OnScreen((args.X - held.X) / scale, (args.Y - held.Y) / scale, bounds.fixedWidth, bounds.fixedHeight);
         bounds.fixedX = left;
@@ -147,11 +170,19 @@ public class GuildHud : HudElement
 
     private void OnRelease(MouseEvent args)
     {
+        if (grip == null || args.Button != EnumMouseButton.Left) return;
+        LetGo();
+        args.Handled = true;
+    }
+
+    /// <summary>Keeps the place and shows what changed in the meantime.</summary>
+    private void LetGo()
+    {
         if (grip == null) return;
         grip = null;
-        args.Handled = true;
         capi.Settings.Int[LeftSetting] = (int)Math.Round(SingleComposer.Bounds.fixedX);
         capi.Settings.Int[TopSetting] = (int)Math.Round(SingleComposer.Bounds.fixedY);
+        Compose();
     }
 
     /// <summary>The nearest place where all of it is visible, also after the player changed the size of the game window.</summary>
@@ -163,25 +194,31 @@ public class GuildHud : HudElement
 
     // ---- Drawing it ----
 
-    private void Compose()
+    private void Compose(bool isHeld = false)
     {
         // Building it anew would take it out of the hand of the player.
         if (grip != null) return;
 
-        List<GuildPerson> members = overview.Members;
+        // Two groups below each other: the members of the guild and the companions.
+        List<GuildPerson> members = overview.ShowHealth ? overview.Members : [];
         if (isAdjusting && members.Count == 0) members = [Sample("Alva", 15), Sample("Bero", 9), Sample("Cara", 3)];
-        if (!isAdjusting && (!Visible || !overview.ShowHealth) || members.Count == 0)
+        int shown = Math.Min(members.Count, GuildOverview.MaxShown);
+        var lines = members.Take(shown).Select(member => new Line(member.Name, member.Health <= 0 ? GuildClient.Text("guild-dead") : $"{member.Health}/{member.MaxHealth}", member.MaxHealth <= 0 ? 0 : member.Health / (double)member.MaxHealth)).ToList();
+        if (members.Count > shown) lines.Add(new($"+ {members.Count - shown}", "", null));
+        if (companions.Count > 0) lines.Add(new(GuildClient.Text("companion-hud-title"), "", null));
+        lines.AddRange(companions.Select(LineOf));
+        if (!isAdjusting && !Visible || lines.Count == 0)
         {
+            isHovered = false;
             TryClose();
             return;
         }
 
         double scale = Size / 100.0;
         bool compact = Compact;
-        int rows = Math.Min(members.Count, GuildOverview.MaxShown);
         double width = (compact ? 150 : 190) * scale, padding = (compact ? 4 : 8) * scale, rowHeight = (compact ? 19 : 38) * scale, barHeight = (compact ? 16 : 9) * scale;
-        double moreHeight = members.Count > rows ? 18 * scale : 0;
-        double height = rows * rowHeight + 2 * padding + moreHeight;
+        double titleHeight = 18 * scale; // Lines without a bar.
+        double height = lines.Sum(line => line.Share == null ? titleHeight : rowHeight) + 2 * padding;
         double valueWidth = (compact ? 48 : 56) * scale, textInset = compact ? 5 * scale : 0;
         double nameWidth = width - 2 * (padding + textInset) - valueWidth;
 
@@ -194,22 +231,31 @@ public class GuildHud : HudElement
         SingleComposer?.Dispose();
         var composer = capi.Gui.CreateCompo("trksguilds-hud", ElementBounds.Fixed(EnumDialogArea.LeftTop, left, top, width, height))
             .AddStaticCustomDraw(ElementBounds.Fixed(0, 0, width, height), (context, _, bounds) => DrawBackground(context, bounds, GuildColors.Rgba(overview.Color)));
-        for (int i = 0; i < rows; i++)
+        double y = padding;
+        foreach (var line in lines)
         {
-            var member = members[i];
-            double y = padding + i * rowHeight;
+            if (line.Share is not { } share)
+            {
+                composer.AddStaticText(line.Name, Font(), ElementBounds.Fixed(padding + textInset, y, width - 2 * (padding + textInset), titleHeight));
+                y += titleHeight;
+                continue;
+            }
             double textY = compact ? y + 0.5 * scale : y;
-            double share = member.MaxHealth <= 0 ? 0 : Math.Clamp(member.Health / (double)member.MaxHealth, 0, 1);
-            string value = member.Health <= 0 ? GuildClient.Text("guild-dead") : $"{member.Health}/{member.MaxHealth}";
             composer
-                .AddStaticCustomDraw(ElementBounds.Fixed(padding, compact ? y : y + 21 * scale, width - 2 * padding, barHeight), (context, _, bounds) => DrawBar(context, bounds, share))
-                .AddStaticText(Shorten(member.Name, nameFont, nameWidth), nameFont, ElementBounds.Fixed(padding + textInset, textY, nameWidth, 20 * scale))
-                .AddStaticText(value, valueFont, ElementBounds.Fixed(width - padding - textInset - valueWidth, textY, valueWidth, 20 * scale));
+                .AddStaticCustomDraw(ElementBounds.Fixed(padding, compact ? y : y + 21 * scale, width - 2 * padding, barHeight), (context, _, bounds) => DrawBar(context, bounds, Math.Clamp(share, 0, 1)))
+                .AddStaticText(Shorten(line.Name, nameFont, nameWidth), nameFont, ElementBounds.Fixed(padding + textInset, textY, nameWidth, 20 * scale))
+                .AddStaticText(line.Value, valueFont, ElementBounds.Fixed(width - padding - textInset - valueWidth, textY, valueWidth, 20 * scale));
+            y += rowHeight;
         }
-        if (moreHeight > 0) composer.AddStaticText($"+ {members.Count - rows}", Font(), ElementBounds.Fixed(padding + textInset, padding + rows * rowHeight, 60 * scale, 18 * scale));
+        if (isHovered && !isHeld && !isAdjusting) composer.AddAutoSizeHoverText(GuildClient.Text("guild-hud-drag"), CairoFont.WhiteDetailText(), 280, ElementBounds.Fixed(0, 0, width, height), "hint");
         SingleComposer = composer.Compose();
         TryOpen();
     }
+
+    /// <param name="Share">How full the bar is, from 0 to 1. Null for a line without one.</param>
+    private sealed record Line(string Name, string Value, double? Share);
+
+    private static Line LineOf(CompanionInfo info) => new(info.Name, info.HurtHours > 0 ? $"{info.HurtHours} h" : $"{info.Health} %", info.Health / 100.0);
 
     private static GuildPerson Sample(string name, int health) => new() { Name = name, Health = health, MaxHealth = 15 };
 
@@ -230,9 +276,9 @@ public class GuildHud : HudElement
         context.SetSourceRGBA(0.1, 0.08, 0.06, Opacity / 100.0);
         GuiElement.RoundRectangle(context, bounds.drawX, bounds.drawY, bounds.InnerWidth, bounds.InnerHeight, radius);
         context.Fill();
-        if (!isAdjusting) return;
+        if (!isAdjusting && !isHovered) return;
 
-        // A frame, so the player sees what can be moved.
+        // A frame, so the player sees that it can be moved.
         double line = GuiElement.scaled(2);
         context.LineWidth = line;
         context.SetSourceRGBA(color[0], color[1], color[2], 0.9);

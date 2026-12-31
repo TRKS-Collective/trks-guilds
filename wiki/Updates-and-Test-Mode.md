@@ -1,6 +1,6 @@
 ## Which version does this wiki describe?
 
-Version **0.2.0**, the [newest download](https://github.com/TRKS-Collective/trks-guilds/releases/tag/v0.2.0). New since 0.1.0:
+Version **0.4.0**, the [newest download](https://github.com/TRKS-Collective/trks-guilds/releases/tag/v0.4.0). New in 0.4.0: tamed wolves and raccoons as [companions](Companions), corners of claims with the claim marker, finer rights on claims, own guild colours, and every player needs the mod. New in 0.3.0: make and share claims in the guild window, also shown on the map. And you can move the health display directly with the mouse. New in 0.2.0:
 
 - The mod needs [TRKS Core](https://github.com/TRKS-Collective/trks-core), the shared base of all TRKS mods
 - Long names for all commands, for example `/trks-guilds home`
@@ -38,6 +38,7 @@ With `/op-trks debug on` admins can try what otherwise needs a new version or ot
 | `/op-trks debug guild-health` | Shows four invented members in the health display for 30 seconds. |
 | `/op-trks debug map-ping` | Shows a ping of an invented member on your map. Only you see it. |
 | `/op-trks debug guild-notices` | Shows the messages of the guild chat with invented names, in the general chat. |
+| `/op-trks debug guild-claims` | Shows the messages about closed claims with invented names, in the general chat. |
 | `/op-trks debug guild-chat` | Shows the guild name in the chat in all colours. |
 | `/op-trks debug popup` | The update popup with invented versions. |
 | `/op-trks debug chat` | The chat message with invented versions. |

@@ -4,6 +4,8 @@ using System.Linq;
 using System.Text;
 using TrksCore.Api;
 using TrksCore.Internal;
+using TrksGuilds.Claims;
+using TrksGuilds.Companions;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
 using Vintagestory.API.Server;
@@ -38,12 +40,18 @@ public sealed class GuildModule : IDisposable
     // What players with the mod know about their guild while the window is closed.
     private readonly Dictionary<string, byte[]> overviews = new();
 
+    // The same for the claims on their map.
+    private readonly Dictionary<string, byte[]> maps = new();
+    private readonly Dictionary<string, byte[]> claimMarks = new();
+    private readonly Dictionary<string, byte[]> claimRights = new();
+
     // Players who see invented members in the health display for a moment, and until when.
     private readonly Dictionary<string, long> sampleUntilMs = new();
-    private GameGroups groups = null!; // These four are set in Start.
+    private GameGroups groups = null!; // These five are set in Start.
     private Guilds guilds = null!;
     private GuildHomes homes = null!;
     private GuildAdmin admin = null!;
+    private ClaimsModule claims = null!;
     private IServerNetworkChannel? channel;
     private long refreshListener;
 
@@ -59,11 +67,17 @@ public sealed class GuildModule : IDisposable
         notices = new GuildNotices(api, store);
     }
 
+    /// <summary>Set before Start. The commands of the guilds and of the companions share one main command.</summary>
+    public CompanionModule? Companions { get; set; }
+
+    public bool AreInSameGuild(string uid, string otherUid) => store.GuildsOf(uid).Any(guild => guilds.IsMember(guild, otherUid));
+
     public void Start()
     {
         groups = new GameGroups(api, logger);
         guilds = new Guilds(store, groups, limits, notices);
         homes = new GuildHomes(api, config, store, guilds, teleport);
+        claims = new ClaimsModule(api, config, groups, store, guilds, commands.Main);
 
         channel = api.Network.RegisterChannel(GuildNetwork.ChannelName);
         foreach (var type in GuildNetwork.MessageTypes) channel.RegisterMessageType(type);
@@ -80,6 +94,7 @@ public sealed class GuildModule : IDisposable
         DebugCommand.Add(api, PlayerText.Texts, "map-ping", "debug-map-ping", ShowSamplePing);
         DebugCommand.Add(api, PlayerText.Texts, "guild-notices", "debug-guild-notices", ShowSampleNotices);
         DebugCommand.Add(api, PlayerText.Texts, "guild-chat", "debug-guild-chat", ShowSampleChat);
+        DebugCommand.Add(api, PlayerText.Texts, "guild-claims", "debug-guild-claims", ShowSampleClaims);
         refreshListener = api.Event.RegisterGameTickListener(_ => Refresh(), RefreshMs);
     }
 
@@ -88,6 +103,7 @@ public sealed class GuildModule : IDisposable
         api.Event.PlayerDeath -= notices.OnDeath;
         api.Event.PlayerDisconnect -= OnDisconnect;
         api.Event.UnregisterGameTickListener(refreshListener);
+        claims.Dispose();
     }
 
     // ---- Chat ----
@@ -104,14 +120,14 @@ public sealed class GuildModule : IDisposable
     {
         // "/trks-guilds" lists the commands, "/guild" opens the window. What follows behind them is the same.
         AddSubcommands(commands.Root);
-        commands.OwnWords = Suggest;
+        commands.OwnWords = SuggestAll;
         commands.AddShortcut(Command, commands.Main, () => CreateShortcut(Command), Suggest);
         commands.AddHelp(new(Command, commands.Main, Command, $"{commands.Main} open"));
 
         // The name until TRKS Essentials 0.4.3. Another mod may own it by now.
         commands.AddShortcut(OldCommand, commands.Main, () => CreateShortcut(OldCommand), Suggest, isOptional: true);
 
-        admin = new GuildAdmin(api, groups, store, guilds, limits);
+        admin = new GuildAdmin(api, groups, store, guilds, limits, Companions!);
         IEnumerable<KeyValuePair<string, string>> AdminWords(IServerPlayer player, string[] arguments) => ToWords(admin.Suggest(player, arguments));
         if (commands.AddAdmin(GuildAdmin.Area, AdminWords) is not { } command) return;
         admin.Register(command);
@@ -154,10 +170,22 @@ public sealed class GuildModule : IDisposable
                 ? guilds.HandOver(player, guilds.ActiveGuild(player), Word(args, 0))
                 : (true, player.Translate("guild-leader-confirm", Word(args, 0))));
         Add("notices", [parsers.WordRange("state", "on", "off")], (player, args) => SetNotices(player, Word(args, 0) == "on"));
+        Add("land", [parsers.WordRange("access", ClaimsModule.AccessWords)], (player, args) => claims.ShareHere(player, Word(args, 0)));
+
+        // Only for the links in the chat, so nothing suggests or lists it.
+        Add("reshare", [parsers.Int("id"), parsers.WordRange("state", "on", "off")], (player, args) => claims.Reshare(player, (int)args[0], Word(args, 1) == "on"));
         return command;
     }
 
     private static IEnumerable<KeyValuePair<string, string>> ToWords(IEnumerable<Suggestion> suggestions) => suggestions.Select(word => KeyValuePair.Create(word.Value, word.Hint));
+
+    /// <summary>Behind /trks-guilds there are also the companions, which /guild does not have.</summary>
+    private IEnumerable<KeyValuePair<string, string>> SuggestAll(IServerPlayer player, string[] arguments)
+    {
+        if (arguments is [CompanionCommands.Command, ..]) return new CompanionCommands(api, Companions!).Suggest(player, arguments[1..]);
+        var words = Suggest(player, arguments);
+        return arguments.Length == 0 ? words.Append(KeyValuePair.Create(CompanionCommands.Command, player.Translate("help-companion"))) : words;
+    }
 
     private IEnumerable<KeyValuePair<string, string>> Suggest(IServerPlayer player, string[] arguments) => ToWords(FindWords(player, arguments));
 
@@ -174,6 +202,7 @@ public sealed class GuildModule : IDisposable
             if (homes.Max > 0 && rights.HasFlag(GuildRights.SetHomes)) words.AddRange(["sethome", "delhome"]);
             if (rights.HasFlag(GuildRights.AssignRanks)) words.Add("rank");
             if (guilds.IsLeader(guild, player.PlayerUID)) words.Add("leader");
+            if (config.Claims && guild != 0) words.Add("land");
             words.AddRange(["create", "convert", "join", "notices"]);
             return words.Select(word => new Suggestion(word, player.Translate($"guild-{word}-description")));
         }
@@ -187,6 +216,7 @@ public sealed class GuildModule : IDisposable
                 "delhome" => store.HomesOf(guild).Select(home => new Suggestion(home.Name)),
                 "rank" or "leader" => (store.Find(guild)?.Members.Keys ?? Enumerable.Empty<string>()).Where(uid => uid != player.PlayerUID).Select(uid => new Suggestion(groups.NameOf(uid), guilds.RankName(player, guild, uid))),
                 "notices" => [new("on"), new("off")],
+                "land" => ClaimsModule.AccessWords.Select(word => new Suggestion(word, player.Translate("claim-access-" + word))),
                 _ => []
             };
         }
@@ -250,6 +280,10 @@ public sealed class GuildModule : IDisposable
     {
         viewers.Remove(player.PlayerUID);
         overviews.Remove(player.PlayerUID);
+        maps.Remove(player.PlayerUID);
+        claimMarks.Remove(player.PlayerUID);
+        claimRights.Remove(player.PlayerUID);
+        claims.Forget(player);
         sampleUntilMs.Remove(player.PlayerUID);
     }
 
@@ -295,6 +329,18 @@ public sealed class GuildModule : IDisposable
         return (true, PlayerText.In(language, "debug-guild-notices-done"));
     }
 
+    /// <summary>What owners and leaders read when a claim gets closed.</summary>
+    private Answer ShowSampleClaims(IServerPlayer? asking, string language)
+    {
+        var receivers = DebugCommand.Receivers(api, asking);
+        if (receivers.Count == 0) return (false, PlayerText.In(language, "debug-nobody"));
+        foreach (var player in receivers)
+        {
+            foreach (string text in claims.SampleNotices(player)) player.SendMessage(GlobalConstants.GeneralChatGroup, DebugCommand.Mark + text, EnumChatType.Notification);
+        }
+        return (true, PlayerText.In(language, "debug-guild-claims-done"));
+    }
+
     private (bool Success, string Text) ShowSampleChat(IServerPlayer? asking, string language)
     {
         var receivers = DebugCommand.Receivers(api, asking);
@@ -323,10 +369,17 @@ public sealed class GuildModule : IDisposable
     private void Refresh()
     {
         guilds.TakeOverChanges();
+        claims.Refresh();
         foreach (var player in OnlinePlayers().ToList())
         {
             groups.RemoveUsedInvites(player);
-            if (ClientMods.Has(api, player, TrksGuildsModSystem.LangDomain)) SendIfChanged(player, overviews, WithSamples(player, BuildOverview(player)));
+            if (ClientMods.Has(api, player, TrksGuildsModSystem.LangDomain))
+            {
+                SendIfChanged(player, overviews, WithSamples(player, BuildOverview(player)));
+                SendIfChanged(player, maps, claims.MapFor(player));
+                SendIfChanged(player, claimMarks, claims.MarkFor(player));
+                SendIfChanged(player, claimRights, claims.RightsFor(player));
+            }
             SendState(player);
         }
     }
@@ -457,6 +510,7 @@ public sealed class GuildModule : IDisposable
         state.Homes = homes.For(player, selected).ToList();
         state.MaxHomes = homes.Max;
         state.AlliesUseHomes = data.AlliesUseHomes;
+        if (guilds.IsMember(selected, own)) state.Claims = claims.StateFor(player);
         return state;
     }
 
@@ -543,6 +597,7 @@ public sealed class GuildModule : IDisposable
             default:
                 var (success, text) = Run(player, request, request.GroupId, (request.Name ?? "").Trim());
                 channel!.SendPacket(new GuildReply { Success = success, Text = text }, player);
+                if (!success && !viewers.ContainsKey(player.PlayerUID)) player.SendIngameError(TrksGuildsModSystem.LangDomain, text); // The marker works without the window.
                 Refresh();
                 return;
         }
@@ -550,6 +605,8 @@ public sealed class GuildModule : IDisposable
 
     private Answer Run(IServerPlayer player, GuildRequest request, int id, string name)
     {
+        if (id == 0 && request.Action == GuildAction.ClaimCorner) id = guilds.ActiveGuild(player); // The marker does not know the guild.
+        if (id == 0 && request.Action == GuildAction.ClaimCorner) return (false, player.Translate("guild-chat-none"));
         bool isGuild = store.IsGuild(id);
         switch (request.Action)
         {
@@ -594,6 +651,7 @@ public sealed class GuildModule : IDisposable
         GuildAction.DeleteHome => homes.Delete(player, id, name),
         GuildAction.GoHome => homes.Go(player, id, name, request.TargetId),
         GuildAction.SetHomesForAllies => homes.SetForAllies(player, id, request.On),
+        >= GuildAction.ShareClaim and <= GuildAction.ShareClaimWithPlayer => claims.Run(player, id, request, name),
         _ => (false, player.Translate("guild-failed"))
     };
 

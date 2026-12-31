@@ -1,0 +1,21 @@
+{
+	// Food for companions. It keeps, fills more than what they find, and counts one and a half times when taming.
+	// trksPetFood says who eats it, by the names in patches/companions.json.
+	code: "petfood",
+	variantgroups: [{ code: "type", states: ["meat", "mixed"] }],
+	shape: { base: "trksguilds:item/petfood" },
+	texturesByType: {
+		"*-mixed": { "food": { base: "game:item/food/grain/ryebread" }, "food2": { base: "game:item/food/fruit/raw-redapple" } }
+	},
+	creativeinventory: { "general": ["*"], "items": ["*"], "trks": ["*"] },
+	maxstacksize: 64,
+	materialDensity: 400,
+	attributesByType: {
+		"*-meat": { trksPetFood: ["wolf", "raccoon"], foodTags: ["meat"], inTrapTransform: { "trkslive": { translation: { x: 0, y: 0.1, z: 0 } } } },
+		"*-mixed": { trksPetFood: ["raccoon"], foodTags: ["fruit", "grain"], inTrapTransform: { "trkslive": { translation: { x: 0, y: 0.1, z: 0 } } } }
+	},
+	guiTransform: { rotation: { x: -30, y: 40, z: 0 }, origin: { x: 0.5, y: 0.1, z: 0.5 }, scale: 2.4 },
+	fpHandTransform: { origin: { x: 0.5, y: 0.1, z: 0.5 }, scale: 2 },
+	tpHandTransform: { translation: { x: -0.6, y: -0.1, z: -0.5 }, origin: { x: 0.5, y: 0, z: 0.5 }, scale: 0.4 },
+	groundTransform: { origin: { x: 0.5, y: 0, z: 0.5 }, scale: 3.5 }
+}

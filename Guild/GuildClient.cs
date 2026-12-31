@@ -1,5 +1,8 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
+using TrksGuilds.Claims;
+using TrksGuilds.Companions;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
@@ -19,6 +22,8 @@ public class GuildClient : IDisposable
     private GuildHud? hud;
     private GuildHudDialog? hudDialog;
     private GuildPings? pings;
+    private ClaimMap? claimMap;
+    private ClaimMarking? claimMarking;
     private readonly NameTagColors nameTags;
     private readonly ILogger logger;
 
@@ -41,6 +46,13 @@ public class GuildClient : IDisposable
         channel.SetMessageHandler<GuildPing>(ping => pings?.Add(ping));
         pings = new GuildPings(api, () => channel is { Connected: true }, request => channel!.SendPacket(request));
         pings.Start();
+        claimMap = new ClaimMap(api);
+        claimMap.Start();
+        channel.SetMessageHandler<ClaimMapState>(state => claimMap.Update(state));
+        claimMarking = new ClaimMarking(api, request => channel!.SendPacket(request), OpenWindow, () => dialog?.IsOpened() == true, () => dialog?.TryClose());
+        claimMarking.Start();
+        channel.SetMessageHandler<ClaimMarkState>(state => claimMarking.Update(state));
+        channel.SetMessageHandler<ClaimRightsState>(state => claimMarking.Update(state));
         nameTags.Start(logger);
 
         // Not P alone: the game uses it for visors and the night vision device.
@@ -56,11 +68,16 @@ public class GuildClient : IDisposable
         dialog?.Dispose();
         hudDialog?.Dispose();
         pings?.Dispose();
+        claimMap?.Dispose();
+        claimMarking?.Dispose();
         hud?.Dispose();
         nameTags.Dispose();
     }
 
     private GuildHud Hud => hud ??= new GuildHud(api);
+
+    /// <summary>The own companions stand below the members of the guild, also without a guild.</summary>
+    public void ShowCompanions(List<CompanionInfo> companions) => Hud.Update(companions);
 
     private void OnOverview(GuildOverview overview)
     {
@@ -86,9 +103,12 @@ public class GuildClient : IDisposable
     {
         if (channel is not { Connected: true }) return false; // The server does not have the mod.
         if (dialog?.IsOpened() == true) dialog.TryClose();
-        else channel.SendPacket(new GuildRequest { Action = GuildAction.Open });
+        else OpenWindow();
         return true;
     }
+
+    /// <summary>The window opens as soon as the server answers with what it shows.</summary>
+    private void OpenWindow() => channel!.SendPacket(new GuildRequest { Action = GuildAction.Open });
 
     /// <summary>The guild window closes, so the player sees the whole screen while choosing a place.</summary>
     private void AdjustHud()

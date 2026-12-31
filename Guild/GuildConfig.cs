@@ -1,4 +1,6 @@
 using TrksCore.Api;
+using TrksGuilds.Companions;
+
 namespace TrksGuilds.Guild;
 
 /// <summary>The rules for guilds. Part of the settings file.</summary>
@@ -25,6 +27,12 @@ public class GuildConfig
     [SettingRange(0, 3600)]
     public int MapPingPauseSeconds { get; set; } = 10;
 
+    /// <summary>Lets members mark claims in the guild window and share them with the guild and its allies.</summary>
+    public bool Claims { get; set; } = true;
+
+    /// <summary>Shows the own claims and those shared with the guild on the map of each member.</summary>
+    public bool ClaimsOnMap { get; set; } = true;
+
     /// <summary>How many homes a guild can have, at most 2. 0 switches them off.</summary>
     [SettingRange(0, 2)]
     public int MaxHomes { get; set; } = 2;
@@ -44,4 +52,7 @@ public class GuildConfig
     /// <summary>How many new guilds a player can join or found within seven days. 0 means no limit.</summary>
     [SettingRange(0)]
     public int MaxNewGuildsPerWeek { get; set; } = 2;
+
+    /// <summary>Tame animals. All settings for them are together in this section.</summary>
+    public CompanionConfig Companions { get; set; } = new();
 }

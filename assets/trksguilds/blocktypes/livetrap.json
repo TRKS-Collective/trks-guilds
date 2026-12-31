@@ -1,0 +1,42 @@
+{
+	// Works like the trap crate of the game and uses its model, but never breaks and never hurts the animal.
+	code: "livetrap",
+	class: "BlockBasketTrap",
+	entityclass: "BasketTrap",
+	behaviors: [
+		{ name: "TrksLiveTrap", properties: { survivalDays: 14 } },
+		{ name: "Lockable" },
+		{ name: "CreatureContainer" }
+	],
+	entityBehaviors: [{ name: "Animatable" }],
+	attributes: {
+		canStep: false,
+		traptype: "trkslive",
+		foodTagMinWeight: 0.1,
+		baitTransform: { translation: { y: 0 }, scale: 1 },
+		destroyedShape: { base: "game:block/wood/trap/trapcrate-broke" },
+		trappedShape: { base: "game:block/wood/trap/trapcrate-trapped" },
+		creatureContainer: { type: "block", code: "trksguilds:livetrap" }
+	},
+	creativeinventory: { "general": ["*"], "trks": ["*"] },
+	heldTpIdleAnimation: "holdbothhandslarge", heldRightReadyAnimation: "heldblockready", heldTpUseAnimation: "twohandplaceblock",
+	shape: { base: "game:block/wood/trap/trapcrate" },
+	shapeinventory: { base: "game:block/wood/trap/trapcrate-trapped" },
+	// Lighter wood, so nobody mixes it up with the crate of the game.
+	textures: { "oak-inside": { base: "game:block/wood/planks/birch1" } },
+	blockmaterial: "Wood",
+	replaceable: 900,
+	resistance: 2,
+	lightAbsorption: 0,
+	sideAo: { all: false },
+	sidesolid: { all: false },
+	sideopaque: { all: false },
+	// Smaller than the model. Small animals such as raccoons do not reach the bait of a whole block.
+	collisionbox: { x1: 0.2, y1: 0, z1: 0.2, x2: 0.8, y2: 0.8, z2: 0.8 },
+	selectionbox: { x1: 0, y1: 0, z1: 0, x2: 1, y2: 1, z2: 1 },
+	sounds: { place: "game:block/planks", walk: "game:walk/wood" },
+	materialDensity: 600,
+	tpHandTransform: { translation: { x: -1.2, y: -0.6, z: -0.6 }, rotation: { x: 0, y: 90, z: -102 }, scale: 0.46 },
+	guiTransform: { origin: { x: 0.5, y: 0.5, z: 0.5 }, scale: 1.1 },
+	groundTransform: { translation: { x: 0, y: 0, z: 0 }, rotation: { x: 0, y: -45, z: 0 }, origin: { x: 0.5, y: 0, z: 0.5 }, scale: 3.1 }
+}

@@ -1,9 +1,8 @@
-using System.Linq;
 using Vintagestory.API.Client;
 
 namespace TrksGuilds.Guild;
 
-/// <summary>Small window for the look of the health display. While it is open, the display can be moved with the mouse.</summary>
+/// <summary>Small window for the look of the health display. While it is open, the display is visible even if nobody else is online.</summary>
 public class GuildHudDialog : GuiDialog
 {
     private const double Width = 340, ButtonWidth = 162;
@@ -24,7 +23,6 @@ public class GuildHudDialog : GuiDialog
         base.OnGuiOpened();
         Compose();
         hud.Visible = true;
-        hud.IsCovered = (x, y) => Composers.Values.Any(composer => composer.Bounds.PointInside(x, y));
         hud.IsAdjusting = true;
     }
 

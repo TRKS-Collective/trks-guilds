@@ -2,7 +2,7 @@
 - Ordinary groups stay as they are, and you can still manage them in the window. Their owner can turn them into a guild with one button. This cannot be undone. Whoever cannot join a guild at that moment stays as a guest in the chat and can join later.
 - `/group` follows the ranks when it is used for a guild. `/group op` does not work there, use `/guild rank` instead.
 - Admins can still put players into a guild or take them out with `/group addplayer` and `/group removeplayer`. Level 3 makes somebody the leader, for example if the old one no longer plays.
-- Creating ranks, making alliances and choosing a colour need the window, so at least the leader should install the mod too. Everything else also works with commands and with `/group`.
+- Creating ranks, making alliances and choosing a colour need the window. Everything else also works with commands and with `/group`.
 - Names of guilds may only use A to Z, numbers and `_`.
 
 All commands are listed under [Commands](Commands).

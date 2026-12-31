@@ -3,11 +3,13 @@ using System.Collections.Generic;
 using System.Linq;
 using TrksCore.Api;
 using TrksCore.Internal;
+using TrksGuilds.Companions;
 using TrksGuilds.Guild;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
 using Vintagestory.API.Server;
+using Vintagestory.GameContent;
 
 namespace TrksGuilds;
 
@@ -23,9 +25,31 @@ public class TrksGuildsModSystem : ModSystem
 
     private GuildModule? guilds;
     private GuildClient? client;
+    private CompanionClient? companionClient;
+
+    /// <summary>Only on the server. Null if the guilds do not run.</summary>
+    public CompanionModule? Companions { get; private set; }
 
     // After TRKS Essentials (11), so it is clear whether an old version of it already runs the guilds.
     public override double ExecuteOrder() => 12;
+
+    /// <summary>Everything the game has to know on both sides before it reads the animals and blocks.</summary>
+    public override void Start(ICoreAPI api)
+    {
+        api.RegisterEntityBehaviorClass(CompanionBehavior.Code, typeof(CompanionBehavior));
+        api.RegisterBlockClass("TrksBowl", typeof(BlockBowl));
+        api.RegisterBlockEntityClass("TrksBowl", typeof(BlockEntityBowl));
+        api.RegisterBlockClass("TrksCompanionBed", typeof(BlockCompanionBed));
+        api.RegisterBlockBehaviorClass(LiveTrapBehavior.Code, typeof(LiveTrapBehavior));
+        if (api.Side != EnumAppSide.Server) return;
+
+        AiTaskRegistry.Register<CompanionWalk>(CompanionWalk.Code);
+        AiTaskRegistry.Register<CompanionChase>(CompanionChase.Code);
+        AiTaskRegistry.Register<CompanionBite>(CompanionBite.Code);
+        GrowUpPatch.Start(Mod.Logger);
+    }
+
+    public override void AssetsFinalize(ICoreAPI api) => LiveTrapBehavior.AllowAllAnimals(api);
 
     public override void StartServerSide(ICoreServerAPI api)
     {
@@ -40,7 +64,10 @@ public class TrksGuildsModSystem : ModSystem
         var settings = new SettingsFile<GuildConfig>(api, Mod.Logger, SettingsFileName, createFirst: () => FromEssentials(api));
         var commands = new ModCommands(api, Mod, PlayerText.Texts, "trks-guilds", "guilds");
         guilds = new GuildModule(api, settings.Current, commands, new SafeTeleport(api), Mod.Logger);
+        Companions = new CompanionModule(api, settings.Current.Companions, guilds.AreInSameGuild);
+        guilds.Companions = Companions;
         guilds.Start();
+        Companions.Start(commands);
         commands.UseSettings(settings);
     }
 
@@ -49,11 +76,16 @@ public class TrksGuildsModSystem : ModSystem
     {
         client = new GuildClient(api, Mod.Logger);
         client.Start();
+        companionClient = new CompanionClient(api, client);
+        companionClient.Start();
     }
 
     public override void Dispose()
     {
         guilds?.Dispose();
+        Companions?.Dispose();
+        GrowUpPatch.Stop();
+        companionClient?.Dispose();
         client?.Dispose();
     }
 
