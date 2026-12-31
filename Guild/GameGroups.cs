@@ -1,12 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using TrksCore.Api;
 using HarmonyLib;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
 using Vintagestory.API.Server;
 using Vintagestory.Server;
-using TrksGuilds.Shared;
 
 namespace TrksGuilds.Guild;
 

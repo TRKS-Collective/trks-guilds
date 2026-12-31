@@ -1,6 +1,5 @@
 using System;
 using System.Linq;
-using TrksGuilds.Shared;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
 using Vintagestory.API.Server;

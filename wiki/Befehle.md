@@ -4,7 +4,7 @@
 
 | Befehl | Was er macht |
 |---|---|
-| `/guild` | Öffnet das Fenster. Ohne die Mod bei dir zeigt er die Mitglieder im Chat. |
+| `/guild` | Öffnet das Fenster. Ohne diese Mod und TRKS Core bei dir zeigt er die Mitglieder im Chat. |
 | `/guild home {Name}` | Teleportiert dich zu einem Gilden-Home. |
 | `/guild sethome {Name}`, `/guild delhome {Name}` | Setzt oder löscht ein Gilden-Home. |
 | `/guild create {Name}` | Gründet eine Gilde. |

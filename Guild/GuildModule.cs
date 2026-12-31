@@ -2,7 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using TrksGuilds.Shared;
+using TrksCore.Api;
+using TrksCore.Internal;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
 using Vintagestory.API.Server;
@@ -24,7 +25,6 @@ public sealed class GuildModule : IDisposable
     private readonly ICoreServerAPI api;
     private readonly GuildConfig config;
     private readonly ModCommands commands;
-    private readonly ClientPresence clients;
     private readonly SafeTeleport teleport;
     private readonly ILogger logger;
     private readonly GuildStore store;
@@ -46,12 +46,11 @@ public sealed class GuildModule : IDisposable
     private IServerNetworkChannel? channel;
     private long refreshListener;
 
-    public GuildModule(ICoreServerAPI api, GuildConfig config, ModCommands commands, ClientPresence clients, SafeTeleport teleport, ILogger logger)
+    public GuildModule(ICoreServerAPI api, GuildConfig config, ModCommands commands, SafeTeleport teleport, ILogger logger)
     {
         this.api = api;
         this.config = config;
         this.commands = commands;
-        this.clients = clients;
         this.teleport = teleport;
         this.logger = logger;
         store = new GuildStore(api);
@@ -74,8 +73,8 @@ public sealed class GuildModule : IDisposable
 
         api.Event.PlayerDeath += notices.OnDeath;
         api.Event.PlayerDisconnect += OnDisconnect;
-        DebugCommand.Add(api, "guild-health", "debug-guild-health", ShowSampleHealth);
-        DebugCommand.Add(api, "guild-notices", "debug-guild-notices", ShowSampleNotices);
+        DebugCommand.Add(api, PlayerText.Texts, "guild-health", "debug-guild-health", ShowSampleHealth);
+        DebugCommand.Add(api, PlayerText.Texts, "guild-notices", "debug-guild-notices", ShowSampleNotices);
         refreshListener = api.Event.RegisterGameTickListener(_ => Refresh(), RefreshMs);
     }
 
@@ -186,7 +185,7 @@ public sealed class GuildModule : IDisposable
     private TextCommandResult OnCommand(TextCommandCallingArgs args)
     {
         var player = (IServerPlayer)args.Caller.Player!; // guaranteed by RequiresPlayer()
-        if (clients.HasMod(player))
+        if (ClientMods.Has(api, player, TrksGuildsModSystem.LangDomain))
         {
             Open(player);
             return TextCommandResult.Success();
@@ -248,7 +247,7 @@ public sealed class GuildModule : IDisposable
         string Text(string key, params object[] args) => PlayerText.In(language, "debug-" + key, args);
 
         if (player == null) return (false, Text("needs-player"));
-        if (!clients.HasMod(player)) return (false, Text("guild-health-nomod"));
+        if (!ClientMods.Has(api, player, TrksGuildsModSystem.LangDomain)) return (false, Text("guild-health-nomod"));
         if (!config.ShowHealth) return (false, Text("guild-health-off"));
         sampleUntilMs[player.PlayerUID] = api.World.ElapsedMilliseconds + SampleSeconds * 1000;
         return (true, Text("guild-health-done", SampleSeconds));
@@ -294,7 +293,7 @@ public sealed class GuildModule : IDisposable
         foreach (var player in OnlinePlayers().ToList())
         {
             groups.RemoveUsedInvites(player);
-            if (clients.HasMod(player)) SendIfChanged(player, overviews, WithSamples(player, BuildOverview(player)));
+            if (ClientMods.Has(api, player, TrksGuildsModSystem.LangDomain)) SendIfChanged(player, overviews, WithSamples(player, BuildOverview(player)));
             SendState(player);
         }
     }

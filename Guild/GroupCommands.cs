@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using HarmonyLib;
-using TrksGuilds.Shared;
 using Vintagestory.API.Common;
 using Vintagestory.API.Server;
 using Answer = (bool Success, string Text);
