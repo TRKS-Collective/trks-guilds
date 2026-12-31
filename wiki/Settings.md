@@ -7,6 +7,7 @@ Admins can also change them in the game, without touching the file: `/op-trks gu
 ```json
 {
   "ShowHealth": true,
+  "ShowNameInChat": true,
   "MaxHomes": 2,
   "HomeCooldownSeconds": 0,
   "MaxGuildsPerPlayer": 1,
@@ -18,6 +19,7 @@ Admins can also change them in the game, without touching the file: `/op-trks gu
 | Setting | Default | Meaning |
 |---|---|---|
 | `ShowHealth` | `true` | Lets guild members see the health of each other. |
+| `ShowNameInChat` | `true` | Shows the name of the guild behind the names of its members in the chat. |
 | `MaxHomes` | `2` | How many homes a guild can have, at most 2. `0` switches them off. |
 | `HomeCooldownSeconds` | `0` | Wait between two uses of a guild home. |
 | `MaxGuildsPerPlayer` | `1` | How many guilds a player can be in at the same time. |

@@ -71,10 +71,12 @@ public sealed class GuildModule : IDisposable
         RegisterCommands();
         new GroupCommands(api, groups, store, guilds).Start(logger);
 
+        ChatNames.AddTag(api, TagOf);
         api.Event.PlayerDeath += notices.OnDeath;
         api.Event.PlayerDisconnect += OnDisconnect;
         DebugCommand.Add(api, PlayerText.Texts, "guild-health", "debug-guild-health", ShowSampleHealth);
         DebugCommand.Add(api, PlayerText.Texts, "guild-notices", "debug-guild-notices", ShowSampleNotices);
+        DebugCommand.Add(api, PlayerText.Texts, "guild-chat", "debug-guild-chat", ShowSampleChat);
         refreshListener = api.Event.RegisterGameTickListener(_ => Refresh(), RefreshMs);
     }
 
@@ -86,6 +88,14 @@ public sealed class GuildModule : IDisposable
     }
 
     // ---- Chat ----
+
+    /// <summary>The guild behind the name in the chat. In the chat of that guild everybody knows it.</summary>
+    private ChatTag? TagOf(IServerPlayer player, int group)
+    {
+        if (!config.ShowNameInChat) return null;
+        int guild = guilds.ActiveGuild(player);
+        return guild == 0 || guild == group || groups.Find(guild) is not { } found ? null : new ChatTag(found.Name, GuildColors.HexOf(store.ColorOf(guild)));
+    }
 
     private void RegisterCommands()
     {
@@ -269,6 +279,15 @@ public sealed class GuildModule : IDisposable
             Tell("unallied", "Wolves");
         }
         return (true, PlayerText.In(language, "debug-guild-notices-done"));
+    }
+
+    private (bool Success, string Text) ShowSampleChat(IServerPlayer? asking, string language)
+    {
+        var receivers = DebugCommand.Receivers(api, asking);
+        if (receivers.Count == 0) return (false, PlayerText.In(language, "debug-nobody"));
+        var lines = Enumerable.Range(0, GuildColors.Count).Select(color => ChatNames.Sample("Alva", "...", null, new ChatTag("Wolves", GuildColors.HexOf(color))));
+        foreach (var player in receivers) player.SendMessage(GlobalConstants.GeneralChatGroup, DebugCommand.Mark + "\r\n" + string.Join("\r\n", lines), EnumChatType.Notification);
+        return (true, PlayerText.In(language, "debug-guild-chat-done"));
     }
 
     /// <summary>Four invented members in front of the real ones, while the test runs.</summary>

@@ -7,6 +7,7 @@ Admins können sie auch im Spiel ändern, ohne die Datei anzufassen: `/op-trks g
 ```json
 {
   "ShowHealth": true,
+  "ShowNameInChat": true,
   "MaxHomes": 2,
   "HomeCooldownSeconds": 0,
   "MaxGuildsPerPlayer": 1,
@@ -18,6 +19,7 @@ Admins können sie auch im Spiel ändern, ohne die Datei anzufassen: `/op-trks g
 | Einstellung | Standard | Bedeutung |
 |---|---|---|
 | `ShowHealth` | `true` | Gildenmitglieder sehen das Leben der anderen. |
+| `ShowNameInChat` | `true` | Zeigt im Chat den Namen der Gilde hinter den Namen ihrer Mitglieder. |
 | `MaxHomes` | `2` | Wie viele Homes eine Gilde haben kann, höchstens 2. `0` schaltet sie aus. |
 | `HomeCooldownSeconds` | `0` | Wartezeit zwischen zwei Teleports zu einem Gilden-Home. |
 | `MaxGuildsPerPlayer` | `1` | In wie vielen Gilden ein Spieler gleichzeitig sein kann. |

@@ -105,6 +105,8 @@ Drück `Strg+P` oder gib `/guild` ein, um das Fenster zu öffnen. Die Taste kann
 
 **Auf dem Bildschirm.** Die Namen deiner Gilde und deiner Verbündeten erscheinen in den Gildenfarben. Eine kleine Anzeige am Bildschirmrand zeigt das Leben deiner Mitglieder, bei mehr als acht die nächsten. Unter Verwalten kannst du sie ausblenden.
 
+**Gilde im Chat.** Hinter dem Namen steht die Gilde in ihrer Farbe: `Alva [Wolves]: Hallo`. Alle sehen das, auch ohne die Mod. Im Chat der eigenen Gilde fehlt sie, weil sie dort jeder kennt. Wer in mehreren Gilden ist, zeigt die, die im Fenster gewählt ist.
+
 **Kurze Hinweise.** Im Gilden-Chat steht, wenn ein Mitglied stirbt, einen anderen Rang bekommt oder eine Allianz beginnt oder endet. Jeder kann das für sich ausschalten. Die Meldungen über Beitritt und Verlassen kommen vom Spiel und bleiben immer.
 
 **Gegen ständiges Wechseln.** Du kannst in einer Gilde gleichzeitig sein. Nachdem du eine verlassen oder aufgelöst hast, wartest du 24 Stunden, und innerhalb von sieben Tagen kannst du zwei neue Gilden betreten oder gründen. Wer entfernt wurde, muss nicht warten, für ihn zählt nur die Grenze von zwei. Das alles lässt sich in den Einstellungen ändern.
@@ -155,6 +157,7 @@ Admins können sie auch im Spiel ändern, ohne die Datei anzufassen: `/op-trks g
 ```json
 {
   "ShowHealth": true,
+  "ShowNameInChat": true,
   "MaxHomes": 2,
   "HomeCooldownSeconds": 0,
   "MaxGuildsPerPlayer": 1,
@@ -166,6 +169,7 @@ Admins können sie auch im Spiel ändern, ohne die Datei anzufassen: `/op-trks g
 | Einstellung | Standard | Bedeutung |
 |---|---|---|
 | `ShowHealth` | `true` | Gildenmitglieder sehen das Leben der anderen. |
+| `ShowNameInChat` | `true` | Zeigt im Chat den Namen der Gilde hinter den Namen ihrer Mitglieder. |
 | `MaxHomes` | `2` | Wie viele Homes eine Gilde haben kann, höchstens 2. `0` schaltet sie aus. |
 | `HomeCooldownSeconds` | `0` | Wartezeit zwischen zwei Teleports zu einem Gilden-Home. |
 | `MaxGuildsPerPlayer` | `1` | In wie vielen Gilden ein Spieler gleichzeitig sein kann. |
@@ -178,12 +182,13 @@ Die Antworten der Befehle folgen der Sprache des jeweiligen Spielers. Deutsch un
 
 ## <img src="docs/icons/server.svg" width="24" height="24" align="top" alt=""> Testmodus für Admins
 
-Mit `/op-trks debug on` probieren Admins aus, was sonst eine neue Version oder andere Spieler braucht. Der Befehl geht auch in der Server-Konsole, und alle TRKS-Mods teilen ihn sich. Beispiele sind mit `[Test]` markiert. Nichts davon wird gespeichert, und echte neue Versionen meldet das Popup danach trotzdem. `/op-trks debug off` oder ein Neustart des Servers schaltet den Testmodus wieder aus.
+Mit `/op-trks debug on` probieren Admins aus, was sonst eine neue Version oder andere Spieler braucht. Der Befehl geht auch in der Server-Konsole, und alle TRKS-Mods teilen ihn sich. Beispiele sind mit `[Test]` markiert. Nichts davon wird gespeichert, und echte neue Versionen meldet das Popup danach trotzdem. `/op-trks debug off` oder ein Neustart des Servers schaltet den Testmodus wieder aus. Solange er an ist, verliert der Admin, der ihn eingeschaltet hat, kein Leben, keinen Hunger und keinen Durst.
 
 | Befehl | Was er macht |
 |---|---|
 | `/op-trks debug guild-health` | Zeigt 30 Sekunden lang vier erfundene Mitglieder in der Lebensanzeige. |
 | `/op-trks debug guild-notices` | Zeigt die Hinweise aus dem Gilden-Chat mit erfundenen Namen, im allgemeinen Chat. |
+| `/op-trks debug guild-chat` | Zeigt den Gildennamen im Chat in allen Farben. |
 | `/op-trks debug popup` | Das Update-Popup mit erfundenen Versionen. |
 | `/op-trks debug chat` | Die Chatmeldung mit erfundenen Versionen. |
 | `/op-trks debug console` | Die Startmeldung noch einmal in der Server-Konsole, dazu erfundene Updates. |

@@ -232,5 +232,8 @@
   "setting-HoursBeforeNextGuild": "Real hours a player has to wait for the next guild after leaving one, 0 for no wait",
   "setting-MaxNewGuildsPerWeek": "How many new guilds a player can join or found within seven days, 0 for no limit",
   "debug-nobody": "No admin is in the game right now.",
-  "debug-needs-player": "This test only works in the game, not in the server console."
+  "debug-needs-player": "This test only works in the game, not in the server console.",
+  "debug-guild-chat": "guild name in the chat in all colours",
+  "debug-guild-chat-done": "The samples are in the general chat.",
+  "setting-ShowNameInChat": "Shows the guild behind the names of players in the chat"
 }

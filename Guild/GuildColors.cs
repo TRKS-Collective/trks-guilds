@@ -12,7 +12,10 @@ public static class GuildColors
     /// <summary>Guilds that did not choose one get different colours too.</summary>
     public static int DefaultFor(int groupId) => groupId % Hex.Length;
 
-    public static double[] Rgba(int index) => ColorUtil.Hex2Doubles(Hex[index >= 0 && index < Hex.Length ? index : 0]);
+    public static double[] Rgba(int index) => ColorUtil.Hex2Doubles(HexOf(index));
+
+    /// <summary>Such as "#ff9d1c", for the chat.</summary>
+    public static string HexOf(int index) => Hex[index >= 0 && index < Hex.Length ? index : 0];
 
     /// <summary>All colours as the colour picker of the game wants them.</summary>
     public static int[] ForPicker()
