@@ -7,8 +7,8 @@ Drück `Strg+P` oder gib `/guild` ein, um das Fenster zu öffnen. Die Taste kann
 | Homes | Bis zu zwei Gilden-Homes setzen und dorthin teleportieren. Auf Wunsch dürfen auch Verbündete sie benutzen. |
 | Allianzen | Andere Gilden anfragen, zustimmen oder eine Allianz beenden. |
 | Ränge | Ränge anlegen, benennen, sortieren und löschen und festlegen, was jeder darf. |
-| Grundstücke | Grundstücke anlegen, mit deiner Gilde oder einer verbündeten teilen, erweitern, ihre Grenzen zeigen oder sie aufgeben. |
-| Verwalten | Eine Gilde gründen, eine Gruppe zur Gilde machen, sie umbenennen, eine Farbe wählen, sie verlassen oder auflösen. |
+| Grundstücke | Grundstücke anlegen, festlegen, wer dort was darf, sie erweitern, ihre Grenzen zeigen oder sie aufgeben. |
+| Verwalten | Eine Gilde gründen, eine Gruppe zur Gilde machen, sie umbenennen, eine Farbe wählen oder mischen, sie verlassen oder auflösen. |
 
 ## Auf dem Bildschirm
 
@@ -26,12 +26,13 @@ Ab 0.2.0. Klick mit der mittleren Maustaste auf einen Ort der Karte. Alle Mitgli
 
 ## Grundstücke
 
-Ab 0.3.0. Öffne den Reiter „Grundstücke“ und klick auf „Neues Grundstück“. Geh zur ersten Ecke und klick auf „Ecke 1“, dann genauso an der gegenüberliegenden Ecke. Das Fenster darfst du dazwischen schließen, die Fläche leuchtet, solange du sie markierst. „32 × 32 um mich“ markiert ein Quadrat um dich herum. Darunter verschiebst du einzelne Seiten oder nimmst die ganze Höhe. Gib ihm einen Namen, wähl, was deine Gilde darf, und speichere.
+Öffne den Reiter „Grundstücke“ und klick auf „Neues Grundstück“. Das Fenster schließt sich und du hast den Markierstab in der Hand. Schau einen Block an, auch einen weit entfernten: Linksklick setzt die erste Ecke, Rechtsklick die gegenüberliegende. Die Fläche leuchtet in der Welt blau, oder rot, wenn etwas nicht passt, und eine kleine Anzeige sagt, wie groß sie ist. Mit einem weiteren Klick verschiebst du eine Ecke. Umschalt + Rechtsklick öffnet das Fenster wieder. Dort wählst du die Höhe, verschiebst einzelne Seiten, gibst einen Namen ein und sagst, was deine Gilde darf. „Grundstück anlegen“ speichert es, und der Markierstab verschwindet. „32 × 32 um mich“ markiert ohne Stab ein Quadrat um dich herum. Der Stab braucht einen freien Platz in der Schnellleiste.
 
 - **Ein Grundstück gehört immer einem Spieler**, nie der Gilde. Es zählt zu deiner eigenen Grenze und ist dasselbe, das du mit `/land` siehst.
-- **Teilen:** Wähl rechts deine Gilde oder eine verbündete, dann ein Grundstück, und klick auf „Nur benutzen“ oder „Bauen und benutzen“. Das gilt für alle im Gruppenchat dieser Gilde, auch für Gäste.
+- **Rechte:** Wähl ein Grundstück und klick auf „Rechte und Name“. Such aus, für wen sie gelten: für deine Gilde, für alle ab einem Rang, für eine verbündete Gilde, für einen einzelnen Spieler oder für alle Spieler. Dann schaltest du ein, was sie dürfen: Türen, Truhen und Lager, Geräte, Ernten von reifen Feldfrüchten, Beeren und Obst, oder Bauen und Abbauen. Bauen schließt alles andere ein und geht nicht für alle Spieler. Rechte einer Gilde gelten für alle in ihrem Gruppenchat, auch für Gäste. Rechte eines Rangs gelten nur für Mitglieder.
+- **Erweitern** geht genauso wie ein neues Grundstück. Die neue Fläche muss das alte berühren.
 - **Verlässt jemand die Gilde** oder endet eine Allianz, ist das Grundstück für diese Gilde sofort gesperrt. Besitzer und Leiter bekommen eine Nachricht, auch später, wenn sie offline sind. Mit dem Link darin kann der Besitzer es wieder teilen.
-- **Auf der Karte** siehst du deine eigenen Grundstücke und die mit deiner Gilde geteilten in der Gildenfarbe. Deine nicht geteilten sind weiß. Der Reiter „Grundstücke“ am Rand der Karte blendet sie aus.
+- **Auf der Karte** siehst du deine eigenen Grundstücke und die, auf denen du Rechte hast. Mit deiner Gilde geteilte haben die Gildenfarbe, die anderen sind weiß. Der Reiter „Grundstücke“ am Rand der Karte blendet sie aus.
 - **Ohne die Mod im eigenen Spiel** (bis 0.3.0) legst du Grundstücke wie gewohnt mit `/land claim` an und teilst das, auf dem du stehst, mit `/guild land build`.
 
 ## Kurze Hinweise

@@ -125,6 +125,7 @@ public sealed class ClaimMarking : IDisposable
 
     private void Tick()
     {
+        if (api.World.Player?.Entity == null) return; // Still joining.
         if (takeInHand && ClaimMarker.FindInHotbar(api.World.Player) is >= 0 and var slot)
         {
             takeInHand = false;
@@ -152,7 +153,7 @@ public sealed class ClaimMarking : IDisposable
         }
 
         int color = draft is { Problem: not "" } ? BadColor : GoodColor;
-        string next = string.Join(' ', corners) + color;
+        string next = corners.Count == 0 ? "" : string.Join(' ', corners) + color;
         if (next == shown) return; // The game builds the coloured blocks anew each time.
         shown = next;
         api.World.HighlightBlocks(api.World.Player, Highlight, corners, [color], EnumHighlightBlocksMode.Absolute, EnumHighlightShape.Cubes);

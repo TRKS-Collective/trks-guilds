@@ -182,7 +182,7 @@ public class ClaimEditor
                 if (AreaOf(draft) == null) return Fail(player, "claim-nocorners");
                 if (BlockFacing.FromCode(name) is not { } side || Math.Abs(request.Value) > 64) return Fail(player, "guild-failed");
                 draft.Moved[side.Index] += request.Value;
-                if (AreaOf(draft) is { SizeX: > 0, SizeY: > 0, SizeZ: > 0 }) break;
+                if (AreaOf(draft) is { } grown && grown.X1 < grown.X2 && grown.Y1 < grown.Y2 && grown.Z1 < grown.Z2) break; // The sizes are never negative.
                 draft.Moved[side.Index] -= request.Value;
                 return Fail(player, "claim-notsmaller");
 

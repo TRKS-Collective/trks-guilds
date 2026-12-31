@@ -12,7 +12,7 @@
 | `/guild join` | Macht dich zum Mitglied, wenn du nur Gast bist. |
 | `/guild rank {Spieler} {Rang}` | Gibt einem Mitglied einen Rang. |
 | `/guild leader {Spieler}` | Übergibt die Leitung, nachdem du es bestätigt hast. |
-| `/guild land {none\|use\|build}` | Teilt das Grundstück, auf dem du stehst, mit deiner Gilde: gar nicht, zum Benutzen von Türen und Truhen oder auch zum Bauen. |
+| `/guild land {none\|use\|build}` | Teilt das Grundstück, auf dem du stehst, mit deiner Gilde: gar nicht, zum Benutzen und Ernten oder auch zum Bauen. |
 | `/guild notices {on\|off}` | Schaltet die kurzen Hinweise ein oder aus. |
 
 Auch `/party` öffnet das Fenster. `/help guilds` zeigt alle Befehle. Mit der Mod im eigenen Spiel geht `.guild` wie `/guild`.

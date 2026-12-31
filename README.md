@@ -97,8 +97,8 @@ Press `Ctrl+P` or type `/guild` to open the window. You can change the key in th
 | Homes | Set up to two guild homes and teleport to them. If you like, allies may use them too. |
 | Alliances | Ask other guilds, agree, or end an alliance. |
 | Ranks | Create, name, sort and delete ranks, and choose what each one may do. |
-| Claims | Mark claims, share them with your guild or an allied guild, extend them, show their borders or give them up. |
-| Manage | Found a guild, turn a group into one, rename it, choose a colour, leave or disband it. |
+| Claims | Mark claims, set who may do what there, extend them, show their borders or give them up. |
+| Manage | Found a guild, turn a group into one, rename it, choose or mix a colour, leave or disband it. |
 
 **Ranks.** Every guild starts with Officer, Member and Recruit below the leader. You can change them or create your own, up to ten. These rights can be switched on for each rank: use guild homes, invite, remove members, give ranks, set guild homes, make alliances, change name and colour, edit ranks. Everybody can only give and change what stands below them and what their own rank allows. New members start with the lowest rank. Handing over the leadership and disbanding is always up to the leader.
 
@@ -106,12 +106,13 @@ Press `Ctrl+P` or type `/guild` to open the window. You can change the key in th
 
 **Pings on the map.** Click a place on the map with the middle mouse button. All members of your guild who are online see a mark there with your name for 8 seconds, on the map and on the small map, no matter how far away they are. If the place is outside their map, the mark stays at the edge in the right direction. After three pings in a row you have to wait 10 seconds. Allies do not see it. For a ping in the world, for everyone nearby, there is [TRKS Essentials](https://github.com/TRKS-Collective/trks-essentials).
 
-**Claims.** Open the tab "Claims" and click "New claim". Walk to the first corner and click "Corner 1", then do the same with the opposite corner. You can close the window in between, the area glows while you mark it. "32 × 32 here" marks a square around you. Below you move single sides or take the full height. Give it a name, choose what your guild may do, and save.
+**Claims.** Open the tab "Claims" and click "New claim". The window closes and you get the claim marker in your hand. Look at a block, also far away: a left click sets the first corner, a right click the opposite one. The area glows blue in the world, or red if something is wrong, and a small panel says how big it is. Another click moves a corner. Shift + right click opens the window again. There you choose the height, move single sides, give it a name and say what your guild may do. "Create the claim" saves it, and the marker goes away. "32 × 32 here" marks a square around you without the marker. The marker needs a free slot in your hotbar.
 
 - **A claim always belongs to one player**, never to the guild. It counts towards your own limit, and it is the same claim you see in `/land`.
-- **Sharing:** choose your guild or an allied guild on the right, select a claim and click "Only use" or "Build and use". This counts for everyone in the group chat of that guild, guests included.
+- **Rights:** select a claim and click "Rights and name". Choose for whom they count: your guild, everybody from a rank up, an allied guild, a single player, or all players. Then switch on what they may do: doors, chests and storage, devices, harvest ripe crops, berries and fruit, or build and break. Building includes everything else, and it is not possible for all players. Rights of a guild count for everyone in its group chat, guests included. Rights of a rank count only for members.
+- **Extend** works like a new claim. The new area has to touch the old one.
 - **When somebody leaves** or an alliance ends, the claim is closed for that guild right away. Owner and leader get a message, also later if they are offline. With the link in it, the owner can share the claim again.
-- **On the map** you see your own claims and those shared with your guild, in the guild colour. Your unshared ones are white. The tab "Claims" at the edge of the map hides them.
+- **On the map** you see your own claims and those where you have rights. The ones shared with your guild have the guild colour, the others are white. The tab "Claims" at the edge of the map hides them.
 - **With a command:** `/guild land build` shares the claim you stand on.
 
 **Guild in the chat.** The guild stands behind the name in its colour: `Alva [Wolves]: Hello`. Everyone sees it. In the chat of the guild itself it is left out, because everybody there knows it. Whoever is in several guilds shows the one selected in the window.
@@ -139,7 +140,7 @@ Press `Ctrl+P` or type `/guild` to open the window. You can change the key in th
 | `/guild join` | Makes you a member if you are only a guest. |
 | `/guild rank {player} {rank}` | Gives a member a rank. |
 | `/guild leader {player}` | Hands over the leadership, after you confirm it. |
-| `/guild land {none\|use\|build}` | Shares the claim you stand on with your guild: not at all, to use doors and chests, or also to build. |
+| `/guild land {none\|use\|build}` | Shares the claim you stand on with your guild: not at all, to use everything and harvest, or also to build. |
 | `/guild notices {on\|off}` | Switches the short messages on or off. |
 
 Every command also has a long name that starts with `/trks-guilds`: `/trks-guilds home` does the same as `/guild home`. The long names always work. If another mod already uses a short name, only that one is missing, and the start message in the server console tells you. `/trks-guilds open` opens the window, and `/trks-guilds` alone lists the commands.

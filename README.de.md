@@ -97,8 +97,8 @@ Drück `Strg+P` oder gib `/guild` ein, um das Fenster zu öffnen. Die Taste kann
 | Homes | Bis zu zwei Gilden-Homes setzen und dorthin teleportieren. Auf Wunsch dürfen auch Verbündete sie benutzen. |
 | Allianzen | Andere Gilden anfragen, zustimmen oder eine Allianz beenden. |
 | Ränge | Ränge anlegen, benennen, sortieren und löschen und festlegen, was jeder darf. |
-| Grundstücke | Grundstücke anlegen, mit deiner Gilde oder einer verbündeten teilen, erweitern, ihre Grenzen zeigen oder sie aufgeben. |
-| Verwalten | Eine Gilde gründen, eine Gruppe zur Gilde machen, sie umbenennen, eine Farbe wählen, sie verlassen oder auflösen. |
+| Grundstücke | Grundstücke anlegen, festlegen, wer dort was darf, sie erweitern, ihre Grenzen zeigen oder sie aufgeben. |
+| Verwalten | Eine Gilde gründen, eine Gruppe zur Gilde machen, sie umbenennen, eine Farbe wählen oder mischen, sie verlassen oder auflösen. |
 
 **Ränge.** Jede Gilde beginnt mit Offizier, Mitglied und Neuling unter dem Leiter. Du kannst sie ändern oder eigene anlegen, bis zu zehn. Diese Rechte lassen sich je Rang einschalten: Gilden-Homes benutzen, einladen, Mitglieder entfernen, Ränge vergeben, Gilden-Homes setzen, Allianzen schließen, Name und Farbe ändern, Ränge bearbeiten. Jeder kann nur vergeben und ändern, was unter ihm steht und was sein eigener Rang erlaubt. Neue Mitglieder beginnen mit dem untersten Rang. Die Leitung übergeben und die Gilde auflösen kann immer nur der Leiter.
 
@@ -106,12 +106,13 @@ Drück `Strg+P` oder gib `/guild` ein, um das Fenster zu öffnen. Die Taste kann
 
 **Pings auf der Karte.** Klick mit der mittleren Maustaste auf einen Ort der Karte. Alle Mitglieder deiner Gilde, die online sind, sehen dort 8 Sekunden lang eine Markierung mit deinem Namen, auf der Karte und auf der kleinen Karte, egal wie weit weg sie sind. Liegt der Ort außerhalb ihrer Karte, bleibt die Markierung am Rand in der richtigen Richtung. Nach drei Pings hintereinander musst du 10 Sekunden warten. Verbündete sehen sie nicht. Einen Ping in der Welt für alle in der Nähe gibt es in [TRKS Essentials](https://github.com/TRKS-Collective/trks-essentials).
 
-**Grundstücke.** Öffne den Reiter „Grundstücke“ und klick auf „Neues Grundstück“. Geh zur ersten Ecke und klick auf „Ecke 1“, dann genauso an der gegenüberliegenden Ecke. Das Fenster darfst du dazwischen schließen, die Fläche leuchtet, solange du sie markierst. „32 × 32 um mich“ markiert ein Quadrat um dich herum. Darunter verschiebst du einzelne Seiten oder nimmst die ganze Höhe. Gib ihm einen Namen, wähl, was deine Gilde darf, und speichere.
+**Grundstücke.** Öffne den Reiter „Grundstücke“ und klick auf „Neues Grundstück“. Das Fenster schließt sich und du hast den Markierstab in der Hand. Schau einen Block an, auch einen weit entfernten: Linksklick setzt die erste Ecke, Rechtsklick die gegenüberliegende. Die Fläche leuchtet in der Welt blau, oder rot, wenn etwas nicht passt, und eine kleine Anzeige sagt, wie groß sie ist. Mit einem weiteren Klick verschiebst du eine Ecke. Umschalt + Rechtsklick öffnet das Fenster wieder. Dort wählst du die Höhe, verschiebst einzelne Seiten, gibst einen Namen ein und sagst, was deine Gilde darf. „Grundstück anlegen“ speichert es, und der Markierstab verschwindet. „32 × 32 um mich“ markiert ohne Stab ein Quadrat um dich herum. Der Stab braucht einen freien Platz in der Schnellleiste.
 
 - **Ein Grundstück gehört immer einem Spieler**, nie der Gilde. Es zählt zu deiner eigenen Grenze und ist dasselbe, das du mit `/land` siehst.
-- **Teilen:** Wähl rechts deine Gilde oder eine verbündete, dann ein Grundstück, und klick auf „Nur benutzen“ oder „Bauen und benutzen“. Das gilt für alle im Gruppenchat dieser Gilde, auch für Gäste.
+- **Rechte:** Wähl ein Grundstück und klick auf „Rechte und Name“. Such aus, für wen sie gelten: für deine Gilde, für alle ab einem Rang, für eine verbündete Gilde, für einen einzelnen Spieler oder für alle Spieler. Dann schaltest du ein, was sie dürfen: Türen, Truhen und Lager, Geräte, Ernten von reifen Feldfrüchten, Beeren und Obst, oder Bauen und Abbauen. Bauen schließt alles andere ein und geht nicht für alle Spieler. Rechte einer Gilde gelten für alle in ihrem Gruppenchat, auch für Gäste. Rechte eines Rangs gelten nur für Mitglieder.
+- **Erweitern** geht genauso wie ein neues Grundstück. Die neue Fläche muss das alte berühren.
 - **Verlässt jemand die Gilde** oder endet eine Allianz, ist das Grundstück für diese Gilde sofort gesperrt. Besitzer und Leiter bekommen eine Nachricht, auch später, wenn sie offline sind. Mit dem Link darin kann der Besitzer es wieder teilen.
-- **Auf der Karte** siehst du deine eigenen Grundstücke und die mit deiner Gilde geteilten in der Gildenfarbe. Deine nicht geteilten sind weiß. Der Reiter „Grundstücke“ am Rand der Karte blendet sie aus.
+- **Auf der Karte** siehst du deine eigenen Grundstücke und die, auf denen du Rechte hast. Mit deiner Gilde geteilte haben die Gildenfarbe, die anderen sind weiß. Der Reiter „Grundstücke“ am Rand der Karte blendet sie aus.
 - **Mit einem Befehl:** `/guild land build` teilt das Grundstück, auf dem du stehst.
 
 **Gilde im Chat.** Hinter dem Namen steht die Gilde in ihrer Farbe: `Alva [Wolves]: Hallo`. Alle sehen das. Im Chat der eigenen Gilde fehlt sie, weil sie dort jeder kennt. Wer in mehreren Gilden ist, zeigt die, die im Fenster gewählt ist.
@@ -139,7 +140,7 @@ Drück `Strg+P` oder gib `/guild` ein, um das Fenster zu öffnen. Die Taste kann
 | `/guild join` | Macht dich zum Mitglied, wenn du nur Gast bist. |
 | `/guild rank {Spieler} {Rang}` | Gibt einem Mitglied einen Rang. |
 | `/guild leader {Spieler}` | Übergibt die Leitung, nachdem du es bestätigt hast. |
-| `/guild land {none\|use\|build}` | Teilt das Grundstück, auf dem du stehst, mit deiner Gilde: gar nicht, zum Benutzen von Türen und Truhen oder auch zum Bauen. |
+| `/guild land {none\|use\|build}` | Teilt das Grundstück, auf dem du stehst, mit deiner Gilde: gar nicht, zum Benutzen und Ernten oder auch zum Bauen. |
 | `/guild notices {on\|off}` | Schaltet die kurzen Hinweise ein oder aus. |
 
 Jeder Befehl hat auch einen langen Namen, der mit `/trks-guilds` beginnt: `/trks-guilds home` macht dasselbe wie `/guild home`. Die langen Namen gehen immer. Belegt eine andere Mod schon einen kurzen, fehlt nur dieser, und die Startmeldung in der Server-Konsole sagt es dir. `/trks-guilds open` öffnet das Fenster, und `/trks-guilds` allein listet die Befehle auf.

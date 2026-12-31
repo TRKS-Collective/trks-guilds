@@ -12,7 +12,7 @@
 | `/guild join` | Makes you a member if you are only a guest. |
 | `/guild rank {player} {rank}` | Gives a member a rank. |
 | `/guild leader {player}` | Hands over the leadership, after you confirm it. |
-| `/guild land {none\|use\|build}` | Shares the claim you stand on with your guild: not at all, to use doors and chests, or also to build. |
+| `/guild land {none\|use\|build}` | Shares the claim you stand on with your guild: not at all, to use everything and harvest, or also to build. |
 | `/guild notices {on\|off}` | Switches the short messages on or off. |
 
 `/party` opens the window too. `/help guilds` lists all commands. With the mod in your own game, `.guild` works like `/guild`.

@@ -1,6 +1,6 @@
 ## Which version does this wiki describe?
 
-Version **0.4.0**, the [newest download](https://github.com/TRKS-Collective/trks-guilds/releases/tag/v0.4.0). New in 0.4.0: tamed wolves and raccoons as [companions](Companions), and every player needs the mod. New in 0.3.0: make and share claims in the guild window, also shown on the map. And you can move the health display directly with the mouse. New in 0.2.0:
+Version **0.4.0**, the [newest download](https://github.com/TRKS-Collective/trks-guilds/releases/tag/v0.4.0). New in 0.4.0: tamed wolves and raccoons as [companions](Companions), corners of claims with the claim marker, finer rights on claims, own guild colours, and every player needs the mod. New in 0.3.0: make and share claims in the guild window, also shown on the map. And you can move the health display directly with the mouse. New in 0.2.0:
 
 - The mod needs [TRKS Core](https://github.com/TRKS-Collective/trks-core), the shared base of all TRKS mods
 - Long names for all commands, for example `/trks-guilds home`

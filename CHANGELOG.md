@@ -14,6 +14,10 @@
 - New: the health display also shows your companions, even without a guild.
 - New: `/companion` does the same as the menu.
 - New: admins can change or switch off all of it with the settings that begin with `Companions.`. `/op-trks guilds tame` tames an animal at once, for trying it out.
+- New: claims are marked with an item. "New claim" closes the window and gives you the claim marker: left click for one corner, right click for the other, also from afar. A small panel shows the size and what is wrong. Shift + right click opens the window to finish.
+- New: you decide in detail who may do what on your claim: doors, chests, devices, harvest, build. For your guild, from a rank up, for allied guilds, single players or all players.
+- New: mix your own guild colour with sliders or a colour code, next to the ready colours.
+- Changed: the tab for claims is simpler. The height is set by itself, or you choose it. Claims can be renamed.
 - Changed: the mod is now called TRKS Guilds & Companions. Because of the new blocks, **every player needs it in their own game**, together with TRKS Core. Settings and guilds stay as they are.
 
 ## 0.3.0
