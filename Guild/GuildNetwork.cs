@@ -10,7 +10,7 @@ public static class GuildNetwork
     public const string ChannelName = "trksguilds";
 
     // Order matters, it has to be the same on both sides.
-    public static readonly Type[] MessageTypes = [typeof(GuildRequest), typeof(GuildState), typeof(GuildReply), typeof(GuildOverview)];
+    public static readonly Type[] MessageTypes = [typeof(GuildRequest), typeof(GuildState), typeof(GuildReply), typeof(GuildOverview), typeof(GuildPingRequest), typeof(GuildPing)];
 }
 
 public enum GuildAction
@@ -226,6 +226,27 @@ public class GuildState
     /// <summary>Why the player cannot join or found a guild now. Empty if they can.</summary>
     [ProtoMember(11)] public string JoinBlock { get; set; } = "";
     [ProtoMember(12)] public bool NoticesOn { get; set; }
+}
+
+/// <summary>Client to server: the player clicked on this place of the map. The server checks if that is allowed.</summary>
+[ProtoContract]
+public class GuildPingRequest
+{
+    [ProtoMember(1)] public double X { get; set; }
+    [ProtoMember(2)] public double Z { get; set; }
+}
+
+/// <summary>Server to client: show this ping on the map.</summary>
+[ProtoContract]
+public class GuildPing
+{
+    [ProtoMember(1)] public string Name { get; set; } = "";
+
+    /// <summary>Colour of the guild, as an index in GuildColors.</summary>
+    [ProtoMember(2)] public int Color { get; set; }
+    [ProtoMember(3)] public double X { get; set; }
+    [ProtoMember(4)] public double Z { get; set; }
+    [ProtoMember(5)] public int Seconds { get; set; }
 }
 
 /// <summary>Server to client: the result of an action, already in the language of the player.</summary>

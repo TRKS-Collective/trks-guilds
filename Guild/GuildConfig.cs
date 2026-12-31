@@ -10,6 +10,21 @@ public class GuildConfig
     /// <summary>Shows the name of the guild behind the names of its members in the chat, as in "Alva [Wolves]: Hello".</summary>
     public bool ShowNameInChat { get; set; } = true;
 
+    /// <summary>Lets members ping places on the map for the whole guild.</summary>
+    public bool MapPing { get; set; } = true;
+
+    /// <summary>Seconds until a ping disappears from the map.</summary>
+    [SettingRange(1, 60)]
+    public int MapPingSeconds { get; set; } = 8;
+
+    /// <summary>How many pings in a row are allowed before a player has to wait.</summary>
+    [SettingRange(1)]
+    public int MapPingMaxInARow { get; set; } = 3;
+
+    /// <summary>Seconds of that wait. 0 switches it off.</summary>
+    [SettingRange(0, 3600)]
+    public int MapPingPauseSeconds { get; set; } = 10;
+
     /// <summary>How many homes a guild can have, at most 2. 0 switches them off.</summary>
     [SettingRange(0, 2)]
     public int MaxHomes { get; set; } = 2;

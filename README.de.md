@@ -35,7 +35,7 @@ Was wo funktioniert:
 | **Ränge** | Ränge geben mit `/guild rank` | + Ränge anlegen und ihre Rechte festlegen |
 | **Gilden-Homes** | `/guild home`, `/guild sethome`, `/guild delhome` | + im Fenster, auch für Verbündete |
 | **Allianzen und Farben** | Sie gelten für alle | + im Fenster anfragen, zustimmen und wählen |
-| **Auf dem Bildschirm** | Nichts | + Lebensanzeige, farbige Namen |
+| **Auf dem Bildschirm** | Nichts | + Lebensanzeige, farbige Namen, Pings auf der Karte |
 | **Admins** | `/op-trks guilds`, `/op-trks reload guilds` | Nichts weiter nötig |
 | **Chat** | `/help guilds` | + `.guild` geht wie `/guild` |
 
@@ -103,7 +103,9 @@ Drück `Strg+P` oder gib `/guild` ein, um das Fenster zu öffnen. Die Taste kann
 
 **Ränge.** Jede Gilde beginnt mit Offizier, Mitglied und Neuling unter dem Leiter. Du kannst sie ändern oder eigene anlegen, bis zu zehn. Diese Rechte lassen sich je Rang einschalten: Gilden-Homes benutzen, einladen, Mitglieder entfernen, Ränge vergeben, Gilden-Homes setzen, Allianzen schließen, Name und Farbe ändern, Ränge bearbeiten. Jeder kann nur vergeben und ändern, was unter ihm steht und was sein eigener Rang erlaubt. Neue Mitglieder beginnen mit dem untersten Rang. Die Leitung übergeben und die Gilde auflösen kann immer nur der Leiter.
 
-**Auf dem Bildschirm.** Die Namen deiner Gilde und deiner Verbündeten erscheinen in den Gildenfarben. Eine kleine Anzeige am Bildschirmrand zeigt das Leben deiner Mitglieder, bei mehr als acht die nächsten. Unter Verwalten kannst du sie ausblenden.
+**Auf dem Bildschirm.** Die Namen deiner Gilde und deiner Verbündeten erscheinen in den Gildenfarben. Eine kleine Anzeige am Bildschirmrand zeigt das Leben deiner Mitglieder, bei mehr als acht die nächsten. In der Liste der Mitglieder kannst du sie zeigen oder ausblenden. Unter Verwalten öffnet „Anpassen ...“ ein kleines Fenster: Solange es offen ist, ziehst du die Anzeige mit der Maus an ihren Platz und wählst ihre Größe, wie durchsichtig der Hintergrund ist und ob jedes Mitglied eine oder zwei Zeilen bekommt.
+
+**Pings auf der Karte.** Klick mit der mittleren Maustaste auf einen Ort der Karte. Alle Mitglieder deiner Gilde, die online sind, sehen dort 8 Sekunden lang eine Markierung mit deinem Namen, auf der Karte und auf der kleinen Karte, egal wie weit weg sie sind. Liegt der Ort außerhalb ihrer Karte, bleibt die Markierung am Rand in der richtigen Richtung. Nach drei Pings hintereinander musst du 10 Sekunden warten. Verbündete und Spieler ohne die Mod sehen sie nicht. Einen Ping in der Welt für alle in der Nähe gibt es in [TRKS Essentials](https://github.com/TRKS-Collective/trks-essentials).
 
 **Gilde im Chat.** Hinter dem Namen steht die Gilde in ihrer Farbe: `Alva [Wolves]: Hallo`. Alle sehen das, auch ohne die Mod. Im Chat der eigenen Gilde fehlt sie, weil sie dort jeder kennt. Wer in mehreren Gilden ist, zeigt die, die im Fenster gewählt ist.
 
@@ -158,6 +160,10 @@ Admins können sie auch im Spiel ändern, ohne die Datei anzufassen: `/op-trks g
 {
   "ShowHealth": true,
   "ShowNameInChat": true,
+  "MapPing": true,
+  "MapPingSeconds": 8,
+  "MapPingMaxInARow": 3,
+  "MapPingPauseSeconds": 10,
   "MaxHomes": 2,
   "HomeCooldownSeconds": 0,
   "MaxGuildsPerPlayer": 1,
@@ -170,6 +176,10 @@ Admins können sie auch im Spiel ändern, ohne die Datei anzufassen: `/op-trks g
 |---|---|---|
 | `ShowHealth` | `true` | Gildenmitglieder sehen das Leben der anderen. |
 | `ShowNameInChat` | `true` | Zeigt im Chat den Namen der Gilde hinter den Namen ihrer Mitglieder. |
+| `MapPing` | `true` | Mitglieder können Orte auf der Karte für die ganze Gilde anpingen. |
+| `MapPingSeconds` | `8` | Sekunden, bis ein Ping von der Karte verschwindet. |
+| `MapPingMaxInARow` | `3` | Wie viele Pings hintereinander erlaubt sind, bevor ein Spieler warten muss. |
+| `MapPingPauseSeconds` | `10` | Sekunden, die er dann wartet. `0` schaltet das ab. |
 | `MaxHomes` | `2` | Wie viele Homes eine Gilde haben kann, höchstens 2. `0` schaltet sie aus. |
 | `HomeCooldownSeconds` | `0` | Wartezeit zwischen zwei Teleports zu einem Gilden-Home. |
 | `MaxGuildsPerPlayer` | `1` | In wie vielen Gilden ein Spieler gleichzeitig sein kann. |
@@ -187,6 +197,7 @@ Mit `/op-trks debug on` probieren Admins aus, was sonst eine neue Version oder a
 | Befehl | Was er macht |
 |---|---|
 | `/op-trks debug guild-health` | Zeigt 30 Sekunden lang vier erfundene Mitglieder in der Lebensanzeige. |
+| `/op-trks debug map-ping` | Zeigt den Ping eines erfundenen Mitglieds auf deiner Karte. Nur du siehst ihn. |
 | `/op-trks debug guild-notices` | Zeigt die Hinweise aus dem Gilden-Chat mit erfundenen Namen, im allgemeinen Chat. |
 | `/op-trks debug guild-chat` | Zeigt den Gildennamen im Chat in allen Farben. |
 | `/op-trks debug popup` | Das Update-Popup mit erfundenen Versionen. |

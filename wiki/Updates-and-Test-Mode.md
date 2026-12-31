@@ -9,6 +9,8 @@ Version **0.2.0**. The newest public download is **0.1.0**. New in 0.2.0, so not
 - Update popup in the game
 - Test mode `/op-trks debug`
 - The name of the guild behind the names in the chat
+- Pings on the map for your guild with the middle mouse button
+- A health display you can move and adjust
 - A chat message when an admin changes a setting
 - The settings for messages and updates are now in `trkscore.json`, once for all TRKS mods
 
@@ -34,6 +36,7 @@ With `/op-trks debug on` admins can try what otherwise needs a new version or ot
 | Command | What it does |
 |---|---|
 | `/op-trks debug guild-health` | Shows four invented members in the health display for 30 seconds. |
+| `/op-trks debug map-ping` | Shows a ping of an invented member on your map. Only you see it. |
 | `/op-trks debug guild-notices` | Shows the messages of the guild chat with invented names, in the general chat. |
 | `/op-trks debug guild-chat` | Shows the guild name in the chat in all colours. |
 | `/op-trks debug popup` | The update popup with invented versions. |

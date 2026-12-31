@@ -8,6 +8,10 @@ Admins can also change them in the game, without touching the file: `/op-trks gu
 {
   "ShowHealth": true,
   "ShowNameInChat": true,
+  "MapPing": true,
+  "MapPingSeconds": 8,
+  "MapPingMaxInARow": 3,
+  "MapPingPauseSeconds": 10,
   "MaxHomes": 2,
   "HomeCooldownSeconds": 0,
   "MaxGuildsPerPlayer": 1,
@@ -20,6 +24,10 @@ Admins can also change them in the game, without touching the file: `/op-trks gu
 |---|---|---|
 | `ShowHealth` | `true` | Lets guild members see the health of each other. |
 | `ShowNameInChat` | `true` | Shows the name of the guild behind the names of its members in the chat. |
+| `MapPing` | `true` | Lets members ping places on the map for the whole guild. |
+| `MapPingSeconds` | `8` | Seconds until a ping disappears from the map. |
+| `MapPingMaxInARow` | `3` | How many pings in a row are allowed before a player has to wait. |
+| `MapPingPauseSeconds` | `10` | Seconds of that wait. `0` switches it off. |
 | `MaxHomes` | `2` | How many homes a guild can have, at most 2. `0` switches them off. |
 | `HomeCooldownSeconds` | `0` | Wait between two uses of a guild home. |
 | `MaxGuildsPerPlayer` | `1` | How many guilds a player can be in at the same time. |

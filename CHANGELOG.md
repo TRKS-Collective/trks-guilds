@@ -4,6 +4,9 @@
 
 - Changed: TRKS Guilds now needs [TRKS Core](https://github.com/TRKS-Collective/trks-core), the shared base of all TRKS mods. Put its zip into the same `Mods` folder, on the server and, if you have TRKS Guilds there, in your own game too. Without it the game leaves TRKS Guilds out.
 - New: the guild stands behind the name in the chat, in its colour: `Alva [Wolves]: Hello`. In the chat of the guild itself it is left out. `ShowNameInChat` switches it off.
+- New: ping a place on the map for your guild with the middle mouse button. All members who are online see it on the map and the small map for 8 seconds, at any distance, and hear it. After three pings in a row there is a pause of 10 seconds. It needs the mod in your own game. Admins can change it or switch it off with `MapPing`.
+- New: the health display can be moved with the mouse, and you choose its size and how transparent it is. Click "Adjust ..." under Manage in the guild window. A button in the list of members shows or hides it.
+- Changed: the health display is smaller, with one line for each member. The old look is still there, switch off "Compact" under "Adjust ...".
 - New: when an admin changes a setting, a message in the chat says who changed what. `ChangeMessage` in `trkscore.json` switches it off or shows it only to admins.
 - New: the admin who switches on the test mode loses no health, hunger or thirst until it is off again.
 - Changed: the settings for messages and updates moved to `trkscore.json` and count for all TRKS mods. Your old values are taken over. `/op-trks updates` switches the search for updates on or off.

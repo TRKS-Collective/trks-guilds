@@ -8,6 +8,10 @@ Admins können sie auch im Spiel ändern, ohne die Datei anzufassen: `/op-trks g
 {
   "ShowHealth": true,
   "ShowNameInChat": true,
+  "MapPing": true,
+  "MapPingSeconds": 8,
+  "MapPingMaxInARow": 3,
+  "MapPingPauseSeconds": 10,
   "MaxHomes": 2,
   "HomeCooldownSeconds": 0,
   "MaxGuildsPerPlayer": 1,
@@ -20,6 +24,10 @@ Admins können sie auch im Spiel ändern, ohne die Datei anzufassen: `/op-trks g
 |---|---|---|
 | `ShowHealth` | `true` | Gildenmitglieder sehen das Leben der anderen. |
 | `ShowNameInChat` | `true` | Zeigt im Chat den Namen der Gilde hinter den Namen ihrer Mitglieder. |
+| `MapPing` | `true` | Mitglieder können Orte auf der Karte für die ganze Gilde anpingen. |
+| `MapPingSeconds` | `8` | Sekunden, bis ein Ping von der Karte verschwindet. |
+| `MapPingMaxInARow` | `3` | Wie viele Pings hintereinander erlaubt sind, bevor ein Spieler warten muss. |
+| `MapPingPauseSeconds` | `10` | Sekunden, die er dann wartet. `0` schaltet das ab. |
 | `MaxHomes` | `2` | Wie viele Homes eine Gilde haben kann, höchstens 2. `0` schaltet sie aus. |
 | `HomeCooldownSeconds` | `0` | Wartezeit zwischen zwei Teleports zu einem Gilden-Home. |
 | `MaxGuildsPerPlayer` | `1` | In wie vielen Gilden ein Spieler gleichzeitig sein kann. |

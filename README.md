@@ -35,7 +35,7 @@ What works where:
 | **Ranks** | Give ranks with `/guild rank` | + create ranks and choose their rights |
 | **Guild homes** | `/guild home`, `/guild sethome`, `/guild delhome` | + in the window, also open to allies |
 | **Alliances and colours** | They count for everyone | + ask, agree and choose in the window |
-| **On the screen** | Nothing | + health display, coloured names |
+| **On the screen** | Nothing | + health display, coloured names, pings on the map |
 | **Admins** | `/op-trks guilds`, `/op-trks reload guilds` | Nothing more needed |
 | **Chat** | `/help guilds` | + `.guild` works like `/guild` |
 
@@ -103,7 +103,9 @@ Press `Ctrl+P` or type `/guild` to open the window. You can change the key in th
 
 **Ranks.** Every guild starts with Officer, Member and Recruit below the leader. You can change them or create your own, up to ten. These rights can be switched on for each rank: use guild homes, invite, remove members, give ranks, set guild homes, make alliances, change name and colour, edit ranks. Everybody can only give and change what stands below them and what their own rank allows. New members start with the lowest rank. Handing over the leadership and disbanding is always up to the leader.
 
-**On the screen.** The names of your guild and of your allies appear in the guild colours. A small display at the edge of the screen shows the health of your members, with more than eight members the nearest ones. You can hide it under Manage.
+**On the screen.** The names of your guild and of your allies appear in the guild colours. A small display at the edge of the screen shows the health of your members, with more than eight members the nearest ones. You can show or hide it in the list of members. Under Manage, "Adjust ..." opens a small window: while it is open, drag the display with the mouse to where you want it, and choose its size, how transparent the background is, and whether each member takes one line or two.
+
+**Pings on the map.** Click a place on the map with the middle mouse button. All members of your guild who are online see a mark there with your name for 8 seconds, on the map and on the small map, no matter how far away they are. If the place is outside their map, the mark stays at the edge in the right direction. After three pings in a row you have to wait 10 seconds. Allies and players without the mod do not see it. For a ping in the world, for everyone nearby, there is [TRKS Essentials](https://github.com/TRKS-Collective/trks-essentials).
 
 **Guild in the chat.** The guild stands behind the name in its colour: `Alva [Wolves]: Hello`. Everyone sees it, even without the mod. In the chat of the guild itself it is left out, because everybody there knows it. Whoever is in several guilds shows the one selected in the window.
 
@@ -158,6 +160,10 @@ Admins can also change them in the game, without touching the file: `/op-trks gu
 {
   "ShowHealth": true,
   "ShowNameInChat": true,
+  "MapPing": true,
+  "MapPingSeconds": 8,
+  "MapPingMaxInARow": 3,
+  "MapPingPauseSeconds": 10,
   "MaxHomes": 2,
   "HomeCooldownSeconds": 0,
   "MaxGuildsPerPlayer": 1,
@@ -170,6 +176,10 @@ Admins can also change them in the game, without touching the file: `/op-trks gu
 |---|---|---|
 | `ShowHealth` | `true` | Lets guild members see the health of each other. |
 | `ShowNameInChat` | `true` | Shows the name of the guild behind the names of its members in the chat. |
+| `MapPing` | `true` | Lets members ping places on the map for the whole guild. |
+| `MapPingSeconds` | `8` | Seconds until a ping disappears from the map. |
+| `MapPingMaxInARow` | `3` | How many pings in a row are allowed before a player has to wait. |
+| `MapPingPauseSeconds` | `10` | Seconds of that wait. `0` switches it off. |
 | `MaxHomes` | `2` | How many homes a guild can have, at most 2. `0` switches them off. |
 | `HomeCooldownSeconds` | `0` | Wait between two uses of a guild home. |
 | `MaxGuildsPerPlayer` | `1` | How many guilds a player can be in at the same time. |
@@ -187,6 +197,7 @@ With `/op-trks debug on` admins can try what otherwise needs a new version or ot
 | Command | What it does |
 |---|---|
 | `/op-trks debug guild-health` | Shows four invented members in the health display for 30 seconds. |
+| `/op-trks debug map-ping` | Shows a ping of an invented member on your map. Only you see it. |
 | `/op-trks debug guild-notices` | Shows the messages of the guild chat with invented names, in the general chat. |
 | `/op-trks debug guild-chat` | Shows the guild name in the chat in all colours. |
 | `/op-trks debug popup` | The update popup with invented versions. |

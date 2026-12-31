@@ -28,6 +28,7 @@ public class GuildDialog : GuiDialog
 
     private readonly GuildHud hud;
     private readonly Action<GuildRequest> send;
+    private readonly Action adjustHud;
     private GuildState state = new();
     private Tab tab;
 
@@ -42,10 +43,11 @@ public class GuildDialog : GuiDialog
     /// <summary>The button that waits for a second click, together with what it is about. Empty if there is none.</summary>
     private string asking = "";
 
-    public GuildDialog(ICoreClientAPI capi, GuildHud hud, Action<GuildRequest> send) : base(capi)
+    public GuildDialog(ICoreClientAPI capi, GuildHud hud, Action<GuildRequest> send, Action adjustHud) : base(capi)
     {
         this.hud = hud;
         this.send = send;
+        this.adjustHud = adjustHud;
     }
 
     public override string ToggleKeyCombinationCode => null!; // GuildClient handles the key, because the server has to answer first.
@@ -265,6 +267,7 @@ public class GuildDialog : GuiDialog
                         .AddSmallButton(Text("guild-assign"), OnAssign, Column(2, y), key: "assign");
                 }
                 y += 38;
+                if (IsMember && hud.IsAllowed) composer.AddSmallButton(Text(hud.Visible ? "guild-hud-hide" : "guild-hud-show"), OnToggleHud, Column(1, y));
                 if (Group!.IsLeader) composer.AddSmallButton(Text("guild-handover"), OnHandOver, Column(0, y), key: "handover");
                 if (May(GuildRights.Kick)) composer.AddSmallButton(Text("guild-kick"), () => SendForSelected(GuildAction.Kick), Column(2, y), key: "kick");
                 break;
@@ -374,6 +377,7 @@ public class GuildDialog : GuiDialog
         }
 
         AddSwitch(composer, 0, y, "guild-hud-label", "hud", on => hud.Visible = on);
+        composer.AddSmallButton(Text("guild-hud-adjust"), OnAdjustHud, ElementBounds.Fixed(Width - ButtonWidth, y - 3, ButtonWidth, 30));
         AddSwitch(composer, 0, y + 30, "guild-notices-label", "notices", on => send(new GuildRequest { Action = GuildAction.SetNotices, On = on }));
         y += 66;
 
@@ -495,6 +499,21 @@ public class GuildDialog : GuiDialog
     }
 
     // ---- What the player does ----
+
+    private bool OnToggleHud()
+    {
+        hud.Visible = !hud.Visible;
+        object? selected = List?.Selected?.Value;
+        Compose();
+        if (selected != null) Reselect(selected);
+        return true;
+    }
+
+    private bool OnAdjustHud()
+    {
+        adjustHud();
+        return true;
+    }
 
     private bool OnAssign()
     {

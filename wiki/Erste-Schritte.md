@@ -14,7 +14,7 @@ Was wo funktioniert:
 | **Ränge** | Ränge geben mit `/guild rank` | + Ränge anlegen und ihre Rechte festlegen |
 | **Gilden-Homes** | `/guild home`, `/guild sethome`, `/guild delhome` | + im Fenster, auch für Verbündete |
 | **Allianzen und Farben** | Sie gelten für alle | + im Fenster anfragen, zustimmen und wählen |
-| **Auf dem Bildschirm** | Nichts | + Lebensanzeige, farbige Namen |
+| **Auf dem Bildschirm** | Nichts | + Lebensanzeige, farbige Namen, Pings auf der Karte |
 | **Admins** | `/op-trks guilds`, `/op-trks reload guilds` | Nichts weiter nötig |
 | **Chat** | `/help guilds` | + `.guild` geht wie `/guild` |
 

@@ -17,6 +17,8 @@ public class GuildClient : IDisposable
     private IClientNetworkChannel? channel;
     private GuildDialog? dialog;
     private GuildHud? hud;
+    private GuildHudDialog? hudDialog;
+    private GuildPings? pings;
     private readonly NameTagColors nameTags;
     private readonly ILogger logger;
 
@@ -36,6 +38,9 @@ public class GuildClient : IDisposable
         channel.SetMessageHandler<GuildState>(OnState);
         channel.SetMessageHandler<GuildReply>(reply => dialog?.ShowReply(reply));
         channel.SetMessageHandler<GuildOverview>(OnOverview);
+        channel.SetMessageHandler<GuildPing>(ping => pings?.Add(ping));
+        pings = new GuildPings(api, () => channel is { Connected: true }, request => channel!.SendPacket(request));
+        pings.Start();
         nameTags.Start(logger);
 
         // Not P alone: the game uses it for visors and the night vision device.
@@ -49,6 +54,8 @@ public class GuildClient : IDisposable
     public void Dispose()
     {
         dialog?.Dispose();
+        hudDialog?.Dispose();
+        pings?.Dispose();
         hud?.Dispose();
         nameTags.Dispose();
     }
@@ -83,9 +90,17 @@ public class GuildClient : IDisposable
         return true;
     }
 
+    /// <summary>The guild window closes, so the player sees the whole screen while choosing a place.</summary>
+    private void AdjustHud()
+    {
+        dialog?.TryClose();
+        hudDialog ??= new GuildHudDialog(api, Hud);
+        hudDialog.TryOpen();
+    }
+
     private void OnState(GuildState state)
     {
-        dialog ??= new GuildDialog(api, Hud, request => channel!.SendPacket(request));
+        dialog ??= new GuildDialog(api, Hud, request => channel!.SendPacket(request), AdjustHud);
         dialog.Show(state);
     }
 }
