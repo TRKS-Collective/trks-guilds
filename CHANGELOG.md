@@ -8,6 +8,8 @@
 - New: companions need food, water and sleep, and they learn. Trust, obedience, strength and more grow with what you do together. From 85 % trust, your guild or everybody can give orders too, if you allow it.
 - New: in a fight companions do not die, they are badly hurt and recover at their sleeping place. You get a message when that happens.
 - New: bowl for food or water, sleeping place, two kinds of pet food, and a live trap that catches animals without hurting them. You can also carry your companion in it.
+- New: companions that trust you stay calm longer in temporally unstable places.
+- New: the bowl also takes the water of the mod Hydrate or Diedrate, such as boiled water or rain water. Animals leave salty, tainted and poisoned water alone.
 - New: companions that follow you and are near come along when you teleport, for example with `/home`.
 - New: the health display also shows your companions, even without a guild.
 - New: `/companion` does the same as the menu.

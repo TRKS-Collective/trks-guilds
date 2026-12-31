@@ -26,6 +26,23 @@ public static class AllSpecies
     public static bool AnyEats(ICoreAPI api, ItemStack? stack) => stack != null && Of(api).Exists(species => species.Eats(stack));
 }
 
+/// <summary>
+/// Which water an animal drinks. Other mods bring their own kinds, for example "Hydrate or Diedrate" with
+/// "waterportion-boiled-rain-clean" and "wellwater-salt-tainted-...". We go by the words in the name, so we do not need those mods.
+/// </summary>
+public static class DrinkingWater
+{
+    private static readonly string[] BadWords = ["salt", "tainted", "poisoned"];
+
+    /// <summary>A block of water in the world.</summary>
+    public static bool Is(Block block) => block.IsLiquid() && block.LiquidCode == "water" && IsGood(block.Code);
+
+    /// <summary>Water in a bucket, no matter if it is good.</summary>
+    public static bool IsWater(ItemStack? content) => content?.Collectible.Code.FirstCodePart() is "waterportion" or "saltwaterportion";
+
+    public static bool IsGood(AssetLocation code) => code.Path != "saltwaterportion" && !code.Path.Split('-').Any(BadWords.Contains);
+}
+
 /// <summary>A bowl for food or water. What is in it stands in BlockEntityBowl, the look is a variant of the block.</summary>
 public class BlockBowl : Block
 {
@@ -145,8 +162,13 @@ public class BlockEntityBowl : BlockEntity, IPointOfInterest
 
     private bool FillWater(IPlayer player, ItemSlot slot, BlockLiquidContainerBase container)
     {
-        if (Food != null || water >= MaxWater || container.GetContent(slot.Itemstack!)?.Collectible.Code.Path != "waterportion") return false;
+        if (Food != null || water >= MaxWater || container.GetContent(slot.Itemstack!) is not { } content || !DrinkingWater.IsWater(content)) return false;
         if (Api.Side == EnumAppSide.Client) return true;
+        if (!DrinkingWater.IsGood(content.Collectible.Code))
+        {
+            if (player is IServerPlayer owner) owner.SendIngameError("trksguilds-bowl-badwater", owner.Translate("bowl-bad-water"));
+            return true;
+        }
 
         int portions = System.Math.Min(MaxWater - water, (int)System.Math.Ceiling(container.GetCurrentLitres(slot.Itemstack!) / LitresPerPortion));
         if (portions <= 0) return true;

@@ -183,7 +183,9 @@ A live trap makes it easier: put food in, wait, carry the animal home and tame i
 | Go home | Lives freely around its sleeping place. |
 | Pet | Makes it happy and builds trust. |
 
-**What it needs.** Food, water and sleep. It eats and drinks from a bowl nearby and sleeps at its sleeping place, and you can also feed it by hand. Hungry companions sometimes hunt small animals on their own. What it does often, it learns: obedience, strength, attention and more.
+**What it needs.** Food, water and sleep. It eats and drinks from a bowl nearby and sleeps at its sleeping place, and you can also feed it by hand. Hungry companions sometimes hunt small animals on their own. What it does often, it learns: obedience, strength, attention and more. The more it trusts you, the longer it stays calm in temporally unstable places.
+
+**With the mod [Hydrate or Diedrate](https://mods.vintagestory.at/hydrateordiedrate).** The bowl also takes its water: boiled, rain, distilled and well water. Animals do not drink salty, tainted or poisoned water.
 
 **Badly hurt instead of dead.** A companion does not die in a fight. It is badly hurt, gets to its sleeping place and recovers there within a day of the game. You get a message. Admins can change that.
 

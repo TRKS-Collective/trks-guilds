@@ -29,6 +29,9 @@ public class CompanionBehavior : EntityBehavior
     /// <summary>The energy a full day costs, as with the tiredness of players: 0.75 of 12 per hour.</summary>
     private const double EnergyPerHour = 6.25;
 
+    /// <summary>With full trust, stability sinks 60 % slower.</summary>
+    private const double TrustCalms = 0.6;
+
     private EntityBehaviorHealth? health;
     private EntityBehaviorTaskAI? ai;
     private CompanionWalk? walk;
@@ -207,7 +210,7 @@ public class CompanionBehavior : EntityBehavior
         if (Module.Config.DieOfOldAge && AgeInYears > Species.MaxYears) Module.OnOldAge(this);
     }
 
-    /// <summary>The same value that players feel at this place. Below 1 the place is unstable.</summary>
+    /// <summary>The same value that players feel at this place. Below 1 the place is unstable. An animal that trusts its owner stays calm longer.</summary>
     private void UpdateStability(double hours)
     {
         if (!entity.World.Config.GetBool("temporalStability", true))
@@ -216,7 +219,8 @@ public class CompanionBehavior : EntityBehavior
             return;
         }
         float here = entity.Api.ModLoader.GetModSystem<SystemTemporalStability>()!.GetTemporalStability(entity.Pos.X, entity.Pos.Y, entity.Pos.Z);
-        Data[Trait.Stability] += (float)(hours * (here < 1 ? (here - 1) * 40 : 20));
+        double calm = 1 - Data[Trait.Trust] / 100 * TrustCalms;
+        Data[Trait.Stability] += (float)(hours * (here < 1 ? (here - 1) * 40 * calm : 20));
     }
 
     // ---- Learning and what it brings ----

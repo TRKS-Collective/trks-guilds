@@ -183,7 +183,9 @@ Mit einer Lebendfalle geht es leichter: Futter hineinlegen, warten, das Tier nac
 | Nach Hause | Lebt frei rund um seinen Schlafplatz. |
 | Streicheln | Macht es glücklich und stärkt das Vertrauen. |
 
-**Was es braucht.** Futter, Wasser und Schlaf. Es frisst und trinkt aus einem Napf in der Nähe und schläft an seinem Schlafplatz, und du kannst es auch aus der Hand füttern. Hungrige Gefährten jagen manchmal selbst kleine Tiere. Was es oft macht, lernt es: Gehorsam, Stärke, Wachsamkeit und mehr.
+**Was es braucht.** Futter, Wasser und Schlaf. Es frisst und trinkt aus einem Napf in der Nähe und schläft an seinem Schlafplatz, und du kannst es auch aus der Hand füttern. Hungrige Gefährten jagen manchmal selbst kleine Tiere. Was es oft macht, lernt es: Gehorsam, Stärke, Wachsamkeit und mehr. Je mehr es dir vertraut, desto länger bleibt es an zeitlich instabilen Orten ruhig.
+
+**Mit der Mod [Hydrate or Diedrate](https://mods.vintagestory.at/hydrateordiedrate).** Der Napf nimmt auch ihr Wasser: abgekochtes, Regen-, destilliertes und Brunnenwasser. Salziges, verunreinigtes oder vergiftetes Wasser trinken die Tiere nicht.
 
 **Schwer verletzt statt tot.** Ein Gefährte stirbt nicht im Kampf. Er ist schwer verletzt, kommt zu seinem Schlafplatz und erholt sich dort innerhalb eines Spieltags. Du bekommst eine Nachricht. Admins können das ändern.
 
