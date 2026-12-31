@@ -1,6 +1,6 @@
 ## Which version does this wiki describe?
 
-Version **0.2.0**. The newest public download is **0.1.0**. New in 0.2.0, so not in 0.1.0 yet:
+Version **0.2.1**. New in 0.2.1: you can move the health display directly with the mouse. New in 0.2.0:
 
 - The mod needs [TRKS Core](https://github.com/TRKS-Collective/trks-core), the shared base of all TRKS mods
 - Long names for all commands, for example `/trks-guilds home`

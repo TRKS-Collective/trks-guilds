@@ -5,7 +5,7 @@
   "authors": ["TRKS-Collective"],
   "description": "Guilds with your own ranks and rights, guild homes, alliances, colours and a health display, based on the player groups of the game.",
   "website": "https://github.com/TRKS-Collective/trks-guilds",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "side": "Universal",
   "requiredOnClient": false,
   "dependencies": {

@@ -11,7 +11,13 @@ Drück `Strg+P` oder gib `/guild` ein, um das Fenster zu öffnen. Die Taste kann
 
 ## Auf dem Bildschirm
 
-Die Namen deiner Gilde und deiner Verbündeten erscheinen in den Gildenfarben. Eine kleine Anzeige am Bildschirmrand zeigt das Leben deiner Mitglieder, bei mehr als acht die nächsten. In der Liste der Mitglieder kannst du sie zeigen oder ausblenden. Unter Verwalten öffnet „Anpassen ...“ ein kleines Fenster: Solange es offen ist, ziehst du die Anzeige mit der Maus an ihren Platz und wählst ihre Größe, wie durchsichtig der Hintergrund ist und ob jedes Mitglied eine oder zwei Zeilen bekommt.
+Die Namen deiner Gilde und deiner Verbündeten erscheinen in den Gildenfarben. Eine kleine Anzeige am Bildschirmrand zeigt das Leben deiner Mitglieder, bei mehr als acht die nächsten. In der Liste der Mitglieder kannst du sie zeigen oder ausblenden.
+
+### Lebensanzeige verschieben und anpassen
+
+1. Öffne dein Inventar, das Gildenfenster oder ein anderes Fenster, damit der Mauszeiger frei ist.
+2. Zieh die Anzeige mit der linken Maustaste an ihren Platz. Dort bleibt sie, auch nach einem Neustart. In 0.2.0 geht das nur, solange „Anpassen ...“ offen ist.
+3. Unter Verwalten öffnet „Anpassen ...“ ein kleines Fenster. Dort wählst du ihre Größe, wie durchsichtig der Hintergrund ist und ob jedes Mitglied eine oder zwei Zeilen bekommt. „Zurücksetzen“ bringt sie an ihren ersten Platz zurück.
 
 ## Pings auf der Karte
 

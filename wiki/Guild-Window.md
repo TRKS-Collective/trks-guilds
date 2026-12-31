@@ -11,7 +11,13 @@ Press `Ctrl+P` or type `/guild` to open the window. You can change the key in th
 
 ## On the screen
 
-The names of your guild and of your allies appear in the guild colours. A small display at the edge of the screen shows the health of your members, with more than eight members the nearest ones. You can show or hide it in the list of members. Under Manage, "Adjust ..." opens a small window: while it is open, drag the display with the mouse to where you want it, and choose its size, how transparent the background is, and whether each member takes one line or two.
+The names of your guild and of your allies appear in the guild colours. A small display at the edge of the screen shows the health of your members, with more than eight members the nearest ones. You can show or hide it in the list of members.
+
+### Move and adjust the health display
+
+1. Open your inventory, the guild window or another window, so the mouse pointer is free.
+2. Drag the display with the left mouse button to where you want it. It stays there, also after a restart. In 0.2.0 this only works while "Adjust ..." is open.
+3. Under Manage, "Adjust ..." opens a small window for its size, how transparent the background is, and whether each member takes one line or two. "Reset" puts it back in its first place.
 
 ## Pings on the map
 

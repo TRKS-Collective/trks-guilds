@@ -1,6 +1,6 @@
 ## Welche Version beschreibt dieses Wiki?
 
-Version **0.2.0**. Zum Herunterladen gibt es bisher **0.1.0**. Neu in 0.2.0 und deshalb in 0.1.0 noch nicht enthalten:
+Version **0.2.1**. Neu in 0.2.1: Du kannst die Lebensanzeige direkt mit der Maus verschieben. Neu in 0.2.0:
 
 - Die Mod braucht [TRKS Core](https://github.com/TRKS-Collective/trks-core/blob/main/README.de.md), die gemeinsame Basis aller TRKS-Mods
 - Lange Namen für alle Befehle, zum Beispiel `/trks-guilds home`
