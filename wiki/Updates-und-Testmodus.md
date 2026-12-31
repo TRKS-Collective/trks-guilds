@@ -1,6 +1,6 @@
 ## Welche Version beschreibt dieses Wiki?
 
-Version **0.3.0**, die [neueste zum Herunterladen](https://github.com/TRKS-Collective/trks-guilds/releases/tag/v0.3.0). Neu in 0.3.0: Grundstücke im Gildenfenster anlegen und teilen, auch auf der Karte. Und du kannst die Lebensanzeige direkt mit der Maus verschieben. Neu in 0.2.0:
+Version **0.4.0**, die [neueste zum Herunterladen](https://github.com/TRKS-Collective/trks-guilds/releases/tag/v0.4.0). Neu in 0.4.0: gezähmte Wölfe und Waschbären als [Gefährten](Gef%C3%A4hrten), und jeder Spieler braucht die Mod. Neu in 0.3.0: Grundstücke im Gildenfenster anlegen und teilen, auch auf der Karte. Und du kannst die Lebensanzeige direkt mit der Maus verschieben. Neu in 0.2.0:
 
 - Die Mod braucht [TRKS Core](https://github.com/TRKS-Collective/trks-core/blob/main/README.de.md), die gemeinsame Basis aller TRKS-Mods
 - Lange Namen für alle Befehle, zum Beispiel `/trks-guilds home`

@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.4.0
+
+- New: tame wolves and raccoons, also their pups. Put food on the ground, then the animal gets calm. After that, feed it from your hand with the right mouse button until it trusts you. Pups need fewer meals.
+- New: up to two companions for each player. They follow you, wait, guard a place or a whole claim, help you in fights and warn you of danger. When nothing happens they walk around, visit each other and hunt when they are hungry.
+- New: a menu for orders. Press 4 on the number pad. "Condition and name" shows how your companion feels and what it has learned, and there you can rename it, share it or let it go.
+- New: companions need food, water and sleep, and they learn. Trust, obedience, strength and more grow with what you do together. From 85 % trust, your guild or everybody can give orders too, if you allow it.
+- New: in a fight companions do not die, they are badly hurt and recover at their sleeping place. You get a message when that happens.
+- New: bowl for food or water, sleeping place, two kinds of pet food, and a live trap that catches animals without hurting them. You can also carry your companion in it.
+- New: companions that follow you and are near come along when you teleport, for example with `/home`.
+- New: the health display also shows your companions, even without a guild.
+- New: `/companion` does the same as the menu.
+- New: admins can change or switch off all of it with the settings that begin with `Companions.`. `/op-trks guilds tame` tames an animal at once, for trying it out.
+- Changed: the mod is now called TRKS Guilds & Companions. Because of the new blocks, **every player needs it in their own game**, together with TRKS Core. Settings and guilds stay as they are.
+
 ## 0.3.0
 
 - New: claims in the guild window. In the tab "Claims" you mark an area, name it and share it with your guild or an allied guild, either to use doors and chests or also to build. You can extend claims, show their borders in the world or give them up. The rules and limits of `/land` stay the same, and claims you already have show up there too.

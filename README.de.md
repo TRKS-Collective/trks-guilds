@@ -2,15 +2,15 @@
   <a href="https://github.com/TRKS-Collective"><img src="docs/banner.png" width="600" alt="TRKS Collective"></a>
 </p>
 
-<h1 align="center">TRKS Guilds</h1>
+<h1 align="center">TRKS Guilds & Companions</h1>
 
-<p align="center">Gilden für deinen Vintage-Story-Server: eigene Ränge,<br>Gilden-Homes, Allianzen und Farben, in einem Fenster.</p>
+<p align="center">Gilden für deinen Vintage-Story-Server: eigene Ränge,<br>Gilden-Homes, Allianzen und Farben, in einem Fenster.<br>Dazu gezähmte Wölfe und Waschbären, die bei dir bleiben.</p>
 
 <p align="center">
   <a href="https://github.com/TRKS-Collective/trks-guilds/releases"><img src="https://img.shields.io/github/v/release/TRKS-Collective/trks-guilds?include_prereleases&amp;label=Version&amp;color=f08c00&amp;style=for-the-badge&amp;labelColor=2b3040&amp;logo=data:image/svg%2Bxml;base64,PHN2ZyBmaWxsPSJ3aGl0ZSIgdmlld0JveD0iMCAwIDI0IDI0IiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTAuOTA0MiAyLjEwMDI1TDIwLjgwMzcgMy41MTQ0NkwyMi4yMTc5IDEzLjQxNEwxMy4wMjU1IDIyLjYwNjNDMTIuNjM1IDIyLjk5NjkgMTIuMDAxOSAyMi45OTY5IDExLjYxMTMgMjIuNjA2M0wxLjcxMTg0IDEyLjcwNjlDMS4zMjEzMSAxMi4zMTYzIDEuMzIxMzEgMTEuNjgzMiAxLjcxMTg0IDExLjI5MjZMMTAuOTA0MiAyLjEwMDI1Wk0xMS42MTEzIDQuMjIxNTdMMy44MzMxNiAxMS45OTk3TDEyLjMxODQgMjAuNDg1TDIwLjA5NjYgMTIuNzA2OUwxOS4wMzYgNS4yODIyM0wxMS42MTEzIDQuMjIxNTdaTTEzLjczMjcgMTAuNTg1NUMxMi45NTE2IDkuODA0NDggMTIuOTUxNiA4LjUzODE1IDEzLjczMjcgNy43NTcxQzE0LjUxMzcgNi45NzYwNiAxNS43OCA2Ljk3NjA2IDE2LjU2MTEgNy43NTcxQzE3LjM0MjEgOC41MzgxNSAxNy4zNDIxIDkuODA0NDggMTYuNTYxMSAxMC41ODU1QzE1Ljc4IDExLjM2NjYgMTQuNTEzNyAxMS4zNjY2IDEzLjczMjcgMTAuNTg1NVoiLz48L3N2Zz4%3D" alt="Version"></a>
   <a href="https://github.com/TRKS-Collective/trks-guilds/releases"><img src="https://img.shields.io/github/downloads/TRKS-Collective/trks-guilds/total?label=Downloads&amp;color=0ea5d9&amp;style=for-the-badge&amp;labelColor=2b3040&amp;logo=data:image/svg%2Bxml;base64,PHN2ZyBmaWxsPSJ3aGl0ZSIgdmlld0JveD0iMCAwIDI0IDI0IiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTMgMTBIMThMMTIgMTZMNiAxMEgxMVYzSDEzVjEwWk00IDE5SDIwVjEySDIyVjIwQzIyIDIwLjU1MjMgMjEuNTUyMyAyMSAyMSAyMUgzQzIuNDQ3NzIgMjEgMiAyMC41NTIzIDIgMjBWMTJINFYxOVoiLz48L3N2Zz4%3D" alt="Downloads"></a>
   <a href="https://www.vintagestory.at/"><img src="https://img.shields.io/badge/Vintage_Story-1.23.0--pre.5-8b3ff0?style=for-the-badge&amp;labelColor=2b3040&amp;logo=data:image/svg%2Bxml;base64,PHN2ZyBmaWxsPSJ3aGl0ZSIgdmlld0JveD0iMCAwIDI0IDI0IiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTcgNEMyMC4zMTM3IDQgMjMgNi42ODYyOSAyMyAxMFYxNEMyMyAxNy4zMTM3IDIwLjMxMzcgMjAgMTcgMjBIN0MzLjY4NjI5IDIwIDEgMTcuMzEzNyAxIDE0VjEwQzEgNi42ODYyOSAzLjY4NjI5IDQgNyA0SDE3Wk0xNyA2SDdDNC44NTc4IDYgMy4xMDg5MiA3LjY4Mzk3IDMuMDA0OSA5LjgwMDM2TDMgMTBWMTRDMyAxNi4xNDIyIDQuNjgzOTcgMTcuODkxMSA2LjgwMDM2IDE3Ljk5NTFMNyAxOEgxN0MxOS4xNDIyIDE4IDIwLjg5MTEgMTYuMzE2IDIwLjk5NTEgMTQuMTk5NkwyMSAxNFYxMEMyMSA3Ljg1NzggMTkuMzE2IDYuMTA4OTIgMTcuMTk5NiA2LjAwNDlMMTcgNlpNMTAgOVYxMUgxMlYxM0g5Ljk5OUwxMCAxNUg4TDcuOTk5IDEzSDZWMTFIOFY5SDEwWk0xOCAxM1YxNUgxNlYxM0gxOFpNMTYgOVYxMUgxNFY5SDE2WiIvPjwvc3ZnPg%3D%3D" alt="Vintage Story: 1.23.0-pre.5"></a>
-  <img src="https://img.shields.io/badge/Seite-Server,_beim_Spieler_optional-0ea5d9?style=for-the-badge&amp;labelColor=2b3040&amp;logo=data:image/svg%2Bxml;base64,PHN2ZyBmaWxsPSJ3aGl0ZSIgdmlld0JveD0iMCAwIDI0IDI0IiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNNSAxMUgxOVY1SDVWMTFaTTIxIDRWMjBDMjEgMjAuNTUyMyAyMC41NTIzIDIxIDIwIDIxSDRDMy40NDc3MiAyMSAzIDIwLjU1MjMgMyAyMFY0QzMgMy40NDc3MiAzLjQ0NzcyIDMgNCAzSDIwQzIwLjU1MjMgMyAyMSAzLjQ0NzcyIDIxIDRaTTE5IDEzSDVWMTlIMTlWMTNaTTcgMTVIMTBWMTdIN1YxNVpNNyA3SDEwVjlIN1Y3WiIvPjwvc3ZnPg%3D%3D" alt="Seite: Server, beim Spieler optional">
+  <img src="https://img.shields.io/badge/Seite-Server_+_Client-0ea5d9?style=for-the-badge&amp;labelColor=2b3040&amp;logo=data:image/svg%2Bxml;base64,PHN2ZyBmaWxsPSJ3aGl0ZSIgdmlld0JveD0iMCAwIDI0IDI0IiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNNSAxMUgxOVY1SDVWMTFaTTIxIDRWMjBDMjEgMjAuNTUyMyAyMC41NTIzIDIxIDIwIDIxSDRDMy40NDc3MiAyMSAzIDIwLjU1MjMgMyAyMFY0QzMgMy40NDc3MiAzLjQ0NzcyIDMgNCAzSDIwQzIwLjU1MjMgMyAyMSAzLjQ0NzcyIDIxIDRaTTE5IDEzSDVWMTlIMTlWMTNaTTcgMTVIMTBWMTdIN1YxNVpNNyA3SDEwVjlIN1Y3WiIvPjwvc3ZnPg%3D%3D" alt="Seite: Server, beim Spieler optional">
   <img src="https://img.shields.io/badge/.NET-10-8b3ff0?style=for-the-badge&amp;labelColor=2b3040&amp;logo=data:image/svg%2Bxml;base64,PHN2ZyBmaWxsPSJ3aGl0ZSIgdmlld0JveD0iMCAwIDI0IDI0IiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMjQgMTJMMTguMzQzMSAxNy42NTY5TDE2LjkyODkgMTYuMjQyNkwyMS4xNzE2IDEyTDE2LjkyODkgNy43NTczNkwxOC4zNDMxIDYuMzQzMTVMMjQgMTJaTTIuODI4NDMgMTJMNy4wNzEwNyAxNi4yNDI2TDUuNjU2ODUgMTcuNjU2OUwwIDEyTDUuNjU2ODUgNi4zNDMxNUw3LjA3MTA3IDcuNzU3MzZMMi44Mjg0MyAxMlpNOS43ODg0NSAyMUg3LjY2MDA5TDE0LjIxMTYgM0gxNi4zMzk5TDkuNzg4NDUgMjFaIi8%2BPC9zdmc%2B" alt=".NET: 10">
   <a href="https://discord.gg/jAdVBVCfq"><img src="https://img.shields.io/badge/Discord-Komm_dazu-8b3ff0?style=for-the-badge&amp;labelColor=2b3040&amp;logo=discord&amp;logoColor=white" alt="Discord: Komm dazu"></a>
   <a href="https://github.com/TRKS-Collective"><img src="https://img.shields.io/badge/GitHub-TRKS--Collective-f08c00?style=for-the-badge&amp;labelColor=2b3040&amp;logo=github&amp;logoColor=white" alt="GitHub: TRKS-Collective"></a>
@@ -24,27 +24,24 @@
 | Wo | Installieren? | Was es bewirkt |
 | --- | --- | --- |
 | **Server** | **Pflicht** | Ohne die Mod auf dem Server funktioniert nichts. |
-| **Client** (dein eigenes Spiel) | **Freiwillig**, empfohlen | Bringt das Fenster, die Lebensanzeige und farbige Namen dazu. Wer sie nicht hat, kann trotzdem beitreten. |
+| **Client** (dein eigenes Spiel) | **Pflicht** | Die neuen Blöcke und Tiere brauchen die Mod in jedem Spiel. Ohne sie kannst du nicht beitreten. |
 | **Einzelspieler** | **Einmal installieren** | Dein Spiel ist zugleich der Server, daher funktioniert alles. |
 
-Was wo funktioniert:
-
-| Funktion | Mod nur auf dem Server | Auch auf dem Client |
-| --- | --- | --- |
-| **Deine Gilde** | `/guild` und `/group` | + Gildenfenster (`Strg+P`) |
-| **Ränge** | Ränge geben mit `/guild rank` | + Ränge anlegen und ihre Rechte festlegen |
-| **Gilden-Homes** | `/guild home`, `/guild sethome`, `/guild delhome` | + im Fenster, auch für Verbündete |
-| **Allianzen und Farben** | Sie gelten für alle | + im Fenster anfragen, zustimmen und wählen |
-| **Grundstücke** | `/guild land` teilt das, auf dem du stehst | + im Fenster anlegen, teilen und erweitern, auf der Karte sehen |
-| **Auf dem Bildschirm** | Nichts | + Lebensanzeige, farbige Namen, Pings auf der Karte |
-| **Admins** | `/op-trks guilds`, `/op-trks reload guilds` | Nichts weiter nötig |
-| **Chat** | `/help guilds` | + `.guild` geht wie `/guild` |
-
-Ist die Mod nur auf dem Client, kannst du Servern ohne sie ganz normal beitreten. Das Spiel schaltet sie dort ab.
+Alle auf dem Server brauchen TRKS Guilds und TRKS Core, in denselben Versionen wie auf dem Server. Das Spiel kann sie beim Beitreten zum Herunterladen anbieten, wenn der Server Versionen aus der Mod-Datenbank nutzt.
 
 ## <img src="docs/icons/features.svg" width="24" height="24" align="top" alt=""> Funktionen
 
 <table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3><img src="docs/icons/health.svg" width="24" height="24" align="top" alt=""> Gefährten</h3>
+      <p>Zähme Wölfe und Waschbären. Sie folgen dir, bewachen dein Grundstück und helfen dir im Kampf.</p>
+    </td>
+    <td width="50%" valign="top">
+      <h3><img src="docs/icons/home.svg" width="24" height="24" align="top" alt=""> Neue Blöcke</h3>
+      <p>Napf, Schlafplatz, Tierfutter und eine Lebendfalle, die kein Tier verletzt.</p>
+    </td>
+  </tr>
   <tr>
     <td width="50%" valign="top">
       <h3><img src="docs/icons/ranks.svg" width="24" height="24" align="top" alt=""> Eigene Ränge</h3>
@@ -79,7 +76,7 @@ Ist die Mod nur auf dem Client, kannst du Servern ohne sie ganz normal beitreten
 
 ## <img src="docs/icons/install.svg" width="24" height="24" align="top" alt=""> Installieren
 
-1. Zwei Zips herunterladen: TRKS Guilds unter [Releases](https://github.com/TRKS-Collective/trks-guilds/releases), dazu [TRKS Core](https://github.com/TRKS-Collective/trks-core/releases), die gemeinsame Basis aller TRKS-Mods. Ohne sie startet TRKS Guilds nicht. **Server:** beide in den `Mods`-Ordner des Servers legen. **Client, freiwillig:** dieselben zwei Zips in `VintagestoryData/Mods` deines eigenen Spiels legen, in denselben Versionen wie auf dem Server. Im Einzelspieler reicht das allein.
+1. Zwei Zips herunterladen: TRKS Guilds unter [Releases](https://github.com/TRKS-Collective/trks-guilds/releases), dazu [TRKS Core](https://github.com/TRKS-Collective/trks-core/releases), die gemeinsame Basis aller TRKS-Mods. Ohne sie startet TRKS Guilds nicht. **Server:** beide in den `Mods`-Ordner des Servers legen. **Client:** jeder Spieler muss dieselben zwei Zips in `VintagestoryData/Mods` des eigenen Spiels legen, in denselben Versionen wie auf dem Server. Im Einzelspieler reicht das allein.
 2. Nutzt du TRKS Essentials 0.5.0 oder 0.6.0, aktualisiere es gleichzeitig auf 0.6.1 oder neuer.
 3. Spiel oder Server einmal starten. Dabei entsteht die Datei mit den Einstellungen.
 4. Bei späteren Updates die alten Zips löschen. Nach einem Update von TRKS Core das ganze Spiel neu starten.
@@ -107,7 +104,7 @@ Drück `Strg+P` oder gib `/guild` ein, um das Fenster zu öffnen. Die Taste kann
 
 **Auf dem Bildschirm.** Die Namen deiner Gilde und deiner Verbündeten erscheinen in den Gildenfarben. Eine kleine Anzeige am Bildschirmrand zeigt das Leben deiner Mitglieder, bei mehr als acht die nächsten. In der Liste der Mitglieder kannst du sie zeigen oder ausblenden. So verschiebst du sie: Öffne dein Inventar, das Gildenfenster oder ein anderes Fenster, damit der Mauszeiger frei ist. Dann ziehst du die Anzeige mit der linken Maustaste an ihren Platz. Dort bleibt sie, auch nach einem Neustart. Unter Verwalten öffnet „Anpassen ...“ ein kleines Fenster. Dort wählst du ihre Größe, wie durchsichtig der Hintergrund ist und ob jedes Mitglied eine oder zwei Zeilen bekommt. „Zurücksetzen“ bringt sie an ihren ersten Platz zurück.
 
-**Pings auf der Karte.** Klick mit der mittleren Maustaste auf einen Ort der Karte. Alle Mitglieder deiner Gilde, die online sind, sehen dort 8 Sekunden lang eine Markierung mit deinem Namen, auf der Karte und auf der kleinen Karte, egal wie weit weg sie sind. Liegt der Ort außerhalb ihrer Karte, bleibt die Markierung am Rand in der richtigen Richtung. Nach drei Pings hintereinander musst du 10 Sekunden warten. Verbündete und Spieler ohne die Mod sehen sie nicht. Einen Ping in der Welt für alle in der Nähe gibt es in [TRKS Essentials](https://github.com/TRKS-Collective/trks-essentials).
+**Pings auf der Karte.** Klick mit der mittleren Maustaste auf einen Ort der Karte. Alle Mitglieder deiner Gilde, die online sind, sehen dort 8 Sekunden lang eine Markierung mit deinem Namen, auf der Karte und auf der kleinen Karte, egal wie weit weg sie sind. Liegt der Ort außerhalb ihrer Karte, bleibt die Markierung am Rand in der richtigen Richtung. Nach drei Pings hintereinander musst du 10 Sekunden warten. Verbündete sehen sie nicht. Einen Ping in der Welt für alle in der Nähe gibt es in [TRKS Essentials](https://github.com/TRKS-Collective/trks-essentials).
 
 **Grundstücke.** Öffne den Reiter „Grundstücke“ und klick auf „Neues Grundstück“. Geh zur ersten Ecke und klick auf „Ecke 1“, dann genauso an der gegenüberliegenden Ecke. Das Fenster darfst du dazwischen schließen, die Fläche leuchtet, solange du sie markierst. „32 × 32 um mich“ markiert ein Quadrat um dich herum. Darunter verschiebst du einzelne Seiten oder nimmst die ganze Höhe. Gib ihm einen Namen, wähl, was deine Gilde darf, und speichere.
 
@@ -115,9 +112,9 @@ Drück `Strg+P` oder gib `/guild` ein, um das Fenster zu öffnen. Die Taste kann
 - **Teilen:** Wähl rechts deine Gilde oder eine verbündete, dann ein Grundstück, und klick auf „Nur benutzen“ oder „Bauen und benutzen“. Das gilt für alle im Gruppenchat dieser Gilde, auch für Gäste.
 - **Verlässt jemand die Gilde** oder endet eine Allianz, ist das Grundstück für diese Gilde sofort gesperrt. Besitzer und Leiter bekommen eine Nachricht, auch später, wenn sie offline sind. Mit dem Link darin kann der Besitzer es wieder teilen.
 - **Auf der Karte** siehst du deine eigenen Grundstücke und die mit deiner Gilde geteilten in der Gildenfarbe. Deine nicht geteilten sind weiß. Der Reiter „Grundstücke“ am Rand der Karte blendet sie aus.
-- **Ohne die Mod im eigenen Spiel** legst du Grundstücke wie gewohnt mit `/land claim` an und teilst das, auf dem du stehst, mit `/guild land build`.
+- **Mit einem Befehl:** `/guild land build` teilt das Grundstück, auf dem du stehst.
 
-**Gilde im Chat.** Hinter dem Namen steht die Gilde in ihrer Farbe: `Alva [Wolves]: Hallo`. Alle sehen das, auch ohne die Mod. Im Chat der eigenen Gilde fehlt sie, weil sie dort jeder kennt. Wer in mehreren Gilden ist, zeigt die, die im Fenster gewählt ist.
+**Gilde im Chat.** Hinter dem Namen steht die Gilde in ihrer Farbe: `Alva [Wolves]: Hallo`. Alle sehen das. Im Chat der eigenen Gilde fehlt sie, weil sie dort jeder kennt. Wer in mehreren Gilden ist, zeigt die, die im Fenster gewählt ist.
 
 **Kurze Hinweise.** Im Gilden-Chat steht, wenn ein Mitglied stirbt, einen anderen Rang bekommt oder eine Allianz beginnt oder endet. Jeder kann das für sich ausschalten. Die Meldungen über Beitritt und Verlassen kommen vom Spiel und bleiben immer.
 
@@ -129,12 +126,12 @@ Drück `Strg+P` oder gib `/guild` ein, um das Fenster zu öffnen. Die Taste kann
 - Gewöhnliche Gruppen bleiben, wie sie sind, und du kannst sie weiterhin im Fenster verwalten. Ihr Besitzer kann sie mit einem Knopf zur Gilde machen. Das lässt sich nicht zurücknehmen. Wer in dem Moment keiner Gilde beitreten kann, bleibt als Gast im Chat und kann später beitreten.
 - `/group` hält sich bei Gilden an die Ränge. `/group op` geht dort nicht, nimm stattdessen `/guild rank`.
 - Admins können Spieler weiterhin mit `/group addplayer` und `/group removeplayer` in eine Gilde setzen oder herausnehmen. Stufe 3 macht jemanden zum Leiter, zum Beispiel wenn der alte nicht mehr spielt.
-- Ränge anlegen, Allianzen schließen und die Farbe wählen geht nur im Fenster, deshalb sollte mindestens der Leiter die Mod auch bei sich installieren. Alles andere geht auch mit den Befehlen unten und mit `/group`.
+- Ränge anlegen, Allianzen schließen und die Farbe wählen geht nur im Fenster. Alles andere geht auch mit den Befehlen unten und mit `/group`.
 - Namen von Gilden dürfen nur A bis Z, Zahlen und `_` enthalten.
 
 | Befehl | Was er macht |
 |---|---|
-| `/guild` | Öffnet das Fenster. Ohne diese Mod und TRKS Core bei dir zeigt er die Mitglieder im Chat. |
+| `/guild` | Öffnet das Fenster. |
 | `/guild home {Name}` | Teleportiert dich zu einem Gilden-Home. |
 | `/guild sethome {Name}`, `/guild delhome {Name}` | Setzt oder löscht ein Gilden-Home. |
 | `/guild create {Name}` | Gründet eine Gilde. |
@@ -159,7 +156,56 @@ Jeder Befehl hat auch einen langen Namen, der mit `/trks-guilds` beginnt: `/trks
 | `/op-trks guilds delhome {Gilde} {Home}` | Löscht ein Gilden-Home. |
 | `/op-trks guilds disband {Gilde}` | Löst eine Gilde auf, nachdem du es bestätigt hast. |
 | `/op-trks guilds clearwait {Spieler}` | Lässt einen Spieler sofort einer Gilde beitreten oder eine gründen. |
+| `/op-trks guilds tame` | Macht den Wolf oder Waschbären, den du ansiehst, sofort zu deinem Gefährten, zum Ausprobieren. |
 | `/op-trks guilds {Einstellung} {Wert}` | Ändert eine Einstellung, zum Beispiel `MaxHomes 1`. |
+
+## <img src="docs/icons/health.svg" width="24" height="24" align="top" alt=""> Gefährten
+
+Wölfe und Waschbären können deine Gefährten werden, erwachsen oder als Welpen. Du kannst zwei gleichzeitig haben.
+
+**Zähmen**
+
+1. Lass in der Nähe des Tieres Futter fallen und halte Abstand. Hat es gefressen, lässt es dich einige Stunden in Ruhe.
+2. Geh mit Futter in der Hand hin und gib es ihm mit der rechten Maustaste. Die Anzeige über dem Tier zeigt, wie sehr es dir vertraut.
+3. Warte, bis es wieder hungrig ist, und wiederhole das. Ein Waschbärwelpe braucht 3 Mahlzeiten, ein Wolfswelpe 4, ein erwachsener Waschbär 6 und ein erwachsener Wolf 8. Tierfutter zählt anderthalbfach.
+
+Mit einer Lebendfalle geht es leichter: Futter hineinlegen, warten, das Tier nach Hause tragen und dort zähmen.
+
+**Befehle geben.** Drück die `4` auf dem Nummernblock. Die Taste änderst du in den Steuerungseinstellungen des Spiels. Klick auf einen Befehl. Mit einem Klick in die Mitte des Menüs oder mit dem Mausrad wechselst du zwischen deinen Gefährten. „Zustand und Name“ öffnet das Fenster mit allem, was dein Gefährte kann und wie es ihm geht.
+
+| Befehl | Was er bewirkt |
+|---|---|
+| Folgen | Bleibt bei dir, warnt dich vor Gefahr und hilft dir im Kampf. |
+| Bleib | Wartet, bewegt sich dabei aber ein wenig. |
+| Komm her | Kommt zu dir und wartet dort. |
+| Geh dorthin | Geht zu der Stelle, auf die du schaust. |
+| Bewachen | Bewacht den Ort oder das ganze Grundstück, auf dem es steht. |
+| Nach Hause | Lebt frei rund um seinen Schlafplatz. |
+| Streicheln | Macht es glücklich und stärkt das Vertrauen. |
+
+**Was es braucht.** Futter, Wasser und Schlaf. Es frisst und trinkt aus einem Napf in der Nähe und schläft an seinem Schlafplatz, und du kannst es auch aus der Hand füttern. Hungrige Gefährten jagen manchmal selbst kleine Tiere. Was es oft macht, lernt es: Gehorsam, Stärke, Wachsamkeit und mehr.
+
+**Schwer verletzt statt tot.** Ein Gefährte stirbt nicht im Kampf. Er ist schwer verletzt, kommt zu seinem Schlafplatz und erholt sich dort innerhalb eines Spieltags. Du bekommst eine Nachricht. Admins können das ändern.
+
+**Teleportieren.** Gefährten, die dir folgen und höchstens 15 Blöcke entfernt sind, kommen mit. Die anderen bleiben, wo sie sind, und du bekommst eine Nachricht.
+
+**Teilen.** Ab 85 % Vertrauen kannst du auch deine Gilde oder alle Befehle geben lassen. Umbenennen, teilen und freilassen kannst nur du.
+
+| Neu | Rezept | Wofür |
+|---|---|---|
+| Napf | 5 Bretter | Futter oder Wasser, auch für zwei Tiere. Füll ihn mit Futter oder einem Eimer Wasser. |
+| Schlafplatz | 12 trockenes Gras, 6 Bretter | Klick ihn mit der rechten Maustaste an, um ihn deinem Gefährten zu geben. |
+| Tierfutter mit Fleisch | 1 rohes Fleisch, 2 Getreide | Für Wölfe und Waschbären. |
+| Tierfutter mit Obst | 2 Früchte, 2 Getreide | Für Waschbären. |
+| Lebendfalle | 16 Stöcke, 12 Bretter, 2 Seile | Fängt Tiere, ohne sie zu verletzen, mit Futter als Köder. Um deinen Gefährten zu tragen, klick ihn mit der Falle in der Hand an. Du brauchst einen freien Platz für einen Rucksack. |
+
+| Befehl | Was er bewirkt |
+|---|---|
+| `/companion` | Zeigt deine Gefährten und wie es ihnen geht. |
+| `/companion follow`, `stay`, `guard`, `home`, `come`, `go`, `pet` | Gibt einen Befehl. Bei zwei Gefährten den Namen dahinter. |
+| `/companion name {alt} {neu}` | Benennt einen um. |
+| `/companion share {Name} {nobody\|guild\|everybody}` | Legt fest, wer noch Befehle geben darf. |
+| `/companion release {Name}` | Lässt ihn für immer frei, nachdem du es bestätigt hast. |
 
 ## <img src="docs/icons/settings.svg" width="24" height="24" align="top" alt=""> Einstellungen
 
@@ -181,7 +227,20 @@ Admins können sie auch im Spiel ändern, ohne die Datei anzufassen: `/op-trks g
   "HomeCooldownSeconds": 0,
   "MaxGuildsPerPlayer": 1,
   "HoursBeforeNextGuild": 24.0,
-  "MaxNewGuildsPerWeek": 2
+  "MaxNewGuildsPerWeek": 2,
+  "Companions": {
+    "Enabled": true,
+    "MaxPerPlayer": 2,
+    "TamingSpeed": 1.0,
+    "NeedsSpeed": 1.0,
+    "CanDie": false,
+    "RecoveryHours": 24.0,
+    "DieOfOldAge": false,
+    "PlayersCanHurt": false,
+    "HuntAlone": true,
+    "TravelAlong": true,
+    "TravelDistance": 15
+  }
 }
 ```
 
@@ -200,6 +259,17 @@ Admins können sie auch im Spiel ändern, ohne die Datei anzufassen: `/op-trks g
 | `MaxGuildsPerPlayer` | `1` | In wie vielen Gilden ein Spieler gleichzeitig sein kann. |
 | `HoursBeforeNextGuild` | `24` | Echte Stunden bis zur nächsten Gilde, nachdem man eine verlassen oder aufgelöst hat. `0` schaltet es aus. |
 | `MaxNewGuildsPerWeek` | `2` | Wie viele neue Gilden ein Spieler innerhalb von sieben Tagen betreten oder gründen kann. `0` heißt ohne Grenze. |
+| `Companions.Enabled` | `true` | Spieler können Wölfe und Waschbären zähmen. Aus: gezähmte Tiere bleiben friedlich und warten. |
+| `Companions.MaxPerPlayer` | `2` | So viele Gefährten kann ein Spieler haben. |
+| `Companions.TamingSpeed` | `1` | Wie schnell Tiere zahm werden, 2 ist doppelt so schnell. |
+| `Companions.NeedsSpeed` | `1` | Wie schnell Gefährten hungrig, durstig und müde werden, 0 schaltet es aus. |
+| `Companions.CanDie` | `false` | Gefährten können im Kampf sterben. Aus: sie sind nur schwer verletzt. |
+| `Companions.RecoveryHours` | `24` | Stunden (Spielzeit), die sich ein schwer verletzter Gefährte erholt. |
+| `Companions.DieOfOldAge` | `false` | Gefährten sterben, wenn sie das höchste Alter ihrer Art erreichen. |
+| `Companions.PlayersCanHurt` | `false` | Spieler können Gefährten verletzen. |
+| `Companions.HuntAlone` | `true` | Hungrige Gefährten jagen manchmal selbst kleine Wildtiere. |
+| `Companions.TravelAlong` | `true` | Gefährten, die folgen, kommen beim Teleportieren mit, zum Beispiel mit /home. |
+| `Companions.TravelDistance` | `15` | So nah müssen sie dafür sein, in Blöcken. |
 
 Chatmeldung, Update-Prüfung, Popup und Startmeldung stellst du in `ModConfig/trkscore.json` ein, einmal für alle TRKS-Mods. [TRKS Core](https://github.com/TRKS-Collective/trks-core/blob/main/README.de.md#einstellungen) übernimmt deine alten Werte beim ersten Start.
 

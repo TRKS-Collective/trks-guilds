@@ -18,7 +18,20 @@ Admins können sie auch im Spiel ändern, ohne die Datei anzufassen: `/op-trks g
   "HomeCooldownSeconds": 0,
   "MaxGuildsPerPlayer": 1,
   "HoursBeforeNextGuild": 24.0,
-  "MaxNewGuildsPerWeek": 2
+  "MaxNewGuildsPerWeek": 2,
+  "Companions": {
+    "Enabled": true,
+    "MaxPerPlayer": 2,
+    "TamingSpeed": 1.0,
+    "NeedsSpeed": 1.0,
+    "CanDie": false,
+    "RecoveryHours": 24.0,
+    "DieOfOldAge": false,
+    "PlayersCanHurt": false,
+    "HuntAlone": true,
+    "TravelAlong": true,
+    "TravelDistance": 15
+  }
 }
 ```
 
@@ -37,6 +50,17 @@ Admins können sie auch im Spiel ändern, ohne die Datei anzufassen: `/op-trks g
 | `MaxGuildsPerPlayer` | `1` | In wie vielen Gilden ein Spieler gleichzeitig sein kann. |
 | `HoursBeforeNextGuild` | `24` | Echte Stunden bis zur nächsten Gilde, nachdem man eine verlassen oder aufgelöst hat. `0` schaltet es aus. |
 | `MaxNewGuildsPerWeek` | `2` | Wie viele neue Gilden ein Spieler innerhalb von sieben Tagen betreten oder gründen kann. `0` heißt ohne Grenze. |
+| `Companions.Enabled` | `true` | Spieler können Wölfe und Waschbären zähmen. Aus: gezähmte Tiere bleiben friedlich und warten. |
+| `Companions.MaxPerPlayer` | `2` | So viele Gefährten kann ein Spieler haben. |
+| `Companions.TamingSpeed` | `1` | Wie schnell Tiere zahm werden, 2 ist doppelt so schnell. |
+| `Companions.NeedsSpeed` | `1` | Wie schnell Gefährten hungrig, durstig und müde werden, 0 schaltet es aus. |
+| `Companions.CanDie` | `false` | Gefährten können im Kampf sterben. Aus: sie sind nur schwer verletzt. |
+| `Companions.RecoveryHours` | `24` | Stunden (Spielzeit), die sich ein schwer verletzter Gefährte erholt. |
+| `Companions.DieOfOldAge` | `false` | Gefährten sterben, wenn sie das höchste Alter ihrer Art erreichen. |
+| `Companions.PlayersCanHurt` | `false` | Spieler können Gefährten verletzen. |
+| `Companions.HuntAlone` | `true` | Hungrige Gefährten jagen manchmal selbst kleine Wildtiere. |
+| `Companions.TravelAlong` | `true` | Gefährten, die folgen, kommen beim Teleportieren mit, zum Beispiel mit /home. |
+| `Companions.TravelDistance` | `15` | So nah müssen sie dafür sein, in Blöcken. |
 
 Chatmeldung, Update-Prüfung, Popup und Startmeldung stellst du in `ModConfig/trkscore.json` ein, einmal für alle TRKS-Mods. [TRKS Core](https://github.com/TRKS-Collective/trks-core/blob/main/README.de.md#einstellungen) übernimmt deine alten Werte beim ersten Start.
 

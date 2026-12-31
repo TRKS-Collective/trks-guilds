@@ -1,6 +1,8 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using TrksGuilds.Claims;
+using TrksGuilds.Companions;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
@@ -67,6 +69,9 @@ public class GuildClient : IDisposable
     }
 
     private GuildHud Hud => hud ??= new GuildHud(api);
+
+    /// <summary>The own companions stand below the members of the guild, also without a guild.</summary>
+    public void ShowCompanions(List<CompanionInfo> companions) => Hud.Update(companions);
 
     private void OnOverview(GuildOverview overview)
     {

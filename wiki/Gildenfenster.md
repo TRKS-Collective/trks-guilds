@@ -32,7 +32,7 @@ Ab 0.3.0. Öffne den Reiter „Grundstücke“ und klick auf „Neues Grundstüc
 - **Teilen:** Wähl rechts deine Gilde oder eine verbündete, dann ein Grundstück, und klick auf „Nur benutzen“ oder „Bauen und benutzen“. Das gilt für alle im Gruppenchat dieser Gilde, auch für Gäste.
 - **Verlässt jemand die Gilde** oder endet eine Allianz, ist das Grundstück für diese Gilde sofort gesperrt. Besitzer und Leiter bekommen eine Nachricht, auch später, wenn sie offline sind. Mit dem Link darin kann der Besitzer es wieder teilen.
 - **Auf der Karte** siehst du deine eigenen Grundstücke und die mit deiner Gilde geteilten in der Gildenfarbe. Deine nicht geteilten sind weiß. Der Reiter „Grundstücke“ am Rand der Karte blendet sie aus.
-- **Ohne die Mod im eigenen Spiel** legst du Grundstücke wie gewohnt mit `/land claim` an und teilst das, auf dem du stehst, mit `/guild land build`.
+- **Ohne die Mod im eigenen Spiel** (bis 0.3.0) legst du Grundstücke wie gewohnt mit `/land claim` an und teilst das, auf dem du stehst, mit `/guild land build`.
 
 ## Kurze Hinweise
 

@@ -32,7 +32,7 @@ From 0.3.0 on. Open the tab "Claims" and click "New claim". Walk to the first co
 - **Sharing:** choose your guild or an allied guild on the right, select a claim and click "Only use" or "Build and use". This counts for everyone in the group chat of that guild, guests included.
 - **When somebody leaves** or an alliance ends, the claim is closed for that guild right away. Owner and leader get a message, also later if they are offline. With the link in it, the owner can share the claim again.
 - **On the map** you see your own claims and those shared with your guild, in the guild colour. Your unshared ones are white. The tab "Claims" at the edge of the map hides them.
-- **Without the mod in your own game** you use `/land claim` as usual and share the claim you stand on with `/guild land build`.
+- **Without the mod in your own game** (up to 0.3.0) you use `/land claim` as usual and share the claim you stand on with `/guild land build`.
 
 ## Short messages
 

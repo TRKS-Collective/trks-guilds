@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using TrksGuilds.Companions;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
 using Vintagestory.API.Server;
@@ -23,14 +24,16 @@ public class GuildAdmin
     private readonly GuildStore store;
     private readonly Guilds guilds;
     private readonly GuildLimits limits;
+    private readonly CompanionModule companions;
 
-    public GuildAdmin(ICoreServerAPI api, GameGroups groups, GuildStore store, Guilds guilds, GuildLimits limits)
+    public GuildAdmin(ICoreServerAPI api, GameGroups groups, GuildStore store, Guilds guilds, GuildLimits limits, CompanionModule companions)
     {
         this.api = api;
         this.groups = groups;
         this.store = store;
         this.guilds = guilds;
         this.limits = limits;
+        this.companions = companions;
     }
 
     /// <param name="command">Gets all subcommands.</param>
@@ -62,6 +65,16 @@ public class GuildAdmin
         Add("delhome", [parsers.Word("guild"), parsers.Word("home")], (language, words) => DeleteHome(language, words[0], words[1]));
         Add("disband", [parsers.Word("guild"), parsers.OptionalWord(Confirm)], (language, words) => Disband(language, words[0], words[1]));
         Add("clearwait", [parsers.Word("player")], (language, words) => ClearWait(language, words[0]));
+
+        // This one needs the player and not only words.
+        command.BeginSubCommand("tame")
+            .WithDescription(Text(Lang.CurrentLocale, "guild-admin-tame-description"))
+            .HandleWith((wrap ?? (handler => handler))(args =>
+            {
+                var (success, text) = CompanionCommands.TameNearest(api, companions, args.Caller.Player as IServerPlayer, PlayerText.LanguageOf(args.Caller));
+                return success ? TextCommandResult.Success(text) : TextCommandResult.Error(text);
+            }))
+            .EndSubCommand();
         return command;
     }
 
@@ -69,7 +82,7 @@ public class GuildAdmin
     {
         if (arguments.Length == 0)
         {
-            return new[] { "list", "convert", "leader", "rank", "rename", "delhome", "disband", "clearwait" }
+            return new[] { "list", "convert", "leader", "rank", "rename", "delhome", "disband", "clearwait", "tame" }
                 .Select(name => new Suggestion(name, player.Translate($"guild-admin-{name}-description")));
         }
 

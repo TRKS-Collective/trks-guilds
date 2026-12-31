@@ -18,7 +18,20 @@ Admins can also change them in the game, without touching the file: `/op-trks gu
   "HomeCooldownSeconds": 0,
   "MaxGuildsPerPlayer": 1,
   "HoursBeforeNextGuild": 24.0,
-  "MaxNewGuildsPerWeek": 2
+  "MaxNewGuildsPerWeek": 2,
+  "Companions": {
+    "Enabled": true,
+    "MaxPerPlayer": 2,
+    "TamingSpeed": 1.0,
+    "NeedsSpeed": 1.0,
+    "CanDie": false,
+    "RecoveryHours": 24.0,
+    "DieOfOldAge": false,
+    "PlayersCanHurt": false,
+    "HuntAlone": true,
+    "TravelAlong": true,
+    "TravelDistance": 15
+  }
 }
 ```
 
@@ -37,6 +50,17 @@ Admins can also change them in the game, without touching the file: `/op-trks gu
 | `MaxGuildsPerPlayer` | `1` | How many guilds a player can be in at the same time. |
 | `HoursBeforeNextGuild` | `24` | Real hours until the next guild after leaving or disbanding one. `0` switches it off. |
 | `MaxNewGuildsPerWeek` | `2` | How many new guilds a player can join or found within seven days. `0` means no limit. |
+| `Companions.Enabled` | `true` | Players can tame wolves and raccoons. Off: tame animals stay peaceful and wait. |
+| `Companions.MaxPerPlayer` | `2` | How many companions a player can have. |
+| `Companions.TamingSpeed` | `1` | How fast animals become tame, 2 is twice as fast. |
+| `Companions.NeedsSpeed` | `1` | How fast companions get hungry, thirsty and tired, 0 switches it off. |
+| `Companions.CanDie` | `false` | Companions can die in a fight. Off: they are only badly hurt. |
+| `Companions.RecoveryHours` | `24` | Hours (game time) a badly hurt companion needs to recover. |
+| `Companions.DieOfOldAge` | `false` | Companions die when they reach the highest age of their kind. |
+| `Companions.PlayersCanHurt` | `false` | Players can hurt companions. |
+| `Companions.HuntAlone` | `true` | Hungry companions sometimes hunt small wild animals on their own. |
+| `Companions.TravelAlong` | `true` | Companions that follow come along when you teleport, for example with /home. |
+| `Companions.TravelDistance` | `15` | How near they have to be for that, in blocks. |
 
 The chat message, the update check, the popup and the start message are set in `ModConfig/trkscore.json`, once for all TRKS mods. [TRKS Core](https://github.com/TRKS-Collective/trks-core#settings) takes over your old values at the first start.
 
