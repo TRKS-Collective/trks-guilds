@@ -12,6 +12,8 @@ Admins können sie auch im Spiel ändern, ohne die Datei anzufassen: `/op-trks g
   "MapPingSeconds": 8,
   "MapPingMaxInARow": 3,
   "MapPingPauseSeconds": 10,
+  "Claims": true,
+  "ClaimsOnMap": true,
   "MaxHomes": 2,
   "HomeCooldownSeconds": 0,
   "MaxGuildsPerPlayer": 1,
@@ -28,6 +30,8 @@ Admins können sie auch im Spiel ändern, ohne die Datei anzufassen: `/op-trks g
 | `MapPingSeconds` | `8` | Sekunden, bis ein Ping von der Karte verschwindet. |
 | `MapPingMaxInARow` | `3` | Wie viele Pings hintereinander erlaubt sind, bevor ein Spieler warten muss. |
 | `MapPingPauseSeconds` | `10` | Sekunden, die er dann wartet. `0` schaltet das ab. |
+| `Claims` | `true` | Mitglieder können Grundstücke im Gildenfenster anlegen und mit der Gilde teilen. Schaltest du es aus, bleiben vorhandene, wie sie sind. |
+| `ClaimsOnMap` | `true` | Zeigt eigene und geteilte Grundstücke auf der Karte. |
 | `MaxHomes` | `2` | Wie viele Homes eine Gilde haben kann, höchstens 2. `0` schaltet sie aus. |
 | `HomeCooldownSeconds` | `0` | Wartezeit zwischen zwei Teleports zu einem Gilden-Home. |
 | `MaxGuildsPerPlayer` | `1` | In wie vielen Gilden ein Spieler gleichzeitig sein kann. |

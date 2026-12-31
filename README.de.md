@@ -35,6 +35,7 @@ Was wo funktioniert:
 | **Ränge** | Ränge geben mit `/guild rank` | + Ränge anlegen und ihre Rechte festlegen |
 | **Gilden-Homes** | `/guild home`, `/guild sethome`, `/guild delhome` | + im Fenster, auch für Verbündete |
 | **Allianzen und Farben** | Sie gelten für alle | + im Fenster anfragen, zustimmen und wählen |
+| **Grundstücke** | `/guild land` teilt das, auf dem du stehst | + im Fenster anlegen, teilen und erweitern, auf der Karte sehen |
 | **Auf dem Bildschirm** | Nichts | + Lebensanzeige, farbige Namen, Pings auf der Karte |
 | **Admins** | `/op-trks guilds`, `/op-trks reload guilds` | Nichts weiter nötig |
 | **Chat** | `/help guilds` | + `.guild` geht wie `/guild` |
@@ -99,6 +100,7 @@ Drück `Strg+P` oder gib `/guild` ein, um das Fenster zu öffnen. Die Taste kann
 | Homes | Bis zu zwei Gilden-Homes setzen und dorthin teleportieren. Auf Wunsch dürfen auch Verbündete sie benutzen. |
 | Allianzen | Andere Gilden anfragen, zustimmen oder eine Allianz beenden. |
 | Ränge | Ränge anlegen, benennen, sortieren und löschen und festlegen, was jeder darf. |
+| Grundstücke | Grundstücke anlegen, mit deiner Gilde oder einer verbündeten teilen, erweitern, ihre Grenzen zeigen oder sie aufgeben. |
 | Verwalten | Eine Gilde gründen, eine Gruppe zur Gilde machen, sie umbenennen, eine Farbe wählen, sie verlassen oder auflösen. |
 
 **Ränge.** Jede Gilde beginnt mit Offizier, Mitglied und Neuling unter dem Leiter. Du kannst sie ändern oder eigene anlegen, bis zu zehn. Diese Rechte lassen sich je Rang einschalten: Gilden-Homes benutzen, einladen, Mitglieder entfernen, Ränge vergeben, Gilden-Homes setzen, Allianzen schließen, Name und Farbe ändern, Ränge bearbeiten. Jeder kann nur vergeben und ändern, was unter ihm steht und was sein eigener Rang erlaubt. Neue Mitglieder beginnen mit dem untersten Rang. Die Leitung übergeben und die Gilde auflösen kann immer nur der Leiter.
@@ -106,6 +108,14 @@ Drück `Strg+P` oder gib `/guild` ein, um das Fenster zu öffnen. Die Taste kann
 **Auf dem Bildschirm.** Die Namen deiner Gilde und deiner Verbündeten erscheinen in den Gildenfarben. Eine kleine Anzeige am Bildschirmrand zeigt das Leben deiner Mitglieder, bei mehr als acht die nächsten. In der Liste der Mitglieder kannst du sie zeigen oder ausblenden. So verschiebst du sie: Öffne dein Inventar, das Gildenfenster oder ein anderes Fenster, damit der Mauszeiger frei ist. Dann ziehst du die Anzeige mit der linken Maustaste an ihren Platz. Dort bleibt sie, auch nach einem Neustart. Unter Verwalten öffnet „Anpassen ...“ ein kleines Fenster. Dort wählst du ihre Größe, wie durchsichtig der Hintergrund ist und ob jedes Mitglied eine oder zwei Zeilen bekommt. „Zurücksetzen“ bringt sie an ihren ersten Platz zurück.
 
 **Pings auf der Karte.** Klick mit der mittleren Maustaste auf einen Ort der Karte. Alle Mitglieder deiner Gilde, die online sind, sehen dort 8 Sekunden lang eine Markierung mit deinem Namen, auf der Karte und auf der kleinen Karte, egal wie weit weg sie sind. Liegt der Ort außerhalb ihrer Karte, bleibt die Markierung am Rand in der richtigen Richtung. Nach drei Pings hintereinander musst du 10 Sekunden warten. Verbündete und Spieler ohne die Mod sehen sie nicht. Einen Ping in der Welt für alle in der Nähe gibt es in [TRKS Essentials](https://github.com/TRKS-Collective/trks-essentials).
+
+**Grundstücke.** Öffne den Reiter „Grundstücke“ und klick auf „Neues Grundstück“. Geh zur ersten Ecke und klick auf „Ecke 1“, dann genauso an der gegenüberliegenden Ecke. Das Fenster darfst du dazwischen schließen, die Fläche leuchtet, solange du sie markierst. „32 × 32 um mich“ markiert ein Quadrat um dich herum. Darunter verschiebst du einzelne Seiten oder nimmst die ganze Höhe. Gib ihm einen Namen, wähl, was deine Gilde darf, und speichere.
+
+- **Ein Grundstück gehört immer einem Spieler**, nie der Gilde. Es zählt zu deiner eigenen Grenze und ist dasselbe, das du mit `/land` siehst.
+- **Teilen:** Wähl rechts deine Gilde oder eine verbündete, dann ein Grundstück, und klick auf „Nur benutzen“ oder „Bauen und benutzen“. Das gilt für alle im Gruppenchat dieser Gilde, auch für Gäste.
+- **Verlässt jemand die Gilde** oder endet eine Allianz, ist das Grundstück für diese Gilde sofort gesperrt. Besitzer und Leiter bekommen eine Nachricht, auch später, wenn sie offline sind. Mit dem Link darin kann der Besitzer es wieder teilen.
+- **Auf der Karte** siehst du deine eigenen Grundstücke und die mit deiner Gilde geteilten in der Gildenfarbe. Deine nicht geteilten sind weiß. Der Reiter „Grundstücke“ am Rand der Karte blendet sie aus.
+- **Ohne die Mod im eigenen Spiel** legst du Grundstücke wie gewohnt mit `/land claim` an und teilst das, auf dem du stehst, mit `/guild land build`.
 
 **Gilde im Chat.** Hinter dem Namen steht die Gilde in ihrer Farbe: `Alva [Wolves]: Hallo`. Alle sehen das, auch ohne die Mod. Im Chat der eigenen Gilde fehlt sie, weil sie dort jeder kennt. Wer in mehreren Gilden ist, zeigt die, die im Fenster gewählt ist.
 
@@ -132,6 +142,7 @@ Drück `Strg+P` oder gib `/guild` ein, um das Fenster zu öffnen. Die Taste kann
 | `/guild join` | Macht dich zum Mitglied, wenn du nur Gast bist. |
 | `/guild rank {Spieler} {Rang}` | Gibt einem Mitglied einen Rang. |
 | `/guild leader {Spieler}` | Übergibt die Leitung, nachdem du es bestätigt hast. |
+| `/guild land {none\|use\|build}` | Teilt das Grundstück, auf dem du stehst, mit deiner Gilde: gar nicht, zum Benutzen von Türen und Truhen oder auch zum Bauen. |
 | `/guild notices {on\|off}` | Schaltet die kurzen Hinweise ein oder aus. |
 
 Jeder Befehl hat auch einen langen Namen, der mit `/trks-guilds` beginnt: `/trks-guilds home` macht dasselbe wie `/guild home`. Die langen Namen gehen immer. Belegt eine andere Mod schon einen kurzen, fehlt nur dieser, und die Startmeldung in der Server-Konsole sagt es dir. `/trks-guilds open` öffnet das Fenster, und `/trks-guilds` allein listet die Befehle auf.
@@ -164,6 +175,8 @@ Admins können sie auch im Spiel ändern, ohne die Datei anzufassen: `/op-trks g
   "MapPingSeconds": 8,
   "MapPingMaxInARow": 3,
   "MapPingPauseSeconds": 10,
+  "Claims": true,
+  "ClaimsOnMap": true,
   "MaxHomes": 2,
   "HomeCooldownSeconds": 0,
   "MaxGuildsPerPlayer": 1,
@@ -180,6 +193,8 @@ Admins können sie auch im Spiel ändern, ohne die Datei anzufassen: `/op-trks g
 | `MapPingSeconds` | `8` | Sekunden, bis ein Ping von der Karte verschwindet. |
 | `MapPingMaxInARow` | `3` | Wie viele Pings hintereinander erlaubt sind, bevor ein Spieler warten muss. |
 | `MapPingPauseSeconds` | `10` | Sekunden, die er dann wartet. `0` schaltet das ab. |
+| `Claims` | `true` | Mitglieder können Grundstücke im Gildenfenster anlegen und mit der Gilde teilen. Schaltest du es aus, bleiben vorhandene, wie sie sind. |
+| `ClaimsOnMap` | `true` | Zeigt eigene und geteilte Grundstücke auf der Karte. |
 | `MaxHomes` | `2` | Wie viele Homes eine Gilde haben kann, höchstens 2. `0` schaltet sie aus. |
 | `HomeCooldownSeconds` | `0` | Wartezeit zwischen zwei Teleports zu einem Gilden-Home. |
 | `MaxGuildsPerPlayer` | `1` | In wie vielen Gilden ein Spieler gleichzeitig sein kann. |
@@ -199,6 +214,7 @@ Mit `/op-trks debug on` probieren Admins aus, was sonst eine neue Version oder a
 | `/op-trks debug guild-health` | Zeigt 30 Sekunden lang vier erfundene Mitglieder in der Lebensanzeige. |
 | `/op-trks debug map-ping` | Zeigt den Ping eines erfundenen Mitglieds auf deiner Karte. Nur du siehst ihn. |
 | `/op-trks debug guild-notices` | Zeigt die Hinweise aus dem Gilden-Chat mit erfundenen Namen, im allgemeinen Chat. |
+| `/op-trks debug guild-claims` | Zeigt die Hinweise zu gesperrten Grundstücken mit erfundenen Namen im allgemeinen Chat. |
 | `/op-trks debug guild-chat` | Zeigt den Gildennamen im Chat in allen Farben. |
 | `/op-trks debug popup` | Das Update-Popup mit erfundenen Versionen. |
 | `/op-trks debug chat` | Die Chatmeldung mit erfundenen Versionen. |

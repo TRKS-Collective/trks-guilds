@@ -8,9 +8,9 @@ using Vintagestory.API.Common;
 namespace TrksGuilds.Guild;
 
 /// <summary>The guild window. It only shows what the server sends and sends back what the player clicks.</summary>
-public class GuildDialog : GuiDialog
+public partial class GuildDialog : GuiDialog
 {
-    private const double Width = 640;
+    private const double Width = 700;
     private const double ListHeight = RowList.RowHeight * 9;
     private const double BodyHeight = 38 + ListHeight + 10 + 30 + 8 + 30 + 14;
     private const double ButtonWidth = 156;
@@ -23,6 +23,7 @@ public class GuildDialog : GuiDialog
         Homes,
         Allies,
         Ranks,
+        Claims,
         Manage
     }
 
@@ -86,8 +87,10 @@ public class GuildDialog : GuiDialog
 
         if (!IsOpened())
         {
-            tab = Group != null ? Tab.Members : state.Invites.Count > 0 ? Tab.Invitations : Tab.Manage;
+            // Whoever is marking a claim closes the window to walk to the next corner.
+            tab = Draft != null ? Tab.Claims : Group != null ? Tab.Members : state.Invites.Count > 0 ? Tab.Invitations : Tab.Manage;
             search = newName = createName = allyName = homeName = rankName = asking = "";
+            if (Draft != null && claimName == "") claimName = Draft.Name;
             Compose();
             TryOpen();
             return;
@@ -98,6 +101,8 @@ public class GuildDialog : GuiDialog
             UpdateRows();
             return;
         }
+
+        TakeOverDraft(old.Claims?.Draft);
 
         // The question was about the old group or the old rank.
         asking = "";
@@ -136,7 +141,7 @@ public class GuildDialog : GuiDialog
     /// <summary>Whether it is enough to fill the lists again. Building the window anew would interrupt the player.</summary>
     private static bool HasSameLayout(GuildState a, GuildState b)
     {
-        static object Layout(GuildState state) => (state.SelectedId, state.Invites.Count, state.MaxHomes, state.AlliesUseHomes, state.NoticesOn, state.JoinBlock == "", state.Allies.Count);
+        static object Layout(GuildState state) => (state.SelectedId, state.Invites.Count, state.MaxHomes, state.AlliesUseHomes, state.NoticesOn, state.JoinBlock == "", state.Allies.Count, state.Claims?.IsOn, state.Claims?.MayClaim, state.Claims?.Draft?.IsNew);
         return Layout(a).Equals(Layout(b))
             && a.Groups.Select(group => (group.Id, group.Name, group.IsGuild, group.IsGuest, group.IsLeader, group.Rights, group.Level, group.Color)).SequenceEqual(b.Groups.Select(group => (group.Id, group.Name, group.IsGuild, group.IsGuest, group.IsLeader, group.Rights, group.Level, group.Color)))
             && a.Allies.Select(ally => (ally.Id, ally.Status)).SequenceEqual(b.Allies.Select(ally => (ally.Id, ally.Status)))
@@ -150,6 +155,7 @@ public class GuildDialog : GuiDialog
         tabs.Add(Tab.Invitations);
         if (IsMember && state.MaxHomes > 0) tabs.Add(Tab.Homes);
         if (IsMember) tabs.AddRange([Tab.Allies, Tab.Ranks]);
+        if (state.Claims?.IsOn == true) tabs.Add(Tab.Claims);
         tabs.Add(Tab.Manage);
         return tabs;
     }
@@ -185,6 +191,7 @@ public class GuildDialog : GuiDialog
 
         if (tab == Tab.Manage) AddManageTab(composer, y);
         else if (tab == Tab.Ranks) AddRanksTab(composer, y);
+        else if (tab == Tab.Claims && Draft != null) AddDraft(composer, y);
         else AddListTab(composer, y);
         y += BodyHeight;
 
@@ -197,6 +204,7 @@ public class GuildDialog : GuiDialog
         FillInput("home", homeName, "guild-home-name");
         FillInput("ally", allyName, "guild-ally-name");
         FillInput("rank", rankName, "guild-rank-name");
+        FillInput("claim", claimName, "claim-name");
         FillInput("search", search, tab == Tab.Invitations && CanInvite ? "guild-search-online" : "guild-search");
         if (tab == Tab.Ranks) List!.SetRows(RankRows());
         if (tab == Tab.Ranks) List!.Select(Math.Min(1, state.Ranks.Count - 1));
@@ -208,6 +216,8 @@ public class GuildDialog : GuiDialog
         UpdateRows();
         if (tab == Tab.Homes && state.Homes.Count == 0) ShowStatus(Text(May(GuildRights.UseHomes) ? "guild-home-none" : "guild-home-maynotuse"), GuiStyle.DialogDefaultTextColor);
         else if (tab == Tab.Allies && state.Allies.Count == 0) ShowStatus(Text("guild-ally-empty"), GuiStyle.DialogDefaultTextColor);
+        else if (tab == Tab.Claims && !state.Claims!.MayClaim) ShowStatus(Text("claim-notallowed"), GuiStyle.DialogDefaultTextColor);
+        else if (tab == Tab.Claims && Draft == null && state.Claims!.List.Count == 0) ShowStatus(Text("claim-empty"), GuiStyle.DialogDefaultTextColor);
         else if (tab == Tab.Members && Group?.IsGuest == true) ShowStatus(Text("guild-guest-hint"), GuiStyle.DialogDefaultTextColor);
     }
 
@@ -227,6 +237,7 @@ public class GuildDialog : GuiDialog
         Tab.Homes => Text("guild-tab-homes"),
         Tab.Allies => Counted("guild-tab-allies", state.Allies.Count(ally => ally.Status == AllyStatus.TheyAsked)),
         Tab.Ranks => Text("guild-tab-ranks"),
+        Tab.Claims => Text("guild-tab-claims"),
         _ => Text("guild-tab-manage")
     };
 
@@ -250,6 +261,7 @@ public class GuildDialog : GuiDialog
 
         if (tab == Tab.Allies) AddInputRow(May(GuildRights.Alliances), "ally", text => allyName = text, "guild-ally-ask", () => Send(GuildAction.AskAlly, allyName), "guild-ally-maynot");
         else if (tab == Tab.Homes) AddInputRow(May(GuildRights.SetHomes), "home", text => homeName = text, "guild-home-sethere", () => Send(GuildAction.SetHome, homeName), "guild-home-maynotset");
+        else if (tab == Tab.Claims) AddClaimFilters(composer, y);
         else composer.AddTextInput(ElementBounds.Fixed(0, y, Width, 30), OnSearch, CairoFont.WhiteSmallishText(), "search");
         y += 38;
 
@@ -294,6 +306,9 @@ public class GuildDialog : GuiDialog
                     AddSwitch(composer, 0, y + 40, "guild-home-allies-label", "home-allies", on => send(new GuildRequest { Action = GuildAction.SetHomesForAllies, GroupId = state.SelectedId, On = on }));
                 }
                 composer.AddSmallButton(Text("guild-home-go"), GoHome, Column(2, y), key: "home-go");
+                break;
+            case Tab.Claims:
+                AddClaimButtons(composer, y);
                 break;
             case Tab.Allies when May(GuildRights.Alliances):
                 composer
@@ -421,6 +436,7 @@ public class GuildDialog : GuiDialog
     private void UpdateRows()
     {
         if (SingleComposer.GetDynamicText("joinblock") is { } block) block.SetNewText(state.JoinBlock);
+        if (tab == Tab.Claims && Draft != null) UpdateDraft();
         if (List is not { } list) return;
 
         IEnumerable<ListRow> rows = tab switch
@@ -429,10 +445,11 @@ public class GuildDialog : GuiDialog
             Tab.Homes => state.Homes.Select(home => new ListRow((home.GuildId, home.Name), home.Name, home.GuildName == "" ? "" : Text("guild-home-of", home.GuildName))),
             Tab.Allies => state.Allies.Select(ally => new ListRow(ally.Id, ally.Name, Text($"guild-ally-is-{ally.Status.ToString().ToLowerInvariant()}"))),
             Tab.Ranks => RankRows(),
+            Tab.Claims => ClaimRows(),
             _ => state.Invites.Select(group => new ListRow(group.Id, group.Name, Text(group.IsGuild ? "guild-row-invites" : "guild-row-groupinvites")))
                 .Concat(CanInvite ? state.Invitable.Select(name => new ListRow(name, name, Text("guild-online"))) : [])
         };
-        string filter = tab is Tab.Members or Tab.Invitations ? search.Trim() : "";
+        string filter = tab is Tab.Members or Tab.Invitations or Tab.Claims ? search.Trim() : "";
         list.SetRows(rows.Where(row => row.Label.Contains(filter, StringComparison.CurrentCultureIgnoreCase)).ToList());
         SingleComposer.GetScrollbar("scrollbar").SetHeights((float)list.Bounds.InnerHeight, Math.Max(1, list.TotalHeight));
         UpdateButtons();
@@ -476,6 +493,7 @@ public class GuildDialog : GuiDialog
         Enable("ally-end", SelectedAlly != null);
         Enable("ally-accept", SelectedAlly?.Status == AllyStatus.TheyAsked);
 
+        if (tab == Tab.Claims) UpdateClaimButtons(Enable);
         if (tab != Tab.Ranks) return;
         var rank = SelectedRank;
         int position = rank == null ? 0 : state.Ranks.IndexOf(rank);

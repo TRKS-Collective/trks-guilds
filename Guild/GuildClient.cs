@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using TrksGuilds.Claims;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
@@ -19,6 +20,7 @@ public class GuildClient : IDisposable
     private GuildHud? hud;
     private GuildHudDialog? hudDialog;
     private GuildPings? pings;
+    private ClaimMap? claimMap;
     private readonly NameTagColors nameTags;
     private readonly ILogger logger;
 
@@ -41,6 +43,9 @@ public class GuildClient : IDisposable
         channel.SetMessageHandler<GuildPing>(ping => pings?.Add(ping));
         pings = new GuildPings(api, () => channel is { Connected: true }, request => channel!.SendPacket(request));
         pings.Start();
+        claimMap = new ClaimMap(api);
+        claimMap.Start();
+        channel.SetMessageHandler<ClaimMapState>(state => claimMap.Update(state));
         nameTags.Start(logger);
 
         // Not P alone: the game uses it for visors and the night vision device.
@@ -56,6 +61,7 @@ public class GuildClient : IDisposable
         dialog?.Dispose();
         hudDialog?.Dispose();
         pings?.Dispose();
+        claimMap?.Dispose();
         hud?.Dispose();
         nameTags.Dispose();
     }

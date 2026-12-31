@@ -1,7 +1,12 @@
 # Changelog
 
-## 0.2.1
+## 0.3.0
 
+- New: claims in the guild window. In the tab "Claims" you mark an area, name it and share it with your guild or an allied guild, either to use doors and chests or also to build. You can extend claims, show their borders in the world or give them up. The rules and limits of `/land` stay the same, and claims you already have show up there too.
+- New: your own claims and those shared with your guild are on the map, in the guild colour. A tab of the map hides them. Like the window, this needs the mod in your own game.
+- New: whoever leaves the guild keeps their claims, but they are closed for the guild right away. The same happens when an alliance ends. The owner and the leader get a message, also if they were offline, and the owner can share the claim again with one click.
+- New: `/guild land {none|use|build}` shares the claim you stand on with your guild. It also works without the mod in your own game.
+- New: admins can switch off claims for guilds with `Claims`, and only their display on the map with `ClaimsOnMap`.
 - Fixed: the health display can be moved directly. Whenever the mouse pointer is free, for example with your inventory open, drag it with the left mouse button. Before, that only worked while the window "Adjust ..." was open.
 - Changed: when the mouse is on the health display, it gets a frame and a short hint how to move and adjust it.
 
