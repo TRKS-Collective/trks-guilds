@@ -11,7 +11,11 @@ Press `Ctrl+P` or type `/guild` to open the window. You can change the key in th
 
 ## On the screen
 
-The names of your guild and of your allies appear in the guild colours. A small display at the edge of the screen shows the health of your members, with more than eight members the nearest ones. You can hide it under Manage.
+The names of your guild and of your allies appear in the guild colours. A small display at the edge of the screen shows the health of your members, with more than eight members the nearest ones. You can show or hide it in the list of members. Under Manage, "Adjust ..." opens a small window: while it is open, drag the display with the mouse to where you want it, and choose its size, how transparent the background is, and whether each member takes one line or two.
+
+## Pings on the map
+
+From 0.2.0 on. Click a place on the map with the middle mouse button. All members of your guild who are online see a mark there with your name for 8 seconds, on the map and on the small map, no matter how far away they are. If the place is outside their map, the mark stays at the edge in the right direction. After three pings in a row you have to wait 10 seconds. Allies and players without the mod do not see it. For a ping in the world, for everyone nearby, there is [TRKS Essentials](https://github.com/TRKS-Collective/trks-essentials).
 
 ## Short messages
 

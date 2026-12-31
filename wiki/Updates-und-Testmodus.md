@@ -9,6 +9,8 @@ Version **0.2.0**. Zum Herunterladen gibt es bisher **0.1.0**. Neu in 0.2.0 und 
 - Update-Popup im Spiel
 - Testmodus `/op-trks debug`
 - Der Name der Gilde hinter den Namen im Chat
+- Pings auf der Karte für deine Gilde mit der mittleren Maustaste
+- Eine Lebensanzeige, die du verschieben und anpassen kannst
 - Eine Chatmeldung, wenn ein Admin eine Einstellung ändert
 - Die Einstellungen für Meldungen und Updates stehen jetzt in `trkscore.json`, einmal für alle TRKS-Mods
 
@@ -34,6 +36,7 @@ Mit `/op-trks debug on` probieren Admins aus, was sonst eine neue Version oder a
 | Befehl | Was er macht |
 |---|---|
 | `/op-trks debug guild-health` | Zeigt 30 Sekunden lang vier erfundene Mitglieder in der Lebensanzeige. |
+| `/op-trks debug map-ping` | Zeigt den Ping eines erfundenen Mitglieds auf deiner Karte. Nur du siehst ihn. |
 | `/op-trks debug guild-notices` | Zeigt die Hinweise aus dem Gilden-Chat mit erfundenen Namen, im allgemeinen Chat. |
 | `/op-trks debug guild-chat` | Zeigt den Gildennamen im Chat in allen Farben. |
 | `/op-trks debug popup` | Das Update-Popup mit erfundenen Versionen. |

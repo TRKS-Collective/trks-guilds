@@ -30,6 +30,7 @@ public sealed class GuildModule : IDisposable
     private readonly GuildStore store;
     private readonly GuildLimits limits;
     private readonly GuildNotices notices;
+    private readonly PingLimit pingLimit = new();
 
     // Players with an open window and what they were sent last.
     private readonly Dictionary<string, byte[]> viewers = new();
@@ -67,6 +68,7 @@ public sealed class GuildModule : IDisposable
         channel = api.Network.RegisterChannel(GuildNetwork.ChannelName);
         foreach (var type in GuildNetwork.MessageTypes) channel.RegisterMessageType(type);
         channel.SetMessageHandler<GuildRequest>(OnRequest);
+        channel.SetMessageHandler<GuildPingRequest>(OnPing);
 
         RegisterCommands();
         new GroupCommands(api, groups, store, guilds).Start(logger);
@@ -75,6 +77,7 @@ public sealed class GuildModule : IDisposable
         api.Event.PlayerDeath += notices.OnDeath;
         api.Event.PlayerDisconnect += OnDisconnect;
         DebugCommand.Add(api, PlayerText.Texts, "guild-health", "debug-guild-health", ShowSampleHealth);
+        DebugCommand.Add(api, PlayerText.Texts, "map-ping", "debug-map-ping", ShowSamplePing);
         DebugCommand.Add(api, PlayerText.Texts, "guild-notices", "debug-guild-notices", ShowSampleNotices);
         DebugCommand.Add(api, PlayerText.Texts, "guild-chat", "debug-guild-chat", ShowSampleChat);
         refreshListener = api.Event.RegisterGameTickListener(_ => Refresh(), RefreshMs);
@@ -261,6 +264,17 @@ public sealed class GuildModule : IDisposable
         if (!config.ShowHealth) return (false, Text("guild-health-off"));
         sampleUntilMs[player.PlayerUID] = api.World.ElapsedMilliseconds + SampleSeconds * 1000;
         return (true, Text("guild-health-done", SampleSeconds));
+    }
+
+    /// <summary>A ping of an invented member near the player, only for whoever asks.</summary>
+    private Answer ShowSamplePing(IServerPlayer? player, string language)
+    {
+        string Text(string key, params object[] args) => PlayerText.In(language, "debug-" + key, args);
+
+        if (player == null) return (false, Text("needs-player"));
+        if (!ClientMods.Has(api, player, TrksGuildsModSystem.LangDomain)) return (false, Text("map-ping-nomod"));
+        channel!.SendPacket(new GuildPing { Name = DebugCommand.Mark + "Alva", X = player.Entity.Pos.X + 30, Z = player.Entity.Pos.Z - 30, Seconds = config.MapPingSeconds }, player);
+        return (true, Text("map-ping-done", config.MapPingSeconds));
     }
 
     private Answer ShowSampleNotices(IServerPlayer? asking, string language)
@@ -472,6 +486,39 @@ public sealed class GuildModule : IDisposable
             MayKick = isBelow && rights.HasFlag(GuildRights.Kick),
             MayLead = isMember && isBelow && guilds.IsLeader(id, reader.PlayerUID)
         };
+    }
+
+    // ---- Pings on the map ----
+
+    private void OnPing(IServerPlayer player, GuildPingRequest request)
+    {
+        // In the lower part of the screen, where the game says why something does not work.
+        void Refuse(string key, params object[] args) => player.SendIngameError(key, player.Translate(key, args));
+
+        if (!config.MapPing)
+        {
+            Refuse("guild-ping-off");
+            return;
+        }
+        int guild = guilds.ActiveGuild(player);
+        if (guild == 0)
+        {
+            Refuse("guild-ping-noguild");
+            return;
+        }
+
+        // Written this way it also refuses values that are not numbers.
+        bool isInWorld = request.X >= 0 && request.X <= api.WorldManager.MapSizeX && request.Z >= 0 && request.Z <= api.WorldManager.MapSizeZ;
+        if (!isInWorld) return;
+
+        int wait = pingLimit.Use(player.PlayerUID, api.World.ElapsedMilliseconds, config.MapPingMaxInARow, config.MapPingPauseSeconds);
+        if (wait > 0)
+        {
+            Refuse("guild-ping-wait", wait);
+            return;
+        }
+        var receivers = OnlineMembersOf(guild).Where(member => ClientMods.Has(api, member, TrksGuildsModSystem.LangDomain)).ToArray();
+        channel!.SendPacket(new GuildPing { Name = player.PlayerName, Color = store.ColorOf(guild), X = request.X, Z = request.Z, Seconds = config.MapPingSeconds }, receivers);
     }
 
     // ---- What the players do in the window ----

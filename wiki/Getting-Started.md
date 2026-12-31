@@ -14,7 +14,7 @@ What works where:
 | **Ranks** | Give ranks with `/guild rank` | + create ranks and choose their rights |
 | **Guild homes** | `/guild home`, `/guild sethome`, `/guild delhome` | + in the window, also open to allies |
 | **Alliances and colours** | They count for everyone | + ask, agree and choose in the window |
-| **On the screen** | Nothing | + health display, coloured names |
+| **On the screen** | Nothing | + health display, coloured names, pings on the map |
 | **Admins** | `/op-trks guilds`, `/op-trks reload guilds` | Nothing more needed |
 | **Chat** | `/help guilds` | + `.guild` works like `/guild` |
 
