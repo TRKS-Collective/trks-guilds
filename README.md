@@ -105,6 +105,8 @@ Press `Ctrl+P` or type `/guild` to open the window. You can change the key in th
 
 **On the screen.** The names of your guild and of your allies appear in the guild colours. A small display at the edge of the screen shows the health of your members, with more than eight members the nearest ones. You can hide it under Manage.
 
+**Guild in the chat.** The guild stands behind the name in its colour: `Alva [Wolves]: Hello`. Everyone sees it, even without the mod. In the chat of the guild itself it is left out, because everybody there knows it. Whoever is in several guilds shows the one selected in the window.
+
 **Short messages.** The guild chat tells you when a member dies, gets another rank, or when an alliance starts or ends. Everybody can switch that off for themselves. The messages about joining and leaving come from the game and always stay.
 
 **Against constant switching.** You can be in one guild at a time. After leaving or disbanding one you wait 24 hours, and you can join or found two new guilds within seven days. Players who were removed do not have to wait for that, only the limit of two counts. All of this can be changed in the settings.
@@ -155,6 +157,7 @@ Admins can also change them in the game, without touching the file: `/op-trks gu
 ```json
 {
   "ShowHealth": true,
+  "ShowNameInChat": true,
   "MaxHomes": 2,
   "HomeCooldownSeconds": 0,
   "MaxGuildsPerPlayer": 1,
@@ -166,6 +169,7 @@ Admins can also change them in the game, without touching the file: `/op-trks gu
 | Setting | Default | Meaning |
 |---|---|---|
 | `ShowHealth` | `true` | Lets guild members see the health of each other. |
+| `ShowNameInChat` | `true` | Shows the name of the guild behind the names of its members in the chat. |
 | `MaxHomes` | `2` | How many homes a guild can have, at most 2. `0` switches them off. |
 | `HomeCooldownSeconds` | `0` | Wait between two uses of a guild home. |
 | `MaxGuildsPerPlayer` | `1` | How many guilds a player can be in at the same time. |
@@ -178,12 +182,13 @@ The answers of the commands follow the language of each player. English and Germ
 
 ## <img src="docs/icons/server.svg" width="24" height="24" align="top" alt=""> Test mode for admins
 
-With `/op-trks debug on` admins can try what otherwise needs a new version or other players. The command also works in the server console, and all TRKS mods share it. Samples are marked with `[Test]`. Nothing of them is saved, and the popup still tells you about real new versions later. `/op-trks debug off` or a restart of the server ends the test mode.
+With `/op-trks debug on` admins can try what otherwise needs a new version or other players. The command also works in the server console, and all TRKS mods share it. Samples are marked with `[Test]`. Nothing of them is saved, and the popup still tells you about real new versions later. `/op-trks debug off` or a restart of the server ends the test mode. As long as it is on, the admin who switched it on loses no health, hunger or thirst.
 
 | Command | What it does |
 |---|---|
 | `/op-trks debug guild-health` | Shows four invented members in the health display for 30 seconds. |
 | `/op-trks debug guild-notices` | Shows the messages of the guild chat with invented names, in the general chat. |
+| `/op-trks debug guild-chat` | Shows the guild name in the chat in all colours. |
 | `/op-trks debug popup` | The update popup with invented versions. |
 | `/op-trks debug chat` | The chat message with invented versions. |
 | `/op-trks debug console` | The start message again in the server console, with invented updates. |

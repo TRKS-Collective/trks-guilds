@@ -8,6 +8,8 @@ Version **0.2.0**. Zum Herunterladen gibt es bisher **0.1.0**. Neu in 0.2.0 und 
 - Neue Startmeldung in der Konsole eines eigenständigen Servers
 - Update-Popup im Spiel
 - Testmodus `/op-trks debug`
+- Der Name der Gilde hinter den Namen im Chat
+- Eine Chatmeldung, wenn ein Admin eine Einstellung ändert
 - Die Einstellungen für Meldungen und Updates stehen jetzt in `trkscore.json`, einmal für alle TRKS-Mods
 
 Alle Änderungen stehen im [Changelog](https://github.com/TRKS-Collective/trks-guilds/blob/main/CHANGELOG.md) (englisch).
@@ -27,12 +29,13 @@ Alles davon änderst du in den [Einstellungen von TRKS Core](https://github.com/
 
 Ab 0.2.0.
 
-Mit `/op-trks debug on` probieren Admins aus, was sonst eine neue Version oder andere Spieler braucht. Der Befehl geht auch in der Server-Konsole, und alle TRKS-Mods teilen ihn sich. Beispiele sind mit `[Test]` markiert. Nichts davon wird gespeichert, und echte neue Versionen meldet das Popup danach trotzdem. `/op-trks debug off` oder ein Neustart des Servers schaltet den Testmodus wieder aus.
+Mit `/op-trks debug on` probieren Admins aus, was sonst eine neue Version oder andere Spieler braucht. Der Befehl geht auch in der Server-Konsole, und alle TRKS-Mods teilen ihn sich. Beispiele sind mit `[Test]` markiert. Nichts davon wird gespeichert, und echte neue Versionen meldet das Popup danach trotzdem. `/op-trks debug off` oder ein Neustart des Servers schaltet den Testmodus wieder aus. Solange er an ist, verliert der Admin, der ihn eingeschaltet hat, kein Leben, keinen Hunger und keinen Durst.
 
 | Befehl | Was er macht |
 |---|---|
 | `/op-trks debug guild-health` | Zeigt 30 Sekunden lang vier erfundene Mitglieder in der Lebensanzeige. |
 | `/op-trks debug guild-notices` | Zeigt die Hinweise aus dem Gilden-Chat mit erfundenen Namen, im allgemeinen Chat. |
+| `/op-trks debug guild-chat` | Zeigt den Gildennamen im Chat in allen Farben. |
 | `/op-trks debug popup` | Das Update-Popup mit erfundenen Versionen. |
 | `/op-trks debug chat` | Die Chatmeldung mit erfundenen Versionen. |
 | `/op-trks debug console` | Die Startmeldung noch einmal in der Server-Konsole, dazu erfundene Updates. |

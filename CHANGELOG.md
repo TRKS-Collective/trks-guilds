@@ -3,6 +3,9 @@
 ## 0.2.0
 
 - Changed: TRKS Guilds now needs [TRKS Core](https://github.com/TRKS-Collective/trks-core), the shared base of all TRKS mods. Put its zip into the same `Mods` folder, on the server and, if you have TRKS Guilds there, in your own game too. Without it the game leaves TRKS Guilds out.
+- New: the guild stands behind the name in the chat, in its colour: `Alva [Wolves]: Hello`. In the chat of the guild itself it is left out. `ShowNameInChat` switches it off.
+- New: when an admin changes a setting, a message in the chat says who changed what. `ChangeMessage` in `trkscore.json` switches it off or shows it only to admins.
+- New: the admin who switches on the test mode loses no health, hunger or thirst until it is off again.
 - Changed: the settings for messages and updates moved to `trkscore.json` and count for all TRKS mods. Your old values are taken over. `/op-trks updates` switches the search for updates on or off.
 - Fixed: updates are also found if the chat message for admins is switched off.
 - New: admins can change every setting in the game, for example with `/op-trks guilds MaxHomes 1`. It is saved and counts right away, or the answer says that it needs a restart. `/op-trks guilds` lists all settings.

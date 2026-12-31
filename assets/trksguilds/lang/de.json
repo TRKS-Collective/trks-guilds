@@ -232,5 +232,8 @@
   "setting-HoursBeforeNextGuild": "Echte Stunden, die ein Spieler nach dem Verlassen auf die nächste Gilde warten muss, 0 für keine Wartezeit",
   "setting-MaxNewGuildsPerWeek": "Wie vielen neuen Gilden ein Spieler in sieben Tagen beitreten oder sie gründen kann, 0 für keine Grenze",
   "debug-nobody": "Gerade ist kein Admin im Spiel.",
-  "debug-needs-player": "Dieser Test geht nur im Spiel, nicht in der Server-Konsole."
+  "debug-needs-player": "Dieser Test geht nur im Spiel, nicht in der Server-Konsole.",
+  "debug-guild-chat": "Gildenname im Chat in allen Farben",
+  "debug-guild-chat-done": "Die Beispiele stehen im allgemeinen Chat.",
+  "setting-ShowNameInChat": "Zeigt im Chat die Gilde hinter den Namen der Spieler"
 }

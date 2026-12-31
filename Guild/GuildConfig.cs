@@ -7,6 +7,9 @@ public class GuildConfig
     /// <summary>Lets members see the health of each other, at the edge of the screen and in the window.</summary>
     public bool ShowHealth { get; set; } = true;
 
+    /// <summary>Shows the name of the guild behind the names of its members in the chat, as in "Alva [Wolves]: Hello".</summary>
+    public bool ShowNameInChat { get; set; } = true;
+
     /// <summary>How many homes a guild can have, at most 2. 0 switches them off.</summary>
     [SettingRange(0, 2)]
     public int MaxHomes { get; set; } = 2;
