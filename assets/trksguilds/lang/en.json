@@ -212,7 +212,7 @@
   "guild-admin-disband-confirm": "This deletes {0} with its ranks, homes and chat for all {1} members and cannot be undone. If you are sure, type /op-trks guilds disband {0} confirm",
   "guild-admin-done-clearwait": "{0} no longer has to wait.",
   "guild-admin-nowait": "{0} does not have to wait.",
-  "help-op-guilds": "For admins: changes every guild, for example turns a group into one",
+  "help-op-guilds": "For admins: changes every guild and the settings, for example turns a group into one",
   "syntax-op-guilds": "list|convert|leader|rank|rename|delhome|disband|clearwait",
   "help-guild": "Opens the window for your guild, or takes you to a guild home",
   "syntax-guild": "open|home|create|convert|rank|leader|notices",

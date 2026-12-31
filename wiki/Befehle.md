@@ -32,5 +32,6 @@ Jeder Befehl hat auch einen langen Namen, der mit `/trks-guilds` beginnt: `/trks
 | `/op-trks guilds delhome {Gilde} {Home}` | Löscht ein Gilden-Home. |
 | `/op-trks guilds disband {Gilde}` | Löst eine Gilde auf, nachdem du es bestätigt hast. |
 | `/op-trks guilds clearwait {Spieler}` | Lässt einen Spieler sofort einer Gilde beitreten oder eine gründen. |
+| `/op-trks guilds {Einstellung} {Wert}` | Ändert eine Einstellung, zum Beispiel `MaxHomes 1`. |
 
 `/op-trks reload guilds` liest die Einstellungen ohne Neustart neu ein. Die Befehle für den Testmodus stehen unter [Updates und Testmodus](Updates-und-Testmodus).

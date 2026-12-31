@@ -32,5 +32,6 @@ Every command also has a long name that starts with `/trks-guilds`: `/trks-guild
 | `/op-trks guilds delhome {guild} {home}` | Deletes a guild home. |
 | `/op-trks guilds disband {guild}` | Disbands a guild, after you confirm it. |
 | `/op-trks guilds clearwait {player}` | Lets a player join or found a guild right away. |
+| `/op-trks guilds {setting} {value}` | Changes a setting, for example `MaxHomes 1`. |
 
 `/op-trks reload guilds` reads the settings again without a restart. The commands for the test mode are listed under [Updates and Test Mode](Updates-and-Test-Mode).
