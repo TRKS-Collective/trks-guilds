@@ -264,7 +264,7 @@ public class CompanionMind
         int radius = (int)WaterRadius;
         world.BlockAccessor.WalkBlocks(here.AddCopy(-radius, -3, -radius), here.AddCopy(radius, 2, radius), (block, x, y, z) =>
         {
-            if (!block.IsLiquid() || block.LiquidCode != "water") return;
+            if (!DrinkingWater.Is(block)) return;
             double distance = here.DistanceSqTo(x, y, z);
             if (distance >= best) return;
             best = distance;
