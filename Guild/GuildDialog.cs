@@ -90,7 +90,8 @@ public partial class GuildDialog : GuiDialog
             // Whoever is marking a claim closes the window to walk to the next corner.
             tab = Draft != null ? Tab.Claims : Group != null ? Tab.Members : state.Invites.Count > 0 ? Tab.Invitations : Tab.Manage;
             search = newName = createName = allyName = homeName = rankName = asking = "";
-            if (Draft != null && claimName == "") claimName = Draft.Name;
+            openClaim = claimPlayer = "";
+            if (Draft == null) claimName = "";
             Compose();
             TryOpen();
             return;
@@ -102,7 +103,7 @@ public partial class GuildDialog : GuiDialog
             return;
         }
 
-        TakeOverDraft(old.Claims?.Draft);
+        if (old.Claims?.Draft != null && Draft == null) claimName = "";
 
         // The question was about the old group or the old rank.
         asking = "";
@@ -141,7 +142,7 @@ public partial class GuildDialog : GuiDialog
     /// <summary>Whether it is enough to fill the lists again. Building the window anew would interrupt the player.</summary>
     private static bool HasSameLayout(GuildState a, GuildState b)
     {
-        static object Layout(GuildState state) => (state.SelectedId, state.Invites.Count, state.MaxHomes, state.AlliesUseHomes, state.NoticesOn, state.JoinBlock == "", state.Allies.Count, state.Claims?.IsOn, state.Claims?.MayClaim, state.Claims?.Draft?.IsNew);
+        static object Layout(GuildState state) => (state.SelectedId, state.Invites.Count, state.MaxHomes, state.AlliesUseHomes, state.NoticesOn, state.JoinBlock == "", state.Allies.Count, ClaimLayout(state));
         return Layout(a).Equals(Layout(b))
             && a.Groups.Select(group => (group.Id, group.Name, group.IsGuild, group.IsGuest, group.IsLeader, group.Rights, group.Level, group.Color)).SequenceEqual(b.Groups.Select(group => (group.Id, group.Name, group.IsGuild, group.IsGuest, group.IsLeader, group.Rights, group.Level, group.Color)))
             && a.Allies.Select(ally => (ally.Id, ally.Status)).SequenceEqual(b.Allies.Select(ally => (ally.Id, ally.Status)))
@@ -191,7 +192,7 @@ public partial class GuildDialog : GuiDialog
 
         if (tab == Tab.Manage) AddManageTab(composer, y);
         else if (tab == Tab.Ranks) AddRanksTab(composer, y);
-        else if (tab == Tab.Claims && Draft != null) AddDraft(composer, y);
+        else if (tab == Tab.Claims) AddClaimsTab(composer, y);
         else AddListTab(composer, y);
         y += BodyHeight;
 
@@ -205,13 +206,14 @@ public partial class GuildDialog : GuiDialog
         FillInput("ally", allyName, "guild-ally-name");
         FillInput("rank", rankName, "guild-rank-name");
         FillInput("claim", claimName, "claim-name");
+        FillInput("claim-player", claimPlayer, "claim-player-name");
         FillInput("search", search, tab == Tab.Invitations && CanInvite ? "guild-search-online" : "guild-search");
         if (tab == Tab.Ranks) List!.SetRows(RankRows());
         if (tab == Tab.Ranks) List!.Select(Math.Min(1, state.Ranks.Count - 1));
         SetSwitch("hud", hud.Visible);
         SetSwitch("notices", state.NoticesOn);
         SetSwitch("home-allies", state.AlliesUseHomes);
-        if (tab == Tab.Manage && Group != null && May(GuildRights.Appearance)) SingleComposer.ColorListPickerSetValue("color", Group.Color);
+        if (tab == Tab.Manage && Group != null && May(GuildRights.Appearance)) SingleComposer.ColorListPickerSetValue("color", Group.Color); // Marks none if it is an own colour.
 
         UpdateRows();
         if (tab == Tab.Homes && state.Homes.Count == 0) ShowStatus(Text(May(GuildRights.UseHomes) ? "guild-home-none" : "guild-home-maynotuse"), GuiStyle.DialogDefaultTextColor);
@@ -261,7 +263,6 @@ public partial class GuildDialog : GuiDialog
 
         if (tab == Tab.Allies) AddInputRow(May(GuildRights.Alliances), "ally", text => allyName = text, "guild-ally-ask", () => Send(GuildAction.AskAlly, allyName), "guild-ally-maynot");
         else if (tab == Tab.Homes) AddInputRow(May(GuildRights.SetHomes), "home", text => homeName = text, "guild-home-sethere", () => Send(GuildAction.SetHome, homeName), "guild-home-maynotset");
-        else if (tab == Tab.Claims) AddClaimFilters(composer, y);
         else composer.AddTextInput(ElementBounds.Fixed(0, y, Width, 30), OnSearch, CairoFont.WhiteSmallishText(), "search");
         y += 38;
 
@@ -410,8 +411,10 @@ public partial class GuildDialog : GuiDialog
         if (May(GuildRights.Appearance))
         {
             composer
-                .AddStaticText(Text("guild-color-label"), font, ElementBounds.Fixed(0, y + 2, 250, 22))
-                .AddColorListPicker(GuildColors.ForPicker(), OnColor, ElementBounds.Fixed(260, y, 24, 24), (int)Width - 260, "color");
+                .AddStaticText(Text("guild-color-label"), font, ElementBounds.Fixed(0, y + 2, 200, 22))
+                .AddStaticCustomDraw(ElementBounds.Fixed(210, y, 48, 24), DrawColor)
+                .AddColorListPicker(GuildColors.ForPicker(), OnColor, ElementBounds.Fixed(274, y, 24, 24), (int)(Width - ButtonWidth - 14 - 274), "color")
+                .AddSmallButton(Text("guild-color-own"), OnOwnColor, ElementBounds.Fixed(Width - ButtonWidth, y - 3, ButtonWidth, 30));
             y += 38;
         }
         if (asking == "" && IsGroupOwner && CanFound) AddButtonRow(Text("guild-convert-label", Group.Name), Text("guild-convert"), () => Send(GuildAction.Convert, ""));
@@ -436,7 +439,7 @@ public partial class GuildDialog : GuiDialog
     private void UpdateRows()
     {
         if (SingleComposer.GetDynamicText("joinblock") is { } block) block.SetNewText(state.JoinBlock);
-        if (tab == Tab.Claims && Draft != null) UpdateDraft();
+        if (tab == Tab.Claims) UpdateClaims();
         if (List is not { } list) return;
 
         IEnumerable<ListRow> rows = tab switch
@@ -590,6 +593,21 @@ public partial class GuildDialog : GuiDialog
 
     private void OnColor(int index) => send(new GuildRequest { Action = GuildAction.SetColor, GroupId = state.SelectedId, Value = index });
 
+    private bool OnOwnColor()
+    {
+        new GuildColorDialog(capi, Group!.Name, GuildColors.HexOf(Group.Color), hex => OnColor(GuildColors.FromHex(hex))).TryOpen();
+        return true;
+    }
+
+    /// <summary>The colour the guild has now.</summary>
+    private void DrawColor(Cairo.Context context, Cairo.ImageSurface surface, ElementBounds bounds)
+    {
+        double[] rgb = GuildColors.Rgba(Group!.Color);
+        GuiElement.RoundRectangle(context, bounds.drawX, bounds.drawY, bounds.InnerWidth, bounds.InnerHeight, 3);
+        context.SetSourceRGB(rgb[0], rgb[1], rgb[2]);
+        context.Fill();
+    }
+
     private void OnSearch(string text)
     {
         if (text == search) return;
@@ -602,7 +620,7 @@ public partial class GuildDialog : GuiDialog
     private void OnTab(int newTab)
     {
         tab = (Tab)newTab;
-        search = asking = "";
+        search = asking = openClaim = "";
         Compose();
     }
 

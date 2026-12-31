@@ -3,14 +3,16 @@ using ProtoBuf;
 
 namespace TrksGuilds.Claims;
 
-/// <summary>What a guild may do on a claim. Each step includes the ones before it.</summary>
-public enum ClaimAccess
+/// <summary>Somebody with rights on a claim.</summary>
+[ProtoContract]
+public class ClaimGrant
 {
-    None = 0,
-    /// <summary>Only walk through, for example through doors. The window does not offer it, but /land does.</summary>
-    Walk = 1,
-    Use = 2,
-    Build = 3
+    /// <summary>A ClaimReceiver as text.</summary>
+    [ProtoMember(1)] public string Receiver { get; set; } = "";
+
+    /// <summary>The name of the guild or the player.</summary>
+    [ProtoMember(2)] public string Name { get; set; } = "";
+    [ProtoMember(3)] public ClaimRights Rights { get; set; }
 }
 
 /// <summary>One line in the list of claims in the guild window.</summary>
@@ -27,27 +29,69 @@ public class ClaimInfo
     /// <summary>The number in /land list, only for the own claims.</summary>
     [ProtoMember(4)] public int Number { get; set; }
 
-    /// <summary>What the guild and its allies may do, by guild. Guilds without access are missing.</summary>
-    [ProtoMember(5)] public Dictionary<int, ClaimAccess> Access { get; set; } = new();
+    /// <summary>Who has rights there. Only for the own claims.</summary>
+    [ProtoMember(5)] public List<ClaimGrant> Grants { get; set; } = new();
+
+    /// <summary>What the player may do on a claim of somebody else.</summary>
+    [ProtoMember(6)] public ClaimRights OwnRights { get; set; }
+}
+
+/// <summary>From where to where a marked area goes. The corners often lie on uneven ground, so they rarely fit by themselves.</summary>
+public enum ClaimHeight
+{
+    /// <summary>Some blocks below the lower corner to some above the higher one. A claim that gets bigger keeps its height.</summary>
+    Automatic = 0,
+    AsMarked = 1,
+    WholeWorld = 2
 }
 
 /// <summary>The area the player is marking for a claim.</summary>
 [ProtoContract]
 public class ClaimDraft
 {
-    /// <summary>False if it changes a claim that exists.</summary>
+    /// <summary>False if the area is added to a claim that exists.</summary>
     [ProtoMember(1)] public bool IsNew { get; set; }
-    [ProtoMember(2)] public string Name { get; set; } = "";
-    [ProtoMember(3)] public bool HasCorner1 { get; set; }
-    [ProtoMember(4)] public bool HasCorner2 { get; set; }
 
-    /// <summary>All 0 until both corners are set.</summary>
-    [ProtoMember(5)] public int SizeX { get; set; }
-    [ProtoMember(6)] public int SizeY { get; set; }
-    [ProtoMember(7)] public int SizeZ { get; set; }
+    /// <summary>The name of that claim.</summary>
+    [ProtoMember(2)] public string Name { get; set; } = "";
+
+    /// <summary>The marked blocks as x, y and z. Empty until they are marked.</summary>
+    [ProtoMember(3, IsPacked = true)] public int[] Corner1 { get; set; } = [];
+    [ProtoMember(4, IsPacked = true)] public int[] Corner2 { get; set; } = [];
+
+    /// <summary>x, y and z of the first block and of the one behind the last. Empty until both corners are marked.</summary>
+    [ProtoMember(5, IsPacked = true)] public int[] Area { get; set; } = [];
+    [ProtoMember(6)] public ClaimHeight Height { get; set; }
 
     /// <summary>How many blocks the player may still claim.</summary>
-    [ProtoMember(8)] public long FreeVolume { get; set; }
+    [ProtoMember(7)] public long FreeVolume { get; set; }
+
+    /// <summary>Why the area cannot be saved like this, in the language of the player. Empty if it can.</summary>
+    [ProtoMember(8)] public string Problem { get; set; } = "";
+
+    /// <summary>Goes up each time the player gets the marker, so the window knows when to close.</summary>
+    [ProtoMember(9)] public int Round { get; set; }
+}
+
+/// <summary>Server to client, also while the window is closed: the area that is being marked. Without a draft there is none.</summary>
+[ProtoContract]
+public class ClaimMarkState
+{
+    [ProtoMember(1)] public ClaimDraft? Draft { get; set; }
+}
+
+[ProtoContract]
+public class ClaimRight
+{
+    [ProtoMember(1)] public string Key { get; set; } = "";
+    [ProtoMember(2)] public ClaimRights Rights { get; set; }
+}
+
+/// <summary>Server to client: what the player may do on claims of others. The game checks claims on both sides.</summary>
+[ProtoContract]
+public class ClaimRightsState
+{
+    [ProtoMember(1)] public List<ClaimRight> Claims { get; set; } = new();
 }
 
 /// <summary>Everything the tab for claims shows. A part of GuildState.</summary>
@@ -74,7 +118,7 @@ public class MapClaim
     /// <summary>Empty for the own claims.</summary>
     [ProtoMember(2)] public string Owner { get; set; } = "";
 
-    /// <summary>Index in GuildColors.</summary>
+    /// <summary>A number of GuildColors.</summary>
     [ProtoMember(3)] public int Color { get; set; }
 
     /// <summary>Four numbers for each area: west, north, east and south edge in blocks.</summary>

@@ -31,8 +31,6 @@ public class ClosedClaim
     [ProtoMember(5)] public int GuildId { get; set; }
     [ProtoMember(6)] public string GuildName { get; set; } = "";
 
-    /// <summary>What the guild was allowed to do.</summary>
-    [ProtoMember(7)] public ClaimAccess Access { get; set; }
     [ProtoMember(8)] public CloseReason Reason { get; set; }
 
     /// <summary>The leader of the guild. Empty if nobody has to be told.</summary>
@@ -42,6 +40,9 @@ public class ClosedClaim
 
     /// <summary>In UTC ticks.</summary>
     [ProtoMember(12)] public long Time { get; set; }
+
+    /// <summary>What the guild was allowed to do. Its ranks are still in ClaimPermissions.</summary>
+    [ProtoMember(13)] public ClaimRights Rights { get; set; }
 }
 
 [ProtoContract]
@@ -119,12 +120,12 @@ public class ClosedClaims
                     ClaimName = claim.Description ?? "",
                     GuildId = guild,
                     GuildName = group?.Name ?? memory.GuildNames.GetValueOrDefault(guild, "?"),
-                    Access = GuildClaims.AccessOf(claim, guild),
+                    Rights = claims.Permissions.Of(claim, ClaimReceiver.ForGuild(guild)),
                     Reason = group == null ? CloseReason.Disbanded : wasMember ? CloseReason.Left : CloseReason.AllianceEnded,
                     LeaderUid = group != null && group.OwnerUID != owner ? group.OwnerUID ?? "" : "",
                     Time = DateTime.UtcNow.Ticks
                 });
-                claim.PermittedPlayerGroupIds.Remove(guild);
+                ClaimPermissions.Close(claim, guild);
                 changed = true;
             }
         }
@@ -140,7 +141,10 @@ public class ClosedClaims
         var closed = memory.Closed.Find(other => other.Id == id && other.OwnerUid == player.PlayerUID);
         if (closed == null || groups.Find(closed.GuildId) is not { } guild) return (false, player.Translate("claim-reshare-gone"));
         if (on && !claims.MayClaim(player)) return (false, player.Translate("claim-notallowed"));
-        if (!claims.Share(player, closed.ClaimKey, guild.Uid, on ? closed.Access : ClaimAccess.None)) return (false, player.Translate("claim-gone"));
+        if (claims.FindOwn(player, closed.ClaimKey) is not { } claim) return (false, player.Translate("claim-gone"));
+        if (on) claims.Permissions.Reopen(claim, guild.Uid, closed.Rights);
+        else ClaimPermissions.Close(claim, guild.Uid);
+        claims.SendAll();
         return on
             ? (true, player.Translate("claim-reshared", Shown(player, closed.ClaimName), guild.Name) + " " + Link(player, id, on: false))
             : (true, player.Translate("claim-done-none", guild.Name));

@@ -42,6 +42,8 @@ public sealed class GuildModule : IDisposable
 
     // The same for the claims on their map.
     private readonly Dictionary<string, byte[]> maps = new();
+    private readonly Dictionary<string, byte[]> claimMarks = new();
+    private readonly Dictionary<string, byte[]> claimRights = new();
 
     // Players who see invented members in the health display for a moment, and until when.
     private readonly Dictionary<string, long> sampleUntilMs = new();
@@ -101,6 +103,7 @@ public sealed class GuildModule : IDisposable
         api.Event.PlayerDeath -= notices.OnDeath;
         api.Event.PlayerDisconnect -= OnDisconnect;
         api.Event.UnregisterGameTickListener(refreshListener);
+        claims.Dispose();
     }
 
     // ---- Chat ----
@@ -278,6 +281,8 @@ public sealed class GuildModule : IDisposable
         viewers.Remove(player.PlayerUID);
         overviews.Remove(player.PlayerUID);
         maps.Remove(player.PlayerUID);
+        claimMarks.Remove(player.PlayerUID);
+        claimRights.Remove(player.PlayerUID);
         claims.Forget(player);
         sampleUntilMs.Remove(player.PlayerUID);
     }
@@ -372,6 +377,8 @@ public sealed class GuildModule : IDisposable
             {
                 SendIfChanged(player, overviews, WithSamples(player, BuildOverview(player)));
                 SendIfChanged(player, maps, claims.MapFor(player));
+                SendIfChanged(player, claimMarks, claims.MarkFor(player));
+                SendIfChanged(player, claimRights, claims.RightsFor(player));
             }
             SendState(player);
         }
@@ -503,7 +510,7 @@ public sealed class GuildModule : IDisposable
         state.Homes = homes.For(player, selected).ToList();
         state.MaxHomes = homes.Max;
         state.AlliesUseHomes = data.AlliesUseHomes;
-        if (guilds.IsMember(selected, own)) state.Claims = claims.StateFor(player, selected);
+        if (guilds.IsMember(selected, own)) state.Claims = claims.StateFor(player);
         return state;
     }
 
@@ -590,6 +597,7 @@ public sealed class GuildModule : IDisposable
             default:
                 var (success, text) = Run(player, request, request.GroupId, (request.Name ?? "").Trim());
                 channel!.SendPacket(new GuildReply { Success = success, Text = text }, player);
+                if (!success && !viewers.ContainsKey(player.PlayerUID)) player.SendIngameError(TrksGuildsModSystem.LangDomain, text); // The marker works without the window.
                 Refresh();
                 return;
         }
@@ -597,6 +605,8 @@ public sealed class GuildModule : IDisposable
 
     private Answer Run(IServerPlayer player, GuildRequest request, int id, string name)
     {
+        if (id == 0 && request.Action == GuildAction.ClaimCorner) id = guilds.ActiveGuild(player); // The marker does not know the guild.
+        if (id == 0 && request.Action == GuildAction.ClaimCorner) return (false, player.Translate("guild-chat-none"));
         bool isGuild = store.IsGuild(id);
         switch (request.Action)
         {
@@ -641,7 +651,7 @@ public sealed class GuildModule : IDisposable
         GuildAction.DeleteHome => homes.Delete(player, id, name),
         GuildAction.GoHome => homes.Go(player, id, name, request.TargetId),
         GuildAction.SetHomesForAllies => homes.SetForAllies(player, id, request.On),
-        >= GuildAction.ShareClaim and <= GuildAction.ClaimSave => claims.Run(player, id, request, name),
+        >= GuildAction.ShareClaim and <= GuildAction.ShareClaimWithPlayer => claims.Run(player, id, request, name),
         _ => (false, player.Translate("guild-failed"))
     };
 

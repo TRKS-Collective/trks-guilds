@@ -21,7 +21,7 @@ public class GuildMembership
 [ProtoContract]
 public class GuildData
 {
-    /// <summary>Index in GuildColors plus one. 0 means that nobody chose a colour yet.</summary>
+    /// <summary>A number of GuildColors plus one. 0 means that nobody chose a colour yet.</summary>
     [ProtoMember(1)] public int Color { get; set; }
     [ProtoMember(2)] public HashSet<int> Allies { get; set; } = new();
 
