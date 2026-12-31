@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1
+
+- Fixed: the health display can be moved directly. Whenever the mouse pointer is free, for example with your inventory open, drag it with the left mouse button. Before, that only worked while the window "Adjust ..." was open.
+- Changed: when the mouse is on the health display, it gets a frame and a short hint how to move and adjust it.
+
 ## 0.2.0
 
 - Changed: TRKS Guilds now needs [TRKS Core](https://github.com/TRKS-Collective/trks-core), the shared base of all TRKS mods. Put its zip into the same `Mods` folder, on the server and, if you have TRKS Guilds there, in your own game too. Without it the game leaves TRKS Guilds out.
