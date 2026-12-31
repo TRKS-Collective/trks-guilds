@@ -8,7 +8,7 @@
 
 TRKS Guilds brings guilds to your Vintage Story server: your own ranks, guild homes, alliances and colours, in one window.
 
-> **Version:** This wiki describes 0.2.1. What is missing in older versions is marked on the pages. See [Updates and Test Mode](Updates-and-Test-Mode).
+> **Version:** This wiki describes **0.2.1**, the newest version. What is missing in older versions is marked on the pages. See [Updates and Test Mode](Updates-and-Test-Mode).
 
 | Page | What you find there |
 |---|---|
@@ -22,13 +22,13 @@ TRKS Guilds brings guilds to your Vintage Story server: your own ranks, guild ho
 | <img src="https://raw.githubusercontent.com/TRKS-Collective/trks-guilds/main/docs/icons/contact.svg" width="18" height="18" align="top" alt=""> [Questions and Answers](Questions-and-Answers) | When something does not work |
 | <img src="https://raw.githubusercontent.com/TRKS-Collective/trks-guilds/main/docs/icons/build.svg" width="18" height="18" align="top" alt=""> [Development](Development) | Build the mod |
 
-Download: [GitHub releases](https://github.com/TRKS-Collective/trks-guilds/releases)
+Download: [TRKS Guilds 0.2.1](https://github.com/TRKS-Collective/trks-guilds/releases/tag/v0.2.1) and [TRKS Core](https://github.com/TRKS-Collective/trks-core/releases), which it needs
 
 ## Deutsch
 
 TRKS Guilds bringt Gilden auf deinen Vintage-Story-Server: eigene Ränge, Gilden-Homes, Allianzen und Farben, in einem Fenster.
 
-> **Version:** Dieses Wiki beschreibt 0.2.1. Was in älteren Versionen fehlt, ist auf den Seiten markiert. Mehr dazu unter [Updates und Testmodus](Updates-und-Testmodus).
+> **Version:** Dieses Wiki beschreibt **0.2.1**, die neueste Version. Was in älteren Versionen fehlt, ist auf den Seiten markiert. Mehr dazu unter [Updates und Testmodus](Updates-und-Testmodus).
 
 | Seite | Was du dort findest |
 |---|---|
@@ -42,4 +42,4 @@ TRKS Guilds bringt Gilden auf deinen Vintage-Story-Server: eigene Ränge, Gilden
 | <img src="https://raw.githubusercontent.com/TRKS-Collective/trks-guilds/main/docs/icons/contact.svg" width="18" height="18" align="top" alt=""> [Fragen und Antworten](Fragen-und-Antworten) | Wenn etwas nicht klappt |
 | <img src="https://raw.githubusercontent.com/TRKS-Collective/trks-guilds/main/docs/icons/build.svg" width="18" height="18" align="top" alt=""> [Entwicklung](Entwicklung) | Die Mod bauen |
 
-Herunterladen: [GitHub-Releases](https://github.com/TRKS-Collective/trks-guilds/releases)
+Herunterladen: [TRKS Guilds 0.2.1](https://github.com/TRKS-Collective/trks-guilds/releases/tag/v0.2.1) und [TRKS Core](https://github.com/TRKS-Collective/trks-core/releases), das die Mod braucht
