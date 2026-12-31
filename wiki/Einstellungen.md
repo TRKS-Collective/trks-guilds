@@ -2,6 +2,8 @@
 
 Die Datei ist `ModConfig/trksguilds.json` im Datenordner. `/op-trks reload guilds` liest sie bei laufendem Server neu ein, für Spieler mit dem Recht `controlserver` und in der Server-Konsole. Nur eine neue Version der Mod braucht einen Neustart.
 
+Admins können sie auch im Spiel ändern, ohne die Datei anzufassen: `/op-trks guilds MaxHomes 1`. Das wird gespeichert und gilt sofort. Braucht eine Einstellung einen Neustart, sagt es die Antwort. `/op-trks guilds` zeigt alle Einstellungen mit ihren Werten, und nur mit dem Namen siehst du, was erlaubt ist.
+
 ```json
 {
   "ShowHealth": true,

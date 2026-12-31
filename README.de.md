@@ -144,10 +144,13 @@ Jeder Befehl hat auch einen langen Namen, der mit `/trks-guilds` beginnt: `/trks
 | `/op-trks guilds delhome {Gilde} {Home}` | Löscht ein Gilden-Home. |
 | `/op-trks guilds disband {Gilde}` | Löst eine Gilde auf, nachdem du es bestätigt hast. |
 | `/op-trks guilds clearwait {Spieler}` | Lässt einen Spieler sofort einer Gilde beitreten oder eine gründen. |
+| `/op-trks guilds {Einstellung} {Wert}` | Ändert eine Einstellung, zum Beispiel `MaxHomes 1`. |
 
 ## <img src="docs/icons/settings.svg" width="24" height="24" align="top" alt=""> Einstellungen
 
 Die Datei ist `ModConfig/trksguilds.json` im Datenordner. `/op-trks reload guilds` liest sie bei laufendem Server neu ein, für Spieler mit dem Recht `controlserver` und in der Server-Konsole. Nur eine neue Version der Mod braucht einen Neustart.
+
+Admins können sie auch im Spiel ändern, ohne die Datei anzufassen: `/op-trks guilds MaxHomes 1`. Das wird gespeichert und gilt sofort. Braucht eine Einstellung einen Neustart, sagt es die Antwort. `/op-trks guilds` zeigt alle Einstellungen mit ihren Werten, und nur mit dem Namen siehst du, was erlaubt ist.
 
 ```json
 {

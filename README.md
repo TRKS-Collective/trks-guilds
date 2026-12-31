@@ -144,10 +144,13 @@ Every command also has a long name that starts with `/trks-guilds`: `/trks-guild
 | `/op-trks guilds delhome {guild} {home}` | Deletes a guild home. |
 | `/op-trks guilds disband {guild}` | Disbands a guild, after you confirm it. |
 | `/op-trks guilds clearwait {player}` | Lets a player join or found a guild right away. |
+| `/op-trks guilds {setting} {value}` | Changes a setting, for example `MaxHomes 1`. |
 
 ## <img src="docs/icons/settings.svg" width="24" height="24" align="top" alt=""> Settings
 
 The file is `ModConfig/trksguilds.json` in the data folder. `/op-trks reload guilds` reads it again while the server runs, for players with the privilege `controlserver` and in the server console. Only a new version of the mod needs a restart.
+
+Admins can also change them in the game, without touching the file: `/op-trks guilds MaxHomes 1`. It is saved and counts right away. If a setting needs a restart, the answer says so. `/op-trks guilds` lists all settings with their values, and with only the name you see what a setting allows.
 
 ```json
 {

@@ -212,7 +212,7 @@
   "guild-admin-disband-confirm": "Das löscht {0} mit Rängen, Homes und Chat für alle {1} Mitglieder und lässt sich nicht zurücknehmen. Wenn du sicher bist, schreibe /op-trks guilds disband {0} confirm",
   "guild-admin-done-clearwait": "{0} muss nicht mehr warten.",
   "guild-admin-nowait": "{0} muss nicht warten.",
-  "help-op-guilds": "Für Admins: ändert jede Gilde, macht zum Beispiel aus einer Gruppe eine",
+  "help-op-guilds": "Für Admins: ändert jede Gilde und die Einstellungen, macht zum Beispiel aus einer Gruppe eine",
   "syntax-op-guilds": "list|convert|leader|rank|rename|delhome|disband|clearwait",
   "help-guild": "Öffnet das Fenster für deine Gilde oder bringt dich zu einem Gilden-Home",
   "syntax-guild": "open|home|create|convert|rank|leader|notices",

@@ -1,3 +1,4 @@
+using TrksCore.Api;
 namespace TrksGuilds.Guild;
 
 /// <summary>The rules for guilds. Part of the settings file.</summary>
@@ -7,17 +8,22 @@ public class GuildConfig
     public bool ShowHealth { get; set; } = true;
 
     /// <summary>How many homes a guild can have, at most 2. 0 switches them off.</summary>
+    [SettingRange(0, 2)]
     public int MaxHomes { get; set; } = 2;
 
     /// <summary>Seconds a player has to wait between two uses of a guild home. 0 disables the cooldown.</summary>
+    [SettingRange(0)]
     public int HomeCooldownSeconds { get; set; } = 0;
 
     /// <summary>How many guilds a player can be in at the same time, at least 1.</summary>
+    [SettingRange(1)]
     public int MaxGuildsPerPlayer { get; set; } = 1;
 
     /// <summary>Real hours until a player can join or found the next guild after leaving or disbanding one. 0 switches it off.</summary>
+    [SettingRange(0, 8760)]
     public double HoursBeforeNextGuild { get; set; } = 24;
 
     /// <summary>How many new guilds a player can join or found within seven days. 0 means no limit.</summary>
+    [SettingRange(0)]
     public int MaxNewGuildsPerWeek { get; set; } = 2;
 }
