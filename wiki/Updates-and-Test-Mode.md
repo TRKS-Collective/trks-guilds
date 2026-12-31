@@ -1,6 +1,6 @@
 ## Which version does this wiki describe?
 
-Version **0.2.0**. The newest public download is **0.1.0**. New in 0.2.0, so not in 0.1.0 yet:
+Version **0.2.0**, the [newest download](https://github.com/TRKS-Collective/trks-guilds/releases/tag/v0.2.0). New since 0.1.0:
 
 - The mod needs [TRKS Core](https://github.com/TRKS-Collective/trks-core), the shared base of all TRKS mods
 - Long names for all commands, for example `/trks-guilds home`
