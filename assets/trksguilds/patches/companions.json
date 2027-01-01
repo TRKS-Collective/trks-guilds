@@ -5,24 +5,24 @@
 
 	// ---- Wolf ----
 	{ file: "game:entities/animal/mammal/wolf-adult", op: "add", path: "/server/behaviors/-", value: {
-		code: "trkscompanion", kind: "wolf", meals: 8, hoursBetweenMeals: 6, foodHours: 96, waterHours: 48, portion: 25, maxYears: 13,
+		code: "trkscompanion", kind: "wolf", carry: 16, meals: 8, hoursBetweenMeals: 6, foodHours: 96, waterHours: 48, portion: 25, maxYears: 13,
 		damage: 6, damageTier: 2, attackAnimation: "Attack-High", sleepAnimation: "Sleep", eatAnimation: "Eat", prey: ["hare-*", "chicken-*"]
 	} },
 	{ file: "game:entities/animal/mammal/wolf-adult", op: "add", path: "/client/behaviors/-", value: { code: "trkscompanion", kind: "wolf" } },
 	{ file: "game:entities/animal/mammal/wolf-baby", op: "add", path: "/server/behaviors/-", value: {
-		code: "trkscompanion", kind: "wolf", young: true, meals: 4, hoursBetweenMeals: 3, foodHours: 48, waterHours: 36, portion: 35, maxYears: 13,
+		code: "trkscompanion", kind: "wolf", young: true, carry: 4, meals: 4, hoursBetweenMeals: 3, foodHours: 48, waterHours: 36, portion: 35, maxYears: 13,
 		sleepAnimation: "Sleep", eatAnimation: "Eat"
 	} },
 	{ file: "game:entities/animal/mammal/wolf-baby", op: "add", path: "/client/behaviors/-", value: { code: "trkscompanion", kind: "wolf", young: true } },
 
 	// ---- Raccoon, eats everything ----
 	{ file: "game:entities/animal/mammal/raccoon-adult", op: "add", path: "/server/behaviors/-", value: {
-		code: "trkscompanion", kind: "raccoon", meals: 6, hoursBetweenMeals: 4, foodHours: 48, waterHours: 48, portion: 30, maxYears: 16,
+		code: "trkscompanion", kind: "raccoon", carry: 4, meals: 6, hoursBetweenMeals: 4, foodHours: 48, waterHours: 48, portion: 30, maxYears: 16,
 		damage: 3, damageTier: 1, attackAnimation: "Attack", sleepAnimation: "Sleep", eatAnimation: "Eat", alsoEats: { foodTags: ["meat", "grain"] }
 	} },
 	{ file: "game:entities/animal/mammal/raccoon-adult", op: "add", path: "/client/behaviors/-", value: { code: "trkscompanion", kind: "raccoon", alsoEats: { foodTags: ["meat", "grain"] } } },
 	{ file: "game:entities/animal/mammal/raccoon-baby", op: "add", path: "/server/behaviors/-", value: {
-		code: "trkscompanion", kind: "raccoon", young: true, meals: 3, hoursBetweenMeals: 2, foodHours: 36, waterHours: 36, portion: 40, maxYears: 16,
+		code: "trkscompanion", kind: "raccoon", young: true, carry: 2, meals: 3, hoursBetweenMeals: 2, foodHours: 36, waterHours: 36, portion: 40, maxYears: 16,
 		sleepAnimation: "Sleep", eatAnimation: "Eat", alsoEats: { foodTags: ["meat", "grain"] }
 	} },
 	{ file: "game:entities/animal/mammal/raccoon-baby", op: "add", path: "/client/behaviors/-", value: { code: "trkscompanion", kind: "raccoon", young: true, alsoEats: { foodTags: ["meat", "grain"] } } }

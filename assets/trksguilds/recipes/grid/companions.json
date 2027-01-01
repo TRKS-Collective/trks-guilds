@@ -38,5 +38,29 @@
 		ingredients: { "F": { type: "item", code: "game:fruit-*", quantity: 2 }, "G": { type: "item", code: "game:grain-*" } },
 		width: 3, height: 1,
 		output: { type: "item", code: "trksguilds:petfood-mixed", quantity: 3 }
+	},
+	{
+		ingredientPattern: "MVG", shapeless: true,
+		ingredients: { "M": { type: "item", code: "game:bushmeat-raw" }, "V": { type: "item", code: "game:vegetable-*" }, "G": { type: "item", code: "game:grain-*" } },
+		width: 3, height: 1,
+		output: { type: "item", code: "trksguilds:petfood-hearty", quantity: 3 }
+	},
+	{
+		ingredientPattern: "MV,FG", shapeless: true,
+		ingredients: { "M": { type: "item", code: "game:bushmeat-raw" }, "V": { type: "item", code: "game:vegetable-*" }, "F": { type: "item", code: "game:fruit-*" }, "G": { type: "item", code: "game:grain-*" } },
+		width: 2, height: 2,
+		output: { type: "item", code: "trksguilds:petfood-complete", quantity: 4 }
+	},
+	{
+		ingredientPattern: "MVG", shapeless: true,
+		ingredients: { "M": { type: "item", code: "game:redmeat-raw" }, "V": { type: "item", code: "game:vegetable-*" }, "G": { type: "item", code: "game:grain-*" } },
+		width: 3, height: 1,
+		output: { type: "item", code: "trksguilds:petfood-hearty", quantity: 4 }
+	},
+	{
+		ingredientPattern: "MV,FG", shapeless: true,
+		ingredients: { "M": { type: "item", code: "game:redmeat-raw" }, "V": { type: "item", code: "game:vegetable-*" }, "F": { type: "item", code: "game:fruit-*" }, "G": { type: "item", code: "game:grain-*" } },
+		width: 2, height: 2,
+		output: { type: "item", code: "trksguilds:petfood-complete", quantity: 5 }
 	}
 ]

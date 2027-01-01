@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.5.0
+
+- New: companions can work. "Work" in the menu on number pad 4 opens a second wheel: search, gather, dig, hunt. They search for food, animals, danger, resin or ore and lead you there, and bring what they gather or dig up. A wolf carries 16 pieces, a raccoon 4.
+- New: companions also notice things on their own and tell you in the chat. In "Condition and name" you choose what yours looks for.
+- New: send a companion with the ping. Ping the same place twice and it goes there, fetches what lies there, or attacks the animal you pinged. This needs TRKS Essentials 0.8.0.
+- New: better pet food. Power food and complete food make your companion healthier, calmer, tougher and faster, as long as it gets them regularly.
+- New: companions also learn endurance, agility and sense. They get tired later, dodge attacks more often and notice things from farther away.
+- New: companions leave dung outside after eating. It is a weak fertilizer for your fields.
+- New: admins can switch off each part with `Companions.Work`, `Companions.FindAlone`, `Companions.FindOres`, `Companions.Dung` and `Companions.PingSends`.
+
 ## 0.4.0
 
 - New: tame wolves and raccoons, also their pups. Put food on the ground, then the animal gets calm. After that, feed it from your hand with the right mouse button until it trusts you. Pups need fewer meals.

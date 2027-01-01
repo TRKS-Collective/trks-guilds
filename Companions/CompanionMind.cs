@@ -73,7 +73,13 @@ public class CompanionMind
         if (!Data.IsTame) return LureGoal();
         if (Data.IsBadlyHurt) return null;
 
-        return FollowGoal() ?? BackToPostGoal() ?? DrinkGoal() ?? EatGoal() ?? SleepGoal() ?? StrollGoal();
+        // While it works, only the work counts. A find in its mouth comes first.
+        if (companion.Work.IsActive)
+        {
+            var work = companion.Work.NextGoal() ?? DeliverGoal();
+            if (work != null || companion.Work.IsActive) return work;
+        }
+        return DeliverGoal() ?? FollowGoal() ?? BackToPostGoal() ?? DrinkGoal() ?? EatGoal() ?? SleepGoal() ?? StrollGoal();
     }
 
     /// <summary>A wild animal comes for food that lies on the ground.</summary>
@@ -103,6 +109,13 @@ public class CompanionMind
             Fast = distance > 7,
             Failed = () => { if (animal.Pos.DistanceTo(owner.Pos) > 12 && owner.OnGround) companion.JumpTo(owner.Pos.XYZ); }
         };
+    }
+
+    /// <summary>Brings its owner what it has in its mouth.</summary>
+    public Goal? DeliverGoal()
+    {
+        if (Data.Carried == null || Owner is not { } owner || animal.Pos.DistanceTo(owner.Pos) > CompanionModule.HearingDistance) return null;
+        return new Goal(() => owner.Alive ? owner.Pos.XYZ : null, 2.5) { Fast = true, Done = () => Module.HandOver(companion) };
     }
 
     /// <summary>Guards and waiting animals return when something led them away, and animals sent home walk there.</summary>
@@ -299,7 +312,7 @@ public class CompanionMind
             return;
         }
         if (Target != null) TirePrey(Target);
-        else if (isStrongEnough) LookForPrey();
+        else if (isStrongEnough && !companion.Work.IsActive) LookForPrey();
     }
 
     public void HurtBy(Entity? other)
@@ -342,7 +355,7 @@ public class CompanionMind
         => other.GetBehavior<EntityBehaviorTaskAI>()?.TaskManager.ActiveTasksBySlot.Any(task => task is AiTaskBaseTargetable { AggressiveTargeting: true } hunt and not AiTaskFleeEntity && hunt.TargetEntity == victim) == true;
 
     /// <summary>The game sorts the creatures it spawns. Wolves, bears and drifters are "hostile".</summary>
-    private static bool IsHostileKind(Entity other) => other.Properties.Server?.SpawnConditions?.Runtime?.Group == "hostile";
+    public static bool IsHostileKind(Entity other) => other.Properties.Server?.SpawnConditions?.Runtime?.Group == "hostile";
 
     private bool IsOnGuardedClaim(Entity other) => Data.Order == CompanionOrder.Guard && companion.GuardedClaim?.PositionInside(other.Pos.AsBlockPos) == true;
 
@@ -351,11 +364,11 @@ public class CompanionMind
     {
         if (!Module.Config.HuntAlone || Data[Trait.Food] > 50 || Data.Order == CompanionOrder.Guard || !MayLookAfterItself || companion.Species.Prey.Length == 0 || !IsTimeFor("prey")) return;
         Wait("prey", 30);
-        var prey = world.GetNearestEntity(animal.Pos.XYZ, 16, 6, other => other is EntityAgent { Alive: true } && companion.Species.Hunts(other.Code)
-            && other.WatchedAttributes.GetInt("generation") == 0
-            && other.GetBehavior<CompanionBehavior>()?.Data.IsTame != true
-            && world.Claims.Get(other.Pos.AsBlockPos) is not { Length: > 0 });
-        if (prey == null) return;
+        if (companion.Senses.NearestPrey(16) is { } prey) HuntDown(prey);
+    }
+
+    public void HuntDown(Entity prey)
+    {
         Target = prey;
         isHunting = true;
         preyRestsUntilMs = 0;
@@ -365,7 +378,7 @@ public class CompanionMind
     /// <summary>Hares run faster than wolves. A hunt only succeeds because the prey gets tired and stops now and then.</summary>
     private void TirePrey(Entity prey)
     {
-        if (world.ElapsedMilliseconds < preyRestsUntilMs || prey.Pos.DistanceTo(animal.Pos) > 24 || random.NextDouble() > 0.3) return;
+        if (world.ElapsedMilliseconds < preyRestsUntilMs || prey.Pos.DistanceTo(animal.Pos) > 24 || random.NextDouble() > 0.3 + Data[Trait.Agility] * 0.003) return;
         preyRestsUntilMs = world.ElapsedMilliseconds + 3500;
         prey.GetBehavior<EntityBehaviorTaskAI>()?.TaskManager.StopTasks();
     }

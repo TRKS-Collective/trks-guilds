@@ -8,7 +8,7 @@
 
 TRKS Guilds brings guilds to your Vintage Story server: your own ranks, guild homes, alliances and colours, in one window. And companions: tamed wolves and raccoons that stay with you.
 
-> **Version:** This wiki describes **0.4.0**, the newest version. What is missing in older versions is marked on the pages. See [Updates and Test Mode](Updates-and-Test-Mode).
+> **Version:** This wiki describes **0.5.0**, the newest version. What is missing in older versions is marked on the pages. See [Updates and Test Mode](Updates-and-Test-Mode).
 
 | Page | What you find there |
 |---|---|
@@ -23,13 +23,13 @@ TRKS Guilds brings guilds to your Vintage Story server: your own ranks, guild ho
 | <img src="https://raw.githubusercontent.com/TRKS-Collective/trks-guilds/main/docs/icons/contact.svg" width="18" height="18" align="top" alt=""> [Questions and Answers](Questions-and-Answers) | When something does not work |
 | <img src="https://raw.githubusercontent.com/TRKS-Collective/trks-guilds/main/docs/icons/build.svg" width="18" height="18" align="top" alt=""> [Development](Development) | Build the mod |
 
-Download: [TRKS Guilds 0.4.0](https://github.com/TRKS-Collective/trks-guilds/releases/tag/v0.4.0) and [TRKS Core](https://github.com/TRKS-Collective/trks-core/releases), which it needs
+Download: [TRKS Guilds 0.5.0](https://github.com/TRKS-Collective/trks-guilds/releases/tag/v0.5.0) and [TRKS Core](https://github.com/TRKS-Collective/trks-core/releases), which it needs
 
 ## Deutsch
 
 TRKS Guilds bringt Gilden auf deinen Vintage-Story-Server: eigene Ränge, Gilden-Homes, Allianzen und Farben, in einem Fenster. Dazu Gefährten: gezähmte Wölfe und Waschbären, die bei dir bleiben.
 
-> **Version:** Dieses Wiki beschreibt **0.4.0**, die neueste Version. Was in älteren Versionen fehlt, ist auf den Seiten markiert. Mehr dazu unter [Updates und Testmodus](Updates-und-Testmodus).
+> **Version:** Dieses Wiki beschreibt **0.5.0**, die neueste Version. Was in älteren Versionen fehlt, ist auf den Seiten markiert. Mehr dazu unter [Updates und Testmodus](Updates-und-Testmodus).
 
 | Seite | Was du dort findest |
 |---|---|
@@ -44,4 +44,4 @@ TRKS Guilds bringt Gilden auf deinen Vintage-Story-Server: eigene Ränge, Gilden
 | <img src="https://raw.githubusercontent.com/TRKS-Collective/trks-guilds/main/docs/icons/contact.svg" width="18" height="18" align="top" alt=""> [Fragen und Antworten](Fragen-und-Antworten) | Wenn etwas nicht klappt |
 | <img src="https://raw.githubusercontent.com/TRKS-Collective/trks-guilds/main/docs/icons/build.svg" width="18" height="18" align="top" alt=""> [Entwicklung](Entwicklung) | Die Mod bauen |
 
-Herunterladen: [TRKS Guilds 0.4.0](https://github.com/TRKS-Collective/trks-guilds/releases/tag/v0.4.0) und [TRKS Core](https://github.com/TRKS-Collective/trks-core/releases), das die Mod braucht
+Herunterladen: [TRKS Guilds 0.5.0](https://github.com/TRKS-Collective/trks-guilds/releases/tag/v0.5.0) und [TRKS Core](https://github.com/TRKS-Collective/trks-core/releases), das die Mod braucht

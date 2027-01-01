@@ -14,7 +14,8 @@ public class CompanionCommands
 {
     public const string Command = "companion";
 
-    private static readonly string[] Orders = ["follow", "stay", "guard", "home", "come", "go", "pet"];
+    private static readonly string[] Orders = ["follow", "stay", "guard", "home", "come", "go", "pet", "search", "gather", "dig", "hunt", "stop"];
+    private static readonly string[] FindWords = ["anything", "food", "animals", "danger", "resin", "ore"];
     private static readonly string[] SharingWords = ["nobody", "guild", "everybody"];
 
     private readonly ICoreServerAPI api;
@@ -52,7 +53,9 @@ public class CompanionCommands
         var names = Own(player).Select(info => KeyValuePair.Create(info.Name, ""));
         return arguments switch
         {
+            ["search"] => names.Concat(FindWords.Select(word => KeyValuePair.Create(word, ""))),
             [_] when arguments[0] != "list" => names,
+            ["search", _] => FindWords.Select(word => KeyValuePair.Create(word, "")),
             ["share", _] => SharingWords.Select(word => KeyValuePair.Create(word, "")),
             ["release", _] => [KeyValuePair.Create("confirm", "")],
             _ => []
@@ -70,8 +73,12 @@ public class CompanionCommands
         string behind = found == null ? "" : rest[found.Name.Length..].Trim();
         if (Orders.Contains(word))
         {
-            if (rest != "" && found == null) return (false, player.Translate("companion-unknown", rest));
-            var request = new CompanionRequest { Action = Enum.Parse<CompanionAction>(word == "go" ? "GoTo" : word, ignoreCase: true), Id = found?.Id ?? "" };
+            // Behind "search" can stand what to look for, with or without a name before it.
+            int kind = word == "search" ? Array.IndexOf(FindWords, (found == null ? rest : behind).ToLowerInvariant()) : -1;
+            if (rest != "" && found == null && kind < 0) return (false, player.Translate("companion-unknown", rest));
+            if (word == "search" && behind != "" && kind < 0) return (false, player.Translate("companion-usage"));
+            string name = word switch { "go" => "GoTo", "stop" => "StopWork", _ => word };
+            var request = new CompanionRequest { Action = Enum.Parse<CompanionAction>(name, ignoreCase: true), Id = found?.Id ?? "", Value = Math.Max(0, kind) };
             if (word == "go")
             {
                 if (player.CurrentBlockSelection?.Position is not { } place) return (false, player.Translate("companion-go-where"));
@@ -108,6 +115,7 @@ public class CompanionCommands
         { HurtHours: > 0 } => "hurt",
         { Place: CompanionPlace.InTrap } => "trap",
         { Place: CompanionPlace.Away } => "away",
+        { Work: not WorkKind.None } => "work-" + info.Work.ToString().ToLowerInvariant(),
         _ => info.Order.ToString().ToLowerInvariant()
     };
 

@@ -16,6 +16,12 @@ public class Species
     /// <summary>Attribute of our own food: which animals like it.</summary>
     private const string PetFoodAttribute = "trksPetFood";
 
+    /// <summary>How good our own food is, from 0 to 100.</summary>
+    private const string QualityAttribute = "trksPetFoodQuality";
+
+    /// <summary>Raw meat or berries keep an animal alive, but do not make it stronger.</summary>
+    private const float PlainQuality = 35;
+
     /// <summary>The name in our texts, such as "wolf".</summary>
     public string Kind { get; }
 
@@ -48,6 +54,9 @@ public class Species
     public string SleepAnimation { get; }
     public string EatAnimation { get; }
 
+    /// <summary>How many pieces of one thing fit into its mouth. Goes by the size of the animal.</summary>
+    public int Carry { get; }
+
     /// <summary>What it hunts on its own, as in "hare-*".</summary>
     public string[] Prey { get; }
 
@@ -71,6 +80,7 @@ public class Species
         AttackAnimation = config["attackAnimation"].AsString("attack")!;
         SleepAnimation = config["sleepAnimation"].AsString("sleep")!;
         EatAnimation = config["eatAnimation"].AsString("eat")!;
+        Carry = Math.Max(1, config["carry"].AsInt(4));
         Prey = config["prey"].AsArray<string>([])!;
         diet = animal?["creatureDiet"].AsObject<CreatureDiet>() ?? new CreatureDiet();
         alsoEats = config["alsoEats"].AsObject<CreatureDiet>() ?? new CreatureDiet();
@@ -85,6 +95,11 @@ public class Species
 
     /// <summary>Our own food fills more than what it finds.</summary>
     public float PortionOf(ItemStack stack) => stack.Collectible.Attributes?[PetFoodAttribute].Exists == true ? Portion * 1.6f : Portion;
+
+    public float QualityOf(ItemStack stack) => stack.Collectible.Attributes?[QualityAttribute].AsFloat(PlainQuality) ?? PlainQuality;
+
+    /// <summary>Animals without prey and pups do not hunt.</summary>
+    public bool CanHunt => Damage > 0 && Prey.Length > 0;
 
     public bool Hunts(AssetLocation code) => Prey.Any(prey => WildcardUtil.Match(new AssetLocation(prey), code));
 }

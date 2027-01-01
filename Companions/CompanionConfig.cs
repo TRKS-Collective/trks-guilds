@@ -36,6 +36,21 @@ public class CompanionConfig
     /// <summary>Hungry companions sometimes hunt small wild animals on their own.</summary>
     public bool HuntAlone { get; set; } = true;
 
+    /// <summary>Companions can search, gather, dig and hunt on order.</summary>
+    public bool Work { get; set; } = true;
+
+    /// <summary>Companions sometimes notice something on their own and tell their owner.</summary>
+    public bool FindAlone { get; set; } = true;
+
+    /// <summary>Companions can also smell ore that lies a few blocks deep.</summary>
+    public bool FindOres { get; set; } = true;
+
+    /// <summary>Companions leave dung on the ground, a fertilizer.</summary>
+    public bool Dung { get; set; } = true;
+
+    /// <summary>Two pings at the same place send a companion there. Needs TRKS Essentials.</summary>
+    public bool PingSends { get; set; } = true;
+
     /// <summary>Companions that follow come along when their owner teleports, for example with /home.</summary>
     public bool TravelAlong { get; set; } = true;
 

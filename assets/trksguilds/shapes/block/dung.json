@@ -1,0 +1,309 @@
+{
+	"textureWidth": 16,
+	"textureHeight": 16,
+	"textures": {
+		"dung": "game:block/soil/fertcompost"
+	},
+	"elements": [
+		{
+			"name": "Lump1",
+			"from": [
+				5,
+				0,
+				5.5
+			],
+			"to": [
+				11,
+				1.2,
+				10.5
+			],
+			"rotationOrigin": [
+				8.0,
+				0,
+				8.0
+			],
+			"rotationY": 12,
+			"faces": {
+				"north": {
+					"texture": "#dung",
+					"uv": [
+						2,
+						2,
+						8,
+						3.2
+					]
+				},
+				"south": {
+					"texture": "#dung",
+					"uv": [
+						2,
+						2,
+						8,
+						3.2
+					]
+				},
+				"east": {
+					"texture": "#dung",
+					"uv": [
+						2,
+						2,
+						7.0,
+						3.2
+					]
+				},
+				"west": {
+					"texture": "#dung",
+					"uv": [
+						2,
+						2,
+						7.0,
+						3.2
+					]
+				},
+				"up": {
+					"texture": "#dung",
+					"uv": [
+						2,
+						2,
+						8,
+						7.0
+					]
+				},
+				"down": {
+					"texture": "#dung",
+					"uv": [
+						2,
+						2,
+						8,
+						7.0
+					]
+				}
+			}
+		},
+		{
+			"name": "Lump2",
+			"from": [
+				6,
+				1.2,
+				6.4
+			],
+			"to": [
+				10,
+				2.1,
+				9.8
+			],
+			"rotationOrigin": [
+				8.0,
+				0,
+				8.100000000000001
+			],
+			"rotationY": -20,
+			"faces": {
+				"north": {
+					"texture": "#dung",
+					"uv": [
+						2,
+						2,
+						6,
+						2.9
+					]
+				},
+				"south": {
+					"texture": "#dung",
+					"uv": [
+						2,
+						2,
+						6,
+						2.9
+					]
+				},
+				"east": {
+					"texture": "#dung",
+					"uv": [
+						2,
+						2,
+						5.4,
+						2.9
+					]
+				},
+				"west": {
+					"texture": "#dung",
+					"uv": [
+						2,
+						2,
+						5.4,
+						2.9
+					]
+				},
+				"up": {
+					"texture": "#dung",
+					"uv": [
+						2,
+						2,
+						6,
+						5.4
+					]
+				},
+				"down": {
+					"texture": "#dung",
+					"uv": [
+						2,
+						2,
+						6,
+						5.4
+					]
+				}
+			}
+		},
+		{
+			"name": "Lump3",
+			"from": [
+				7.1,
+				2.1,
+				7.2
+			],
+			"to": [
+				9,
+				2.8,
+				9
+			],
+			"rotationOrigin": [
+				8.05,
+				0,
+				8.1
+			],
+			"rotationY": 30,
+			"faces": {
+				"north": {
+					"texture": "#dung",
+					"uv": [
+						2,
+						2,
+						3.9,
+						2.7
+					]
+				},
+				"south": {
+					"texture": "#dung",
+					"uv": [
+						2,
+						2,
+						3.9,
+						2.7
+					]
+				},
+				"east": {
+					"texture": "#dung",
+					"uv": [
+						2,
+						2,
+						3.8,
+						2.7
+					]
+				},
+				"west": {
+					"texture": "#dung",
+					"uv": [
+						2,
+						2,
+						3.8,
+						2.7
+					]
+				},
+				"up": {
+					"texture": "#dung",
+					"uv": [
+						2,
+						2,
+						3.9,
+						3.8
+					]
+				},
+				"down": {
+					"texture": "#dung",
+					"uv": [
+						2,
+						2,
+						3.9,
+						3.8
+					]
+				}
+			}
+		},
+		{
+			"name": "Lump4",
+			"from": [
+				4.2,
+				0,
+				9.4
+			],
+			"to": [
+				6,
+				0.8,
+				11
+			],
+			"rotationOrigin": [
+				5.1,
+				0,
+				10.2
+			],
+			"rotationY": 40,
+			"faces": {
+				"north": {
+					"texture": "#dung",
+					"uv": [
+						2,
+						2,
+						3.8,
+						2.8
+					]
+				},
+				"south": {
+					"texture": "#dung",
+					"uv": [
+						2,
+						2,
+						3.8,
+						2.8
+					]
+				},
+				"east": {
+					"texture": "#dung",
+					"uv": [
+						2,
+						2,
+						3.6,
+						2.8
+					]
+				},
+				"west": {
+					"texture": "#dung",
+					"uv": [
+						2,
+						2,
+						3.6,
+						2.8
+					]
+				},
+				"up": {
+					"texture": "#dung",
+					"uv": [
+						2,
+						2,
+						3.8,
+						3.6
+					]
+				},
+				"down": {
+					"texture": "#dung",
+					"uv": [
+						2,
+						2,
+						3.8,
+						3.6
+					]
+				}
+			}
+		}
+	]
+}

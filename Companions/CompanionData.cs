@@ -1,4 +1,5 @@
 using System;
+using Vintagestory.API.Common;
 using Vintagestory.API.Common.Entities;
 using Vintagestory.API.Datastructures;
 using Vintagestory.API.MathTools;
@@ -34,7 +35,13 @@ public enum Trait
     Obedience,
     Social,
     Strength,
-    Instinct
+    Instinct,
+    /// <summary>How good its food was in the last days.</summary>
+    Nutrition,
+    Endurance,
+    Agility,
+    /// <summary>How far it notices things.</summary>
+    Sense
 }
 
 /// <summary>
@@ -92,6 +99,26 @@ public class CompanionData
 
     /// <summary>Until when the needs are already worked out.</summary>
     public double NeedsAt { get => Tree?.GetDouble("needsAt") ?? 0; set => Set(tree => tree.SetDouble("needsAt", value)); }
+
+    /// <summary>What it ate last, because variety does it good.</summary>
+    public string LastMeal { get => Tree?.GetString("lastMeal") ?? ""; set => Set(tree => tree.SetString("lastMeal", value)); }
+
+    /// <summary>How much it ate since it last left dung, in points of the food bar.</summary>
+    public float Digesting { get => Tree?.GetFloat("digesting") ?? 0; set => Entry().SetFloat("digesting", value); }
+
+    /// <summary>What it looks for when it is sent to search, and on its own.</summary>
+    public FindKind LooksFor { get => (FindKind)(Tree?.GetInt("looksFor") ?? 0); set => Set(tree => tree.SetInt("looksFor", (int)value)); }
+
+    /// <summary>What it has in its mouth for its owner, or null.</summary>
+    public ItemStack? Carried
+    {
+        get => Tree?.GetItemstack("carried") is { } stack && (stack.Collectible != null || stack.ResolveBlockOrItem(entity.World)) ? stack : null;
+        set => Set(tree =>
+        {
+            if (value == null) tree.RemoveAttribute("carried");
+            else tree.SetItemstack("carried", value);
+        });
+    }
 
     // ---- Places ----
 

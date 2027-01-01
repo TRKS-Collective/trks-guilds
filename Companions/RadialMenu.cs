@@ -12,27 +12,44 @@ namespace TrksGuilds.Companions;
 
 /// <summary>
 /// A wheel with the orders around the middle of the screen. A click on a part gives the order. The middle says for whom it is, a click
-/// there or the mouse wheel changes to the next companion or to all.
+/// there or the mouse wheel changes to the next companion or to all. "Work" opens a second wheel.
 /// </summary>
 public class RadialMenu : GuiDialog
 {
-    private const double OuterRadius = 190, InnerRadius = 78, Gap = 0.018, Size = 400;
+    private const double OuterRadius = 200, InnerRadius = 78, Gap = 0.018, Size = 420;
 
-    /// <summary>One part of the wheel. Without an action it opens the window.</summary>
-    private sealed record Part(string TextKey, CompanionAction? Action);
+    /// <summary>What a part does that is not an order.</summary>
+    private enum Opens { Nothing, Window, Work, Orders }
+
+    private sealed record Part(string TextKey, CompanionAction? Action, Opens Opens = Opens.Nothing);
 
     // Clockwise, the first one is at the top.
-    private static readonly Part[] Parts =
+    private static readonly Part[] OrderParts =
     [
         new("companion-menu-follow", CompanionAction.Follow),
         new("companion-menu-come", CompanionAction.Come),
         new("companion-menu-goto", CompanionAction.GoTo),
         new("companion-menu-guard", CompanionAction.Guard),
-        new("companion-menu-window", null),
+        new("companion-menu-work", null, Opens.Work),
+        new("companion-menu-window", null, Opens.Window),
         new("companion-menu-home", CompanionAction.Home),
         new("companion-menu-stay", CompanionAction.Stay),
         new("companion-menu-pet", CompanionAction.Pet)
     ];
+
+    private static readonly Part[] WorkParts =
+    [
+        new("companion-menu-search", CompanionAction.Search),
+        new("companion-menu-gather", CompanionAction.Gather),
+        new("companion-menu-dig", CompanionAction.Dig),
+        new("companion-menu-back", null, Opens.Orders),
+        new("companion-menu-stopwork", CompanionAction.StopWork),
+        new("companion-menu-hunt", CompanionAction.Hunt)
+    ];
+
+    private bool showsWork;
+
+    private Part[] Parts => showsWork ? WorkParts : OrderParts;
 
     private readonly Action<CompanionRequest> send;
     private readonly Action<string> openWindow;
@@ -59,6 +76,7 @@ public class RadialMenu : GuiDialog
         list = newList;
         place = lookedAt;
         hovered = -1;
+        showsWork = false;
         KeepSelection();
         Compose();
         TryOpen();
@@ -144,14 +162,24 @@ public class RadialMenu : GuiDialog
 
     private bool IsPossible(Part part)
     {
+        if (part.Opens == Opens.Work) return list.CanWork && (Selected == null || Selected is { HurtHours: 0, Place: CompanionPlace.Near, IsYoung: false });
         if (part.Action == null) return true;
         if (part.Action == CompanionAction.GoTo && place == null) return false;
         if (Selected is not { } info) return true;
-        return info is { HurtHours: 0, Place: CompanionPlace.Near } && (part.Action != CompanionAction.Follow || info.IsMine) && (part.Action != CompanionAction.Home || info.HasBed);
+        return info is { HurtHours: 0, Place: CompanionPlace.Near } && (part.Action != CompanionAction.Follow || info.IsMine) && (part.Action != CompanionAction.Home || info.HasBed)
+            && (part.Action != CompanionAction.Hunt || info.CanHunt) && (part.Action != CompanionAction.StopWork || info.Work != WorkKind.None);
     }
 
     private void Choose(Part part)
     {
+        if (part.Opens is Opens.Work or Opens.Orders)
+        {
+            showsWork = part.Opens == Opens.Work;
+            hovered = -2;
+            capi.Gui.PlaySound("menubutton_press");
+            Compose();
+            return;
+        }
         TryClose();
         if (part.Action is not { } action)
         {

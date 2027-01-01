@@ -184,7 +184,25 @@ A live trap makes it easier: put food in, wait, carry the animal home and tame i
 | Go home | Lives freely around its sleeping place. |
 | Pet | Makes it happy and builds trust. |
 
+**Work.** Click "Work" in the menu. A second wheel opens. Only grown companions work, and working makes them tired.
+
+| Work | What it does |
+|---|---|
+| Search | Searches the surroundings, leads you to what it found and waits there. In "Condition and name" you choose what for: anything, food, animals, danger, resin or ore. |
+| Gather | Brings you what lies around: dropped items, sticks, flint, mushrooms and ripe berries. |
+| Dig | Digs in soft ground and sometimes finds something: bones, flint, clay, seeds and more. The ground stays as it is. |
+| Hunt | Hunts small wild animals. The prey stays where it was caught. Only wolves hunt. |
+| Stop working | Goes back to its last order. |
+
+A companion carries one kind of thing at a time, in its mouth: a wolf up to 16 pieces, a raccoon up to 4. It takes nothing from claims where you may not. With more sense it notices things from farther away, 10 to 32 blocks. Now and then it also notices something on its own and tells you in the chat.
+
+**With [TRKS Essentials](https://github.com/TRKS-Collective/trks-essentials) from 0.8.0 on.** Ping the same place twice and your companion goes there. If something lies there, it fetches it. If you ping a wild animal, it attacks it.
+
 **What it needs.** Food, water and sleep. It eats and drinks from a bowl nearby and sleeps at its sleeping place, and you can also feed it by hand. Hungry companions sometimes hunt small animals on their own. What it does often, it learns: obedience, strength, attention and more. The more it trusts you, the longer it stays calm in temporally unstable places.
+
+**Good food.** What your companion eats shows in "Nutrition". From 50 % on it helps: up to a quarter more health, more endurance and stability, it dodges more often and trusts faster. Raw food alone is not enough for that. Without good food it sinks again within some days.
+
+**Dung.** After eating, companions leave dung outside. Pick it up and use it on farmland, it is a weak fertilizer. What nobody takes is gone after ten days.
 
 **With the mod [Hydrate or Diedrate](https://mods.vintagestory.at/hydrateordiedrate).** The bowl also takes its water: boiled, rain, distilled and well water. Animals do not drink salty, tainted or poisoned water.
 
@@ -200,12 +218,16 @@ A live trap makes it easier: put food in, wait, carry the animal home and tame i
 | Sleeping place | 12 dry grass, 6 planks | Click it with the right mouse button to give it to your companion. |
 | Pet food with meat | 1 raw meat, 2 grain | For wolves and raccoons. |
 | Pet food with fruit | 2 fruits, 2 grain | For raccoons. |
+| Power food | 1 raw meat, 1 vegetable, 1 grain | For wolves and raccoons, makes them stronger. |
+| Complete food | 1 raw meat, 1 vegetable, 1 fruit, 1 grain | For wolves and raccoons, the best there is. |
 | Live trap | 16 sticks, 12 planks, 2 ropes | Catches animals without hurting them, put food in as bait. To carry your companion, click it with the trap in your hand. You need an empty place for a backpack. |
 
 | Command | What it does |
 |---|---|
 | `/companion` | Lists your companions and how they are. |
 | `/companion follow`, `stay`, `guard`, `home`, `come`, `go`, `pet` | Gives an order. Add a name if you have two. |
+| `/companion search {name} {anything\|food\|animals\|danger\|resin\|ore}` | Searches. Name and kind can be left out. |
+| `/companion gather`, `dig`, `hunt`, `stop` | Starts a work or ends it. |
 | `/companion name {old} {new}` | Renames one. |
 | `/companion share {name} {nobody\|guild\|everybody}` | Chooses who else may give orders. |
 | `/companion release {name}` | Lets it go for good, after you confirm it. |
@@ -241,6 +263,11 @@ Admins can also change them in the game, without touching the file: `/op-trks gu
     "DieOfOldAge": false,
     "PlayersCanHurt": false,
     "HuntAlone": true,
+    "Work": true,
+    "FindAlone": true,
+    "FindOres": true,
+    "Dung": true,
+    "PingSends": true,
     "TravelAlong": true,
     "TravelDistance": 15
   }
@@ -271,6 +298,11 @@ Admins can also change them in the game, without touching the file: `/op-trks gu
 | `Companions.DieOfOldAge` | `false` | Companions die when they reach the highest age of their kind. |
 | `Companions.PlayersCanHurt` | `false` | Players can hurt companions. |
 | `Companions.HuntAlone` | `true` | Hungry companions sometimes hunt small wild animals on their own. |
+| `Companions.Work` | `true` | Companions can search, gather, dig and hunt on order. |
+| `Companions.FindAlone` | `true` | Companions sometimes notice something on their own and say so in the chat. |
+| `Companions.FindOres` | `true` | Companions also smell ore that lies a few blocks deep. |
+| `Companions.Dung` | `true` | Companions leave dung, a fertilizer. |
+| `Companions.PingSends` | `true` | Two pings at the same place send a companion there, needs TRKS Essentials. |
 | `Companions.TravelAlong` | `true` | Companions that follow come along when you teleport, for example with /home. |
 | `Companions.TravelDistance` | `15` | How near they have to be for that, in blocks. |
 

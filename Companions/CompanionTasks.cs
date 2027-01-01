@@ -26,6 +26,9 @@ public record Goal(System.Func<Vec3d?> Place, double Reach)
     /// <summary>Drops the goal, for example because the owner walks away.</summary>
     public System.Func<bool>? StopIf { get; init; }
 
+    /// <summary>As soon as it is there.</summary>
+    public Action? Arrived { get; init; }
+
     /// <summary>After it arrived and stayed there.</summary>
     public Action? Done { get; init; }
 
@@ -130,6 +133,7 @@ public class CompanionWalk : AiTaskBase
         isThere = true;
         pathTraverser.Stop();
         if (goal!.Animation != null) entity.AnimManager.StartAnimation(new AnimationMetaData { Code = goal.Animation, Animation = goal.Animation, Weight = 10, EaseInSpeed = 4, EaseOutSpeed = 4 }.Init());
+        goal.Arrived?.Invoke();
     }
 }
 

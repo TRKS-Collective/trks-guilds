@@ -25,13 +25,23 @@ public enum CompanionAction
     GoTo = 6,
     Pet = 7,
 
+    // Work. The order stays, the companion goes back to it afterwards.
+    /// <summary>Value is one of FindKind, 0 for what the owner chose in the window.</summary>
+    Search = 8,
+    Dig = 9,
+    Hunt = 10,
+    Gather = 11,
+    StopWork = 12,
+
     // Only for the owner.
     /// <summary>Text is the new name.</summary>
     Rename = 20,
     /// <summary>Value is one of CompanionSharing.</summary>
     Share = 21,
     /// <summary>Let it go for good.</summary>
-    Release = 22
+    Release = 22,
+    /// <summary>Value is one of FindKind.</summary>
+    LookFor = 23
 }
 
 [ProtoContract]
@@ -85,6 +95,10 @@ public class CompanionInfo
     /// <summary>In tenths of a year.</summary>
     [ProtoMember(14)] public int Age { get; set; }
 
+    [ProtoMember(15)] public WorkKind Work { get; set; }
+    [ProtoMember(16)] public FindKind LooksFor { get; set; }
+    [ProtoMember(17)] public bool CanHunt { get; set; }
+
     public int this[Trait trait] => (int)trait < Traits.Count ? Traits[(int)trait] : 0;
 }
 
@@ -95,6 +109,7 @@ public class CompanionList
     [ProtoMember(1)] public List<CompanionInfo> Companions { get; set; } = new();
     [ProtoMember(2)] public bool IsOn { get; set; }
     [ProtoMember(3)] public int MaxPerPlayer { get; set; }
+    [ProtoMember(4)] public bool CanWork { get; set; }
 }
 
 /// <summary>The answer to a click, already in the language of the player.</summary>

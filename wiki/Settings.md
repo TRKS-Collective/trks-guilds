@@ -29,6 +29,11 @@ Admins can also change them in the game, without touching the file: `/op-trks gu
     "DieOfOldAge": false,
     "PlayersCanHurt": false,
     "HuntAlone": true,
+    "Work": true,
+    "FindAlone": true,
+    "FindOres": true,
+    "Dung": true,
+    "PingSends": true,
     "TravelAlong": true,
     "TravelDistance": 15
   }
@@ -59,6 +64,11 @@ Admins can also change them in the game, without touching the file: `/op-trks gu
 | `Companions.DieOfOldAge` | `false` | Companions die when they reach the highest age of their kind. |
 | `Companions.PlayersCanHurt` | `false` | Players can hurt companions. |
 | `Companions.HuntAlone` | `true` | Hungry companions sometimes hunt small wild animals on their own. |
+| `Companions.Work` | `true` | Companions can search, gather, dig and hunt on order. |
+| `Companions.FindAlone` | `true` | Companions sometimes notice something on their own and say so in the chat. |
+| `Companions.FindOres` | `true` | Companions also smell ore that lies a few blocks deep. |
+| `Companions.Dung` | `true` | Companions leave dung, a fertilizer. |
+| `Companions.PingSends` | `true` | Two pings at the same place send a companion there, needs TRKS Essentials. |
 | `Companions.TravelAlong` | `true` | Companions that follow come along when you teleport, for example with /home. |
 | `Companions.TravelDistance` | `15` | How near they have to be for that, in blocks. |
 

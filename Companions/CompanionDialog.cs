@@ -12,11 +12,11 @@ namespace TrksGuilds.Companions;
 /// <summary>The window with everything about one companion: how it feels, what it learned, its name and who may give it orders.</summary>
 public class CompanionDialog : GuiDialog
 {
-    private const double Width = 460, Row = 25, Column = 150;
+    private const double Width = 700, Half = 335, Row = 25, Column = 140;
 
-    // What it needs now, and below what it learns over time.
-    private static readonly Trait[] Needs = [Trait.Food, Trait.Water, Trait.Energy, Trait.Stability];
-    private static readonly Trait[] Learned = [Trait.Trust, Trait.Obedience, Trait.Social, Trait.Strength, Trait.Instinct];
+    // What it needs now on the left, and what it learns over time on the right.
+    private static readonly Trait[] Needs = [Trait.Food, Trait.Water, Trait.Energy, Trait.Stability, Trait.Nutrition];
+    private static readonly Trait[] Learned = [Trait.Trust, Trait.Obedience, Trait.Social, Trait.Strength, Trait.Instinct, Trait.Endurance, Trait.Agility, Trait.Sense];
 
     private readonly Action<CompanionRequest> send;
     private CompanionList list = new();
@@ -116,38 +116,48 @@ public class CompanionDialog : GuiDialog
         composer.AddStaticText(Text("companion-window-about", kind, (info.Age / 10.0).ToString("0.#", CultureOf(Lang.CurrentLocale)), state), font, ElementBounds.Fixed(0, y, Width, 22));
         y += 30;
 
+        double top = y, left = 0;
         void Bars(string titleKey, IEnumerable<(string Key, int Value, bool IsHealth)> bars)
         {
-            composer.AddStaticText(Text(titleKey), CairoFont.WhiteSmallText().WithWeight(FontWeight.Bold), ElementBounds.Fixed(0, y, Width, 22));
+            composer.AddStaticText(Text(titleKey), CairoFont.WhiteSmallText().WithWeight(FontWeight.Bold), ElementBounds.Fixed(left, y, Half, 22));
             y += 24;
             foreach (var (key, value, isHealth) in bars)
             {
                 composer
-                    .AddStaticText(Text("companion-trait-" + key), font, ElementBounds.Fixed(0, y, Column - 8, 22))
-                    .AddStaticCustomDraw(ElementBounds.Fixed(Column, y + 4, Width - Column - 52, 13), (context, _, bounds) => DrawBar(context, bounds, value / 100.0, isHealth))
-                    .AddStaticText($"{value} %", CairoFont.WhiteSmallText().WithOrientation(EnumTextOrientation.Right), ElementBounds.Fixed(Width - 48, y, 48, 22))
-                    .AddHoverText(Text("companion-trait-" + key + "-hint"), CairoFont.WhiteDetailText(), 300, ElementBounds.Fixed(0, y, Width, Row - 1));
+                    .AddStaticText(Text("companion-trait-" + key), font, ElementBounds.Fixed(left, y, Column - 8, 22))
+                    .AddStaticCustomDraw(ElementBounds.Fixed(left + Column, y + 4, Half - Column - 52, 13), (context, _, bounds) => DrawBar(context, bounds, value / 100.0, isHealth))
+                    .AddStaticText($"{value} %", CairoFont.WhiteSmallText().WithOrientation(EnumTextOrientation.Right), ElementBounds.Fixed(left + Half - 48, y, 48, 22))
+                    .AddHoverText(Text("companion-trait-" + key + "-hint"), CairoFont.WhiteDetailText(), 300, ElementBounds.Fixed(left, y, Half, Row - 1));
                 y += Row;
             }
             y += 8;
         }
         IEnumerable<(string, int, bool)> Of(Trait[] traits, bool isHealth) => traits.Select(trait => (trait.ToString().ToLowerInvariant(), info[trait], isHealth));
         Bars("companion-window-needs", Of(Needs, true).Prepend(("health", info.Health, true)));
+        y = top;
+        left = Width - Half;
         Bars("companion-window-learned", Of(Learned, false));
 
-        // Name.
+        // What it looks for when it is sent to search.
+        var finds = Enum.GetValues<FindKind>();
         composer
-            .AddStaticText(Text("companion-window-name"), font, ElementBounds.Fixed(0, y + 5, Column - 8, 22))
-            .AddTextInput(ElementBounds.Fixed(Column, y, Width - Column - 128, 29), text => typedName = text, CairoFont.TextInput(), "name")
-            .AddSmallButton(Text("companion-window-rename"), OnRename, ElementBounds.Fixed(Width - 120, y, 120, 29));
-        y += 38;
+            .AddStaticText(Text("companion-window-lookfor"), font, ElementBounds.Fixed(0, y + 5, Column - 8, 22))
+            .AddDropDown(finds.Select(value => ((int)value).ToString()).ToArray(), finds.Select(value => Text("companion-lookfor-" + value.ToString().ToLowerInvariant())).ToArray(), (int)info.LooksFor, OnLookFor, ElementBounds.Fixed(Column, y, Half - Column, 29), "lookfor")
+            .AddHoverText(Text("companion-window-lookfor-hint"), CairoFont.WhiteDetailText(), 300, ElementBounds.Fixed(0, y, Column - 8, 29));
 
         // Who else may give orders.
         var sharing = Enum.GetValues<CompanionSharing>();
         composer
-            .AddStaticText(Text("companion-window-share"), font, ElementBounds.Fixed(0, y + 5, Column - 8, 22))
-            .AddDropDown(sharing.Select(value => ((int)value).ToString()).ToArray(), sharing.Select(value => Text("companion-share-" + value.ToString().ToLowerInvariant())).ToArray(), (int)info.Sharing, OnShare, ElementBounds.Fixed(Column, y, Width - Column, 29), "share")
-            .AddHoverText(Text("companion-window-share-hint", CompanionModule.TrustToShare), CairoFont.WhiteDetailText(), 300, ElementBounds.Fixed(0, y, Column - 8, 29));
+            .AddStaticText(Text("companion-window-share"), font, ElementBounds.Fixed(Width - Half, y + 5, Column - 8, 22))
+            .AddDropDown(sharing.Select(value => ((int)value).ToString()).ToArray(), sharing.Select(value => Text("companion-share-" + value.ToString().ToLowerInvariant())).ToArray(), (int)info.Sharing, OnShare, ElementBounds.Fixed(Width - Half + Column, y, Half - Column, 29), "share")
+            .AddHoverText(Text("companion-window-share-hint", CompanionModule.TrustToShare), CairoFont.WhiteDetailText(), 300, ElementBounds.Fixed(Width - Half, y, Column - 8, 29));
+        y += 38;
+
+        // Name.
+        composer
+            .AddStaticText(Text("companion-window-name"), font, ElementBounds.Fixed(0, y + 5, Column - 8, 22))
+            .AddTextInput(ElementBounds.Fixed(Column, y, Half - Column, 29), text => typedName = text, CairoFont.TextInput(), "name")
+            .AddSmallButton(Text("companion-window-rename"), OnRename, ElementBounds.Fixed(Width - Half, y, 140, 29));
         y += 40;
 
         composer
@@ -176,6 +186,8 @@ public class CompanionDialog : GuiDialog
         send(new CompanionRequest { Action = CompanionAction.Rename, Id = selected, Text = typedName });
         return true;
     }
+
+    private void OnLookFor(string value, bool isSelected) => send(new CompanionRequest { Action = CompanionAction.LookFor, Id = selected, Value = int.Parse(value) });
 
     private void OnShare(string value, bool isSelected) => send(new CompanionRequest { Action = CompanionAction.Share, Id = selected, Value = int.Parse(value) });
 

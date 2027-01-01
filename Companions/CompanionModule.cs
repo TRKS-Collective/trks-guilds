@@ -23,7 +23,10 @@ public sealed class CompanionModule : IDisposable
     public const int TrustToShare = 85;
 
     private const int RefreshMs = 1000, MaxNameLength = 24;
-    private const double HearingDistance = 60, SharedDistance = 30, LostDistance = 100, PetDistance = 5;
+    public const double HearingDistance = 60;
+
+    private const double SharedDistance = 30, LostDistance = 100, PetDistance = 5;
+    private const int MaxDung = 4;
     private const int FightMs = 10000, WarnAgainMs = 90000;
 
     private readonly ICoreServerAPI api;
@@ -39,6 +42,10 @@ public sealed class CompanionModule : IDisposable
     // What owners are fighting against, so followers help.
     private readonly Dictionary<string, (long EntityId, long UntilMs)> fights = new();
     private readonly Dictionary<string, long> nextWarningMs = new();
+
+    /// <summary>Where animals dug, and until when there is nothing to find again.</summary>
+    public Dictionary<BlockPos, double> DugAt { get; } = new();
+
     private IServerNetworkChannel? channel;
     private long refreshListener;
 
@@ -51,6 +58,8 @@ public sealed class CompanionModule : IDisposable
     }
 
     public CompanionConfig Config { get; }
+
+    private readonly PingOrders pings = new();
 
     public bool IsOn => Config.Enabled;
 
@@ -68,6 +77,7 @@ public sealed class CompanionModule : IDisposable
         api.Event.PlayerNowPlaying += TellMissed;
         api.Event.PlayerDisconnect += Forget;
         api.Event.RegisterEventBusListener(OnTeleport, filterByEventName: SafeTeleport.TeleportingEvent);
+        api.Event.RegisterEventBusListener(OnPing, filterByEventName: PingOrders.EventName);
         refreshListener = api.Event.RegisterGameTickListener(_ => Refresh(), RefreshMs);
     }
 
@@ -145,7 +155,7 @@ public sealed class CompanionModule : IDisposable
                 Refuse(player, "companion-full", data.Name);
                 return;
             }
-            data[Trait.Food] += companion.Species.PortionOf(slot.Itemstack!);
+            companion.Eat(slot.Itemstack!);
             if (player.PlayerUID == data.OwnerUid && Now - data.LastFed > 2) companion.Learn(Trait.Trust, 2);
             data.LastFed = Now;
             TakeOne(player, companion, slot);
@@ -217,6 +227,10 @@ public sealed class CompanionModule : IDisposable
         data[Trait.Social] = 30;
         data[Trait.Strength] = 10;
         data[Trait.Instinct] = 10;
+        data[Trait.Nutrition] = 40;
+        data[Trait.Endurance] = 10;
+        data[Trait.Agility] = species.IsYoung ? 20 : 10;
+        data[Trait.Sense] = 10;
         companion.Obey(CompanionOrder.Follow, null);
         Add(companion);
         Tell(data, "companion-notice-tamed", data.Name);
@@ -290,7 +304,27 @@ public sealed class CompanionModule : IDisposable
             place = target.AsBlockPos;
             place.dimension = player.Entity.Pos.Dimension;
         }
+        if (request.Action == CompanionAction.StopWork)
+        {
+            if (!companion.Work.IsActive) return Say(false, "companion-work-none");
+            companion.Work.Stop();
+            return Say(true, "companion-order-stopwork");
+        }
+        bool isWork = request.Action is CompanionAction.Search or CompanionAction.Dig or CompanionAction.Hunt or CompanionAction.Gather;
+        if (isWork && WhyNotWork(companion, request.Action) is { } reason) return Say(false, reason);
         if (!companion.Obeys()) return Say(false, "companion-disobeys");
+        if (isWork)
+        {
+            switch (request.Action)
+            {
+                case CompanionAction.Search: companion.Work.Search(Enum.IsDefined((FindKind)request.Value) && request.Value != 0 ? (FindKind)request.Value : data.LooksFor); break;
+                case CompanionAction.Dig: companion.Work.Dig(); break;
+                case CompanionAction.Hunt: companion.Work.Hunt(null); break;
+                default: companion.Work.Gather(); break;
+            }
+            Remember(companion, CompanionPlace.Near);
+            return Say(true, "companion-order-" + request.Action.ToString().ToLowerInvariant());
+        }
 
         // Only its owner is followed, everybody else can still call it.
         var order = request.Action switch
@@ -304,6 +338,106 @@ public sealed class CompanionModule : IDisposable
         companion.Obey(order, place);
         Remember(companion, CompanionPlace.Near);
         return Say(true, "companion-order-" + request.Action.ToString().ToLowerInvariant());
+    }
+
+    /// <summary>The key of the reason, or null if it can work.</summary>
+    private string? WhyNotWork(CompanionBehavior companion, CompanionAction action)
+    {
+        if (!Config.Work) return "companion-work-off";
+        if (companion.Species.IsYoung) return "companion-work-young";
+        if (companion.Data[Trait.Energy] < CompanionWork.EnergyNeeded) return "companion-work-tired";
+        return action == CompanionAction.Hunt && !companion.Species.CanHunt ? "companion-work-nohunter" : null;
+    }
+
+    // ---- Work ----
+
+    /// <summary>Something a companion wants to say about its work.</summary>
+    /// <param name="words">What follows the name in the text, in the language of the owner.</param>
+    public void Report(CompanionBehavior companion, string key, System.Func<string, object[]>? words = null)
+    {
+        if (companion.Owner is { ConnectionState: EnumClientState.Playing } owner) Show(owner, owner.Translate(key, [companion.Data.Name, .. words?.Invoke(owner.LanguageCode) ?? []]));
+    }
+
+    /// <summary>Says what it found and where, seen from the owner.</summary>
+    /// <param name="isQuiet">Only in the chat.</param>
+    public void ReportFind(CompanionBehavior companion, Find find, bool isQuiet, string key = "companion-find")
+    {
+        if (companion.Owner is not { ConnectionState: EnumClientState.Playing, Entity: { } person } owner) return;
+        double x = find.Place.X - person.Pos.X, z = find.Place.Z - person.Pos.Z;
+        string where = owner.Translate("companion-direction-" + DirectionOf(x, z));
+        string text = owner.Translate(key, companion.Data.Name, find.NameIn(owner.LanguageCode), (int)Math.Round(Math.Sqrt(x * x + z * z)), where);
+        if (isQuiet) owner.SendMessage(GlobalConstants.GeneralChatGroup, text, EnumChatType.Notification);
+        else Show(owner, text);
+    }
+
+    /// <summary>North is where z gets smaller.</summary>
+    public static string DirectionOf(double x, double z)
+    {
+        string[] names = ["n", "ne", "e", "se", "s", "sw", "w", "nw"];
+        return names[GameMath.Mod((int)Math.Round(Math.Atan2(x, -z) / (Math.PI / 4)), 8)];
+    }
+
+    /// <summary>Gives the owner what the companion has in its mouth, or lays it at their feet.</summary>
+    public void HandOver(CompanionBehavior companion)
+    {
+        if (companion.Data.Carried is not { } carried || companion.Owner is not { Entity: { } person } owner) return;
+        if (person.Pos.DistanceTo(companion.entity.Pos) > PetDistance) return;
+        companion.Data.Carried = null;
+        if (!owner.InventoryManager.TryGiveItemstack(carried, true) && carried.StackSize > 0) api.World.SpawnItemEntity(carried, person.Pos.XYZ.Add(0, 0.2, 0));
+        api.World.PlaySoundAt(new AssetLocation("sounds/player/collect"), companion.entity, null, true, 12);
+        companion.Learn(Trait.Trust, 0.3);
+    }
+
+    /// <summary>A small heap of dung. Only outside on soil, never too many, and only where the owner may build.</summary>
+    public bool PlaceDung(CompanionBehavior companion)
+    {
+        var place = companion.entity.Pos.AsBlockPos;
+        var blocks = api.World.BlockAccessor;
+        if (place.dimension != 0 || api.World.PlayerByUid(companion.Data.OwnerUid) is not { } owner || api.World.GetBlock(new AssetLocation("trksguilds:dung")) is not { } dung) return false;
+        if (blocks.GetBlock(place).Id != 0 || !CompanionWork.IsSoil(blocks.GetBlock(place.DownCopy())) || blocks.GetRainMapHeightAt(place) > place.Y) return false;
+        if (companion.BedPlace is { } bed && bed.DistanceTo(companion.entity.Pos.XYZ) < 2) return false;
+        if (api.World.Claims.TestAccess(owner, place, EnumBlockAccessFlags.BuildOrBreak) != EnumWorldAccessResponse.Granted) return false;
+
+        int others = 0;
+        blocks.WalkBlocks(place.AddCopy(-12, -4, -12), place.AddCopy(12, 4, 12), (block, _, _, _) => { if (block.Id == dung.Id) others++; });
+        if (others >= MaxDung) return false;
+        blocks.SetBlock(dung.Id, place);
+        return true;
+    }
+
+    // ---- Pings ----
+
+    /// <summary>TRKS Essentials sends this for every ping in the world. Two at the same place are an order.</summary>
+    private void OnPing(string eventName, ref EnumHandling handling, IAttribute data)
+    {
+        if (!IsOn || !Config.PingSends || data is not ITreeAttribute ping || api.World.PlayerByUid(ping.GetString("uid")) is not IServerPlayer { Entity: { Alive: true } person } player) return;
+        var place = new Vec3d(ping.GetDouble("x"), ping.GetDouble("y"), ping.GetDouble("z"));
+        if (!pings.IsSecond(player.PlayerUID, place, api.World.ElapsedMilliseconds)) return;
+        var all = Of(player.PlayerUID).Where(companion => companion.entity.Pos.Dimension == person.Pos.Dimension).OrderBy(companion => companion.entity.Pos.DistanceTo(person.Pos)).ToList();
+        if (all.Count == 0) return; // They only showed something to their friends.
+        var (success, text) = SendTo(player, all, place);
+        if (success) api.SendIngameDiscovery(player, "companion-ping", text);
+        else player.SendIngameError("companion-ping", text);
+    }
+
+    private Answer SendTo(IServerPlayer player, List<CompanionBehavior> all, Vec3d place)
+    {
+        // A wild creature: attack. Something that can be carried: fetch. Anything else: go there.
+        var victim = place.Y < BlockPos.DimensionBoundary ? api.World.GetNearestEntity(place, 2.5f, 2.5f, other => CompanionSenses.IsAnimal(other) && other.GetBehavior<CompanionBehavior>()?.Data.IsTame != true) : null;
+        var companion = all.Find(one => !one.Data.IsBadlyHurt && (victim == null || one.Species.Damage > 0)) ?? all[0];
+        Answer Say(bool success, string key) => (success, player.Translate(key, companion.Data.Name));
+        var thing = victim == null && !companion.Species.IsYoung && Config.Work ? companion.Senses.ToCarryAt(place, player) : null;
+        if (victim == null && thing == null) return Order(player, companion, new() { Action = CompanionAction.GoTo, X = place.X, Y = place.Y + 0.01, Z = place.Z });
+
+        if (companion.Data.IsBadlyHurt) return Say(false, "companion-hurt");
+        if (companion.entity.Pos.DistanceTo(player.Entity.Pos) > HearingDistance || companion.entity.Pos.DistanceTo(place) > HearingDistance) return Say(false, "companion-toofar");
+        if (companion.Data[Trait.Energy] < CompanionWork.EnergyNeeded) return Say(false, "companion-work-tired");
+        if (victim != null && companion.Species.Damage <= 0) return Say(false, "companion-work-young");
+        if (victim != null && !companion.Senses.MayHunt(victim)) return Say(false, "companion-ping-protected");
+        if (!companion.Obeys()) return Say(false, "companion-disobeys");
+        if (victim != null) companion.Work.Hunt(victim);
+        else companion.Work.Fetch(thing!);
+        return Say(true, victim != null ? "companion-ping-attack" : "companion-ping-fetch");
     }
 
     /// <summary>Name, sharing and letting go. These also work for animals far away, except for the name.</summary>
@@ -333,6 +467,14 @@ public sealed class CompanionModule : IDisposable
             companion.Data.Name = newName;
             Remember(companion, CompanionPlace.Near);
             return (true, player.Translate("companion-renamed", newName));
+        }
+
+        if (request.Action == CompanionAction.LookFor)
+        {
+            if (!Enum.IsDefined((FindKind)request.Value)) return (false, player.Translate("companion-none"));
+            companion.Data.LooksFor = (FindKind)request.Value;
+            Remember(companion, CompanionPlace.Near);
+            return (true, player.Translate("companion-lookfor-done", name, player.Translate("companion-lookfor-" + companion.Data.LooksFor.ToString().ToLowerInvariant())));
         }
 
         var sharing = (CompanionSharing)request.Value;
@@ -439,7 +581,7 @@ public sealed class CompanionModule : IDisposable
 
     public CompanionList ListFor(IServerPlayer player)
     {
-        var list = new CompanionList { IsOn = IsOn, MaxPerPlayer = Config.MaxPerPlayer };
+        var list = new CompanionList { IsOn = IsOn, MaxPerPlayer = Config.MaxPerPlayer, CanWork = Config.Work };
         foreach (var record in store.Of(player.PlayerUID).OrderBy(record => record.Info.Id))
         {
             record.Info.IsMine = true;
@@ -468,7 +610,10 @@ public sealed class CompanionModule : IDisposable
             Traits = Enum.GetValues<Trait>().Select(trait => (int)Math.Round(data[trait])).ToList(),
             OwnerName = data.OwnerName,
             HasBed = companion.BedPlace != null,
-            Age = (int)(companion.AgeInYears * 10)
+            Age = (int)(companion.AgeInYears * 10),
+            Work = companion.Work.Kind,
+            LooksFor = data.LooksFor,
+            CanHunt = companion.Species.CanHunt
         };
     }
 
@@ -476,6 +621,7 @@ public sealed class CompanionModule : IDisposable
     {
         lastSent.Remove(player.PlayerUID);
         fights.Remove(player.PlayerUID);
+        pings.Forget(player.PlayerUID);
     }
 
     // ---- Notices ----
@@ -518,6 +664,8 @@ public sealed class CompanionModule : IDisposable
             Sample("hurt", Config.RecoveryHours);
             Sample("recovered");
             Sample("behind");
+            string ore = Lang.GetMatchingL(player.LanguageCode, "game:block-ore-medium-nativecopper-granite");
+            Show(player, DebugCommand.Mark + player.Translate("companion-find", "Alva", ore, 12, player.Translate("companion-direction-ne")));
         }
         return (true, PlayerText.In(language, "debug-companion-notices-done"));
     }

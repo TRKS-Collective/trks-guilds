@@ -29,6 +29,11 @@ Admins können sie auch im Spiel ändern, ohne die Datei anzufassen: `/op-trks g
     "DieOfOldAge": false,
     "PlayersCanHurt": false,
     "HuntAlone": true,
+    "Work": true,
+    "FindAlone": true,
+    "FindOres": true,
+    "Dung": true,
+    "PingSends": true,
     "TravelAlong": true,
     "TravelDistance": 15
   }
@@ -59,6 +64,11 @@ Admins können sie auch im Spiel ändern, ohne die Datei anzufassen: `/op-trks g
 | `Companions.DieOfOldAge` | `false` | Gefährten sterben, wenn sie das höchste Alter ihrer Art erreichen. |
 | `Companions.PlayersCanHurt` | `false` | Spieler können Gefährten verletzen. |
 | `Companions.HuntAlone` | `true` | Hungrige Gefährten jagen manchmal selbst kleine Wildtiere. |
+| `Companions.Work` | `true` | Gefährten können auf Befehl suchen, sammeln, graben und jagen. |
+| `Companions.FindAlone` | `true` | Gefährten bemerken ab und zu von selbst etwas und sagen es im Chat. |
+| `Companions.FindOres` | `true` | Gefährten wittern auch Erz, das ein paar Blöcke tief liegt. |
+| `Companions.Dung` | `true` | Gefährten hinterlassen Dung, einen Dünger. |
+| `Companions.PingSends` | `true` | Zweimal dieselbe Stelle anpingen schickt einen Gefährten hin, braucht TRKS Essentials. |
 | `Companions.TravelAlong` | `true` | Gefährten, die folgen, kommen beim Teleportieren mit, zum Beispiel mit /home. |
 | `Companions.TravelDistance` | `15` | So nah müssen sie dafür sein, in Blöcken. |
 
