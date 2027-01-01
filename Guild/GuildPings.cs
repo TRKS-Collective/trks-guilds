@@ -11,6 +11,9 @@ namespace TrksGuilds.Guild;
 /// <summary>Client part: the pings on the map. The middle mouse button on the map sets one, all online members of the guild see it for some seconds.</summary>
 public sealed class GuildPings : IDisposable
 {
+    // The same name as in PingMark of TRKS Core 0.2.0. Written here again, because TRKS Guilds also runs with 0.1.0.
+    private const string MutedSetting = "trks-ping-muted";
+
     private const string LayerCode = "trksguilds-pings";
 
     // The map creates its layers by itself and hands nothing over. There is only one client at a time.
@@ -49,7 +52,8 @@ public sealed class GuildPings : IDisposable
         // Without a map nobody could see where it is.
         if (map?.mapAllowedClient() != true) return;
         pings.Add((new PingMark(api, ping.Name, GuildColors.HexOf(ping.Color), ping.Seconds), new Vec3d(ping.X, 0, ping.Z)));
-        api.Gui.PlaySound(PingMark.Sound, randomizePitch: false, PingMark.Volume);
+        // The player switches it off in the TRKS window, on the page of TRKS Essentials.
+        if (!api.Settings.Bool[MutedSetting]) api.Gui.PlaySound(PingMark.Sound, randomizePitch: false, PingMark.Volume);
     }
 
     private void RemoveOld()
