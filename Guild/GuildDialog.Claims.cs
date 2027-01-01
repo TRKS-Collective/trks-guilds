@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using TrksCore.Api;
+using TrksCore.Internal.Ui;
 using TrksGuilds.Claims;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
@@ -36,11 +37,11 @@ public partial class GuildDialog
     private static object ClaimLayout(GuildState state)
         => (state.Claims?.IsOn, state.Claims?.MayClaim, state.Claims?.Draft?.IsNew, state.Claims?.Draft?.Height, state.Claims == null ? "" : string.Join('|', state.Claims.List.SelectMany(claim => claim.Grants).Select(grant => grant.Receiver).Where(receiver => receiver.StartsWith(ClaimReceiver.PlayerKind)).Distinct()));
 
-    private void AddClaimsTab(GuiComposer composer, double y)
+    private void AddClaimsTab(UiPage page, double y)
     {
-        if (Draft != null) AddDraft(composer, y);
-        else if (OpenClaim is { } claim) AddClaimRights(composer, y, claim);
-        else AddListTab(composer, y);
+        if (Draft != null) AddDraft(page, y);
+        else if (OpenClaim is { } claim) AddClaimRights(page, y, claim);
+        else AddListTab(page, y);
     }
 
     private void UpdateClaims()
@@ -51,14 +52,13 @@ public partial class GuildDialog
 
     // ---- The list ----
 
-    private void AddClaimButtons(GuiComposer composer, double y)
+    private void AddClaimButtons(UiPage page, double y)
     {
-        composer
-            .AddSmallButton(Text("claim-rights"), OnOpenRights, Column(0, y), key: "claim-rights")
-            .AddSmallButton(Text("claim-extend"), () => SendForClaim(GuildAction.ClaimExtend), Column(1, y), key: "claim-extend")
-            .AddSmallButton(Text("claim-show"), () => SendForClaim(GuildAction.ShowClaim), Column(2, y), key: "claim-show")
-            .AddSmallButton(Text("claim-new"), () => Send(GuildAction.ClaimNew, ""), Column(0, y + 38), key: "claim-new")
-            .AddSmallButton(Text("claim-free"), OnFreeClaim, Column(2, y + 38), key: "claim-free");
+        ColumnButton(page, 0, y, Text("claim-rights"), OnOpenRights, "claim-rights");
+        ColumnButton(page, 1, y, Text("claim-extend"), () => SendForClaim(GuildAction.ClaimExtend), "claim-extend");
+        ColumnButton(page, 2, y, Text("claim-show"), () => SendForClaim(GuildAction.ShowClaim), "claim-show");
+        ColumnButton(page, 0, y + 40, Text("claim-new"), () => Send(GuildAction.ClaimNew, ""), "claim-new", UiButtonKind.Primary);
+        ColumnButton(page, 2, y + 40, Text("claim-free"), OnFreeClaim, "claim-free");
     }
 
     /// <summary>For own claims who has rights, for others what the player may do there.</summary>
@@ -89,65 +89,65 @@ public partial class GuildDialog
         enable("claim-show", SelectedClaim != null);
     }
 
-    private bool SendForClaim(GuildAction action) => SelectedClaim is not { } claim || Send(action, claim.Key);
-
-    private bool OnFreeClaim()
+    private void SendForClaim(GuildAction action)
     {
-        if (SelectedClaim is { } claim && IsSure("claim " + claim.Key, "claim-free-sure", ClaimLabel(claim))) Send(GuildAction.ClaimFree, claim.Key);
-        return true;
+        if (SelectedClaim is { } claim) Send(action, claim.Key);
     }
 
-    private bool OnOpenRights()
+    private void OnFreeClaim()
     {
-        if (SelectedClaim is not { Owner: "" } claim) return true;
+        if (SelectedClaim is { } claim && IsSure("claim " + claim.Key, "claim-free-sure", ClaimLabel(claim))) Send(GuildAction.ClaimFree, claim.Key);
+    }
+
+    private void OnOpenRights()
+    {
+        if (SelectedClaim is not { Owner: "" } claim) return;
         openClaim = claim.Key;
         claimName = claim.Name;
         claimPlayer = asking = "";
         claimReceiver = ClaimReceiver.ForGuild(state.SelectedId).ToString();
-        Compose();
-        return true;
+        Rebuild(toTop: true);
     }
 
     // ---- The rights on one claim ----
 
-    private void AddClaimRights(GuiComposer composer, double y, ClaimInfo claim)
+    private void AddClaimRights(UiPage page, double y, ClaimInfo claim)
     {
-        var font = CairoFont.WhiteSmallText();
         const double inputWidth = Width - ClaimLabelWidth - ButtonWidth - 14;
-        void Row(string label) => composer.AddStaticText(Text(label), font, ElementBounds.Fixed(0, y + 6, ClaimLabelWidth - 10, 24));
+        void Row(string label) => page.Text(0, y + 5, ClaimLabelWidth - 10, Text(label));
 
         Row("claim-label-name");
-        composer
-            .AddTextInput(ElementBounds.Fixed(ClaimLabelWidth, y, inputWidth, 30), text => claimName = text, CairoFont.WhiteSmallishText(), "claim")
-            .AddSmallButton(Text("guild-rename"), () => SendClaim(GuildAction.ClaimRename, openClaim, receiver: claimName), ElementBounds.Fixed(Width - ButtonWidth, y, ButtonWidth, 30));
+        page.Input(ClaimLabelWidth, y, inputWidth, claimName, onTyped: text => claimName = text, key: "claim", placeholder: Text("claim-name"));
+        page.Button(Width - ButtonWidth, y - 1, ButtonWidth, Text("guild-rename"), () => SendClaim(GuildAction.ClaimRename, openClaim, receiver: claimName));
         y += 38;
 
         Row("claim-label-who");
         var receivers = Receivers(claim);
         if (!receivers.Contains(claimReceiver)) claimReceiver = receivers[0];
-        composer.AddDropDown(receivers.ToArray(), receivers.Select(receiver => ReceiverName(receiver, claim)).ToArray(), receivers.IndexOf(claimReceiver), (receiver, _) => OnReceiver(receiver), ElementBounds.Fixed(ClaimLabelWidth, y, Width - ClaimLabelWidth, 30), "claim-receiver");
-        y += 40;
-
-        // Building for everybody is not possible, the game does not know that.
-        foreach (var right in RightsFor(claimReceiver))
-        {
-            composer
-                .AddSwitch(on => OnClaimRight(right, on), ElementBounds.Fixed(ClaimLabelWidth, y, 24, 24), ClaimRightKey(right), 24)
-                .AddStaticText(Text(ClaimRightKey(right)), font, ElementBounds.Fixed(ClaimLabelWidth + 36, y - 1, Width - ClaimLabelWidth - 36, 20))
-                .AddStaticText(Text(ClaimRightKey(right) + "-hint"), CairoFont.WhiteDetailText(), ElementBounds.Fixed(ClaimLabelWidth + 36, y + 17, Width - ClaimLabelWidth - 36, 18));
-            y += 39;
-        }
-        y += 4;
-
-        Row("claim-label-player");
-        composer
-            .AddTextInput(ElementBounds.Fixed(ClaimLabelWidth, y, inputWidth, 30), text => claimPlayer = text, CairoFont.WhiteSmallishText(), "claim-player")
-            .AddSmallButton(Text("claim-add-player"), () => SendClaim(GuildAction.ShareClaimWithPlayer, openClaim, (int)ClaimRights.Use, claimPlayer), ElementBounds.Fixed(Width - ButtonWidth, y, ButtonWidth, 30));
+        page.DropDown(ClaimLabelWidth, y, Width - ClaimLabelWidth, receivers.ToArray(), receivers.Select(receiver => ReceiverName(receiver, claim)).ToArray(), claimReceiver, OnReceiver, "claim-receiver");
         y += 38;
 
-        composer
-            .AddDynamicText("", CairoFont.WhiteDetailText(), ElementBounds.Fixed(0, y, Width - ButtonWidth - 14, 52), "claim-summary")
-            .AddSmallButton(Text("claim-back"), OnCloseRights, ElementBounds.Fixed(Width - ButtonWidth, y + 4, ButtonWidth, 30));
+        // Building for everybody is not possible, the game does not know that.
+        const double space = 14, row = 42, width = Width - ClaimLabelWidth - 2 * space;
+        int count = RightsFor(claimReceiver).Count();
+        page.Inset(ClaimLabelWidth, y, Width - ClaimLabelWidth, count * row);
+        foreach (var right in RightsFor(claimReceiver))
+        {
+            page.Text(ClaimLabelWidth + space, y + 3, width - UiSwitch.Width - space, Text(ClaimRightKey(right)), UiLook.Current.Name);
+            page.Muted(ClaimLabelWidth + space, y + 22, width - UiSwitch.Width - space, Text(ClaimRightKey(right) + "-hint"));
+            page.Switch(Width - space - UiSwitch.Width, y + (row - UiSwitch.Height) / 2, false, on => OnClaimRight(right, on), ClaimRightKey(right));
+            y += row;
+            if (--count > 0) page.Divider(ClaimLabelWidth + space, y, width);
+        }
+        y += 8;
+
+        Row("claim-label-player");
+        page.Input(ClaimLabelWidth, y, inputWidth, claimPlayer, onTyped: text => claimPlayer = text, key: "claim-player", placeholder: Text("claim-player-name"));
+        page.Button(Width - ButtonWidth, y - 1, ButtonWidth, Text("claim-add-player"), () => SendClaim(GuildAction.ShareClaimWithPlayer, openClaim, (int)ClaimRights.Use, claimPlayer));
+        y += 36;
+
+        page.ChangingText(0, y, Width - ButtonWidth - 14, 38, "", UiLook.Current.Muted, "claim-summary");
+        page.Button(Width - ButtonWidth, y, ButtonWidth, Text("claim-back"), OnCloseRights);
     }
 
     private static string ClaimRightKey(ClaimRights right) => "claim-right-" + right.ToString().ToLowerInvariant();
@@ -194,20 +194,20 @@ public partial class GuildDialog
         var rights = RightsOf(claim, claimReceiver);
         foreach (var right in RightsFor(claimReceiver))
         {
-            var toggle = SingleComposer.GetSwitch(ClaimRightKey(right));
-            toggle.SetValue(rights.HasFlag(right));
+            var toggle = Page!.Get<UiSwitch>(ClaimRightKey(right))!;
+            toggle.IsOn = rights.HasFlag(right);
             toggle.Enabled = state.Claims!.MayClaim;
         }
         string summary = claim.Grants.Count == 0 ? Text("claim-only-you")
             : string.Join("; ", claim.Grants.Select(grant => Text("claim-summary-entry", ReceiverName(grant.Receiver, claim), RightNames(grant.Rights))));
-        SingleComposer.GetDynamicText("claim-summary").SetNewText(Text("claim-summary", summary));
+        Page!.Get<GuiElementDynamicText>("claim-summary")!.SetNewText(Text("claim-summary", summary));
     }
 
     private void OnReceiver(string receiver)
     {
         bool hadBuild = claimReceiver != ClaimReceiver.EveryoneKind;
         claimReceiver = receiver;
-        if (hadBuild != (receiver != ClaimReceiver.EveryoneKind)) Compose();
+        if (hadBuild != (receiver != ClaimReceiver.EveryoneKind)) Rebuild(toTop: true);
         else UpdateRows();
     }
 
@@ -220,48 +220,42 @@ public partial class GuildDialog
         SendClaim(GuildAction.ShareClaim, claim.Key, (int)rights, claimReceiver);
     }
 
-    private bool OnCloseRights()
+    private void OnCloseRights()
     {
         string key = openClaim;
         openClaim = "";
-        Compose();
+        Rebuild(toTop: true);
         Reselect(key);
-        return true;
     }
 
     // ---- Finishing an area. The corners were marked in the world, see ClaimMarking. ----
 
-    private void AddDraft(GuiComposer composer, double y)
+    private void AddDraft(UiPage page, double y)
     {
-        var font = CairoFont.WhiteSmallText();
-        const double gap = 8, half = (Width - ClaimLabelWidth - gap) / 2;
-        void Row(string label) => composer.AddStaticText(Text(label), font, ElementBounds.Fixed(0, y + 6, ClaimLabelWidth - 10, 24));
-        ElementBounds Part(int column) => ElementBounds.Fixed(ClaimLabelWidth + column * (half + gap), y, half, 30);
-        ElementBounds Whole() => ElementBounds.Fixed(ClaimLabelWidth, y, Width - ClaimLabelWidth, 30);
+        const double gap = 8, half = (Width - ClaimLabelWidth - gap) / 2, whole = Width - ClaimLabelWidth;
+        void Row(string label) => page.Text(0, y + 5, ClaimLabelWidth - 10, Text(label));
 
-        composer.AddStaticText(Draft!.IsNew ? Text("claim-help") : Text("claim-help-extend", Draft.Name == "" ? Text("claim-unnamed") : Draft.Name), font, ElementBounds.Fixed(0, y, Width, 44));
-        y += 52;
+        y += page.Text(0, y, Width, Draft!.IsNew ? Text("claim-help") : Text("claim-help-extend", Draft.Name == "" ? Text("claim-unnamed") : Draft.Name)) + 10;
 
         Row("claim-label-area");
-        composer
-            .AddSmallButton(Text("claim-mark"), () => SendClaim(GuildAction.ClaimMark), Part(0))
-            .AddSmallButton(Text("claim-around"), () => SendClaim(GuildAction.ClaimAround), Part(1));
+        page.Button(ClaimLabelWidth, y, half, Text("claim-mark"), () => SendClaim(GuildAction.ClaimMark));
+        page.Button(ClaimLabelWidth + half + gap, y, half, Text("claim-around"), () => SendClaim(GuildAction.ClaimAround));
         y += 40;
 
         Row("claim-label-height");
         var heights = Enum.GetValues<ClaimHeight>();
-        composer.AddDropDown(heights.Select(height => ((int)height).ToString()).ToArray(),
+        page.DropDown(ClaimLabelWidth, y, whole, heights.Select(height => ((int)height).ToString()).ToArray(),
             heights.Select(height => Text(height == ClaimHeight.Automatic && !Draft.IsNew ? "claim-height-same" : "claim-height-" + height.ToString().ToLowerInvariant())).ToArray(),
-            Array.IndexOf(heights, Draft.Height), (value, _) => SendClaim(GuildAction.ClaimHeight, value: int.Parse(value)), Whole(), "claim-height");
+            ((int)Draft.Height).ToString(), value => SendClaim(GuildAction.ClaimHeight, value: int.Parse(value)), "claim-height");
         y += 40;
 
         Row("claim-label-side");
-        composer.AddDropDown(Sides, Sides.Select(side => Text($"claim-side-{side}")).ToArray(), Array.IndexOf(Sides, growSide), (side, _) => growSide = side, Part(0), "side");
+        page.DropDown(ClaimLabelWidth, y, half, Sides, Sides.Select(side => Text($"claim-side-{side}")).ToArray(), growSide, side => growSide = side, "side");
         const double small = (half - 3 * 4) / 4;
         double x = ClaimLabelWidth + half + gap;
         foreach (int step in new[] { -5, -1, 1, 5 })
         {
-            composer.AddSmallButton(step > 0 ? $"+{step}" : $"−{-step}", () => SendClaim(GuildAction.ClaimGrow, growSide, step), ElementBounds.Fixed(x, y, small, 30));
+            page.Button(x, y - 1, small, step > 0 ? $"+{step}" : $"−{-step}", () => SendClaim(GuildAction.ClaimGrow, growSide, step));
             x += small + 4;
         }
         y += 40;
@@ -269,21 +263,19 @@ public partial class GuildDialog
         if (Draft.IsNew)
         {
             Row("claim-label-name");
-            composer.AddTextInput(Whole(), text => claimName = text, CairoFont.WhiteSmallishText(), "claim");
+            page.Input(ClaimLabelWidth, y, whole, claimName, onTyped: text => claimName = text, key: "claim", placeholder: Text("claim-name"));
             y += 40;
             Row("claim-label-share");
-            composer.AddDropDown(NewClaimChoices.Select(choice => ((int)choice).ToString()).ToArray(), [Text("claim-only-you"), Text("claim-share-use"), Text("claim-share-build")],
-                Array.IndexOf(NewClaimChoices, newClaimRights), (value, _) => newClaimRights = (ClaimRights)int.Parse(value), Whole(), "claim-share");
+            page.DropDown(ClaimLabelWidth, y, whole, NewClaimChoices.Select(choice => ((int)choice).ToString()).ToArray(), [Text("claim-only-you"), Text("claim-share-use"), Text("claim-share-build")],
+                ((int)newClaimRights).ToString(), value => newClaimRights = (ClaimRights)int.Parse(value), "claim-share");
             y += 40;
         }
 
-        composer
-            .AddDynamicText("", font, ElementBounds.Fixed(0, y + 6, Width, 44), "draft-size")
-            .AddDynamicText("", font.Clone().WithColor(GuiStyle.ErrorTextColor), ElementBounds.Fixed(0, y + 52, Width, 44), "draft-problem");
-        y += 104;
-        composer
-            .AddSmallButton(Text("guild-cancel"), () => Send(GuildAction.ClaimCancel, ""), Column(0, y))
-            .AddSmallButton(Text(Draft.IsNew ? "claim-save" : "claim-save-extend"), () => SendClaim(GuildAction.ClaimSave, claimName, (int)newClaimRights), Column(2, y), key: "claim-save");
+        page.ChangingText(0, y + 2, Width, 42, "", key: "draft-size");
+        page.ChangingText(0, y + 46, Width, 42, "", UiLook.Current.Text.WithColor(GuiStyle.ErrorTextColor), "draft-problem");
+        y += 92;
+        ColumnButton(page, 0, y, Text("guild-cancel"), () => Send(GuildAction.ClaimCancel, ""));
+        ColumnButton(page, 2, y, Text(Draft.IsNew ? "claim-save" : "claim-save-extend"), () => SendClaim(GuildAction.ClaimSave, claimName, (int)newClaimRights), "claim-save", UiButtonKind.Primary);
     }
 
     private void UpdateDraft()
@@ -292,14 +284,13 @@ public partial class GuildDialog
         string size = Text("claim-nocorners");
         if (draft.Area is [var x1, var y1, var z1, var x2, var y2, var z2])
             size = Text("claim-size", x2 - x1, z2 - z1, y2 - y1, ClaimRules.Grouped((long)(x2 - x1) * (y2 - y1) * (z2 - z1)));
-        SingleComposer.GetDynamicText("draft-size").SetNewText($"{size}\n{Text("claim-freevolume", ClaimRules.Grouped(draft.FreeVolume))}");
-        SingleComposer.GetDynamicText("draft-problem").SetNewText(draft.Problem);
-        SingleComposer.GetButton("claim-save").Enabled = draft.Area.Length > 0 && draft.Problem == "";
+        Page!.Get<GuiElementDynamicText>("draft-size")!.SetNewText($"{size}\n{Text("claim-freevolume", ClaimRules.Grouped(draft.FreeVolume))}");
+        Page!.Get<GuiElementDynamicText>("draft-problem")!.SetNewText(draft.Problem);
+        Page!.Get<UiButton>("claim-save")!.Enabled = draft.Area.Length > 0 && draft.Problem == "";
     }
 
-    private bool SendClaim(GuildAction action, string name = "", int value = 0, string receiver = "")
+    private void SendClaim(GuildAction action, string name = "", int value = 0, string receiver = "")
     {
         send(new GuildRequest { Action = action, GroupId = state.SelectedId, Name = name, Value = value, Receiver = receiver });
-        return true;
     }
 }

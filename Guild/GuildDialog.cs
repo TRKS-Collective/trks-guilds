@@ -2,17 +2,19 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using TrksCore.Api;
+using TrksCore.Internal.Ui;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 
 namespace TrksGuilds.Guild;
 
 /// <summary>The guild window. It only shows what the server sends and sends back what the player clicks.</summary>
-public partial class GuildDialog : GuiDialog
+public partial class GuildDialog : UiWindow
 {
-    private const double Width = 700;
+    private const double Width = 760;
     private const double ListHeight = RowList.RowHeight * 9;
-    private const double BodyHeight = 38 + ListHeight + 10 + 30 + 8 + 30 + 14;
+    private const double BodyHeight = 38 + ListHeight + 10 + 32 + 8 + 32 + 12;
+    private const double GroupHeight = 42, TabsHeight = 40, AboutHeight = 26, StatusHeight = 52;
     private const double ButtonWidth = 156;
     private const double Third = (Width - 16) / 3;
 
@@ -51,9 +53,13 @@ public partial class GuildDialog : GuiDialog
         this.adjustHud = adjustHud;
     }
 
-    public override string ToggleKeyCombinationCode => null!; // GuildClient handles the key, because the server has to answer first.
+    // GuildClient handles the key, because the server has to answer first.
 
-    public override bool PrefersUngrabbedMouse => true;
+    protected override string WindowId => "trksguilds";
+
+    protected override string Title => Text("guild-title");
+
+    protected override (double Width, double Height) ContentSize => (Width, GroupHeight + TabsHeight + AboutHeight + BodyHeight + StatusHeight);
 
     private GuildGroup? Group => state.Groups.Find(group => group.Id == state.SelectedId);
 
@@ -67,7 +73,7 @@ public partial class GuildDialog : GuiDialog
 
     private bool CanFound => state.JoinBlock == "";
 
-    private RowList? List => SingleComposer.GetElement("list") as RowList;
+    private RowList? List => Page?.Get<RowList>("list");
 
     private GuildMember? SelectedMember => tab == Tab.Members ? state.Members.Find(member => member.Name.Equals(List?.Selected?.Value)) : null;
 
@@ -92,7 +98,6 @@ public partial class GuildDialog : GuiDialog
             search = newName = createName = allyName = homeName = rankName = asking = "";
             openClaim = claimPlayer = "";
             if (Draft == null) claimName = "";
-            Compose();
             TryOpen();
             return;
         }
@@ -116,10 +121,10 @@ public partial class GuildDialog : GuiDialog
         }
         if (!VisibleTabs().Contains(tab)) tab = VisibleTabs()[0];
 
-        string status = SingleComposer.GetDynamicText("status").GetText();
-        var color = SingleComposer.GetDynamicText("status").Font.Color;
+        var line = Page!.Get<GuiElementDynamicText>("status")!;
+        var (status, color) = (line.GetText(), line.Font.Color);
         object? selected = List?.Selected?.Value;
-        Compose();
+        Rebuild(toTop: true);
         if (selected != null) Reselect(selected);
         ShowStatus(status, color);
     }
@@ -163,74 +168,44 @@ public partial class GuildDialog : GuiDialog
 
     // ---- Building the window ----
 
-    private void Compose()
+    protected override void Build(UiPage page)
     {
-        var background = ElementBounds.Fill.WithFixedPadding(GuiStyle.ElementToDialogPadding);
-        background.BothSizing = ElementSizing.FitToChildren;
-        var window = ElementStdBounds.AutosizedMainDialog.WithAlignment(EnumDialogArea.CenterMiddle);
-
-        SingleComposer?.Dispose();
-        var composer = capi.Gui.CreateCompo("trksguilds", window)
-            .AddShadedDialogBG(background)
-            .AddDialogTitleBar(Text("guild-title"), () => TryClose())
-            .BeginChildElements(background);
-
-        double y = GuiStyle.TitleBarHeight + 8;
+        double y = 0;
         if (state.Groups.Count > 0)
         {
             string[] ids = state.Groups.Select(group => group.Id.ToString()).ToArray();
             string[] names = state.Groups.Select(group => group.IsGuild ? group.Name : Text("guild-only-group", group.Name)).ToArray();
-            composer.AddDropDown(ids, names, Array.IndexOf(ids, state.SelectedId.ToString()), (id, _) => OnGroup(id), ElementBounds.Fixed(0, y, Width, 30), "group");
-            y += 42;
+            page.DropDown(0, y, Width, ids, names, state.SelectedId.ToString(), OnGroup, "group");
         }
+        y += GroupHeight;
 
-        var tabs = VisibleTabs();
-        var tabItems = tabs.Select(item => new GuiTab { DataInt = (int)item, Name = TabName(item) }).ToArray();
-        var tabFont = CairoFont.WhiteSmallText();
-        composer.AddHorizontalTabs(tabItems, ElementBounds.Fixed(0, y, Width, 26), OnTab, tabFont, tabFont.Clone().WithColor(GuiStyle.ActiveButtonTextColor), "tabs");
-        y += 36;
+        page.Tabs(0, y - 4, Width, VisibleTabs().Select(item => (item.ToString(), TabName(item))).ToList(), tab.ToString(), OnTab);
+        y += TabsHeight;
+        page.Muted(0, y, Width, Text("guild-about-" + tab.ToString().ToLowerInvariant()));
+        y += AboutHeight;
 
-        if (tab == Tab.Manage) AddManageTab(composer, y);
-        else if (tab == Tab.Ranks) AddRanksTab(composer, y);
-        else if (tab == Tab.Claims) AddClaimsTab(composer, y);
-        else AddListTab(composer, y);
-        y += BodyHeight;
+        if (tab == Tab.Manage) AddManageTab(page, y);
+        else if (tab == Tab.Ranks) AddRanksTab(page, y);
+        else if (tab == Tab.Claims) AddClaimsTab(page, y);
+        else AddListTab(page, y);
 
-        composer.AddDynamicText("", CairoFont.WhiteSmallText(), ElementBounds.Fixed(0, y, Width, 42), "status");
-        SingleComposer = composer.EndChildElements().Compose(focusFirstElement: false);
-        SingleComposer.GetHorizontalTabs("tabs").SetValue(tabs.IndexOf(tab), callhandler: false);
+        double bottom = page.Height - StatusHeight;
+        page.Inset(0, bottom, Width, StatusHeight);
+        page.ChangingText(14, bottom + 7, Width - 28, StatusHeight - 10, "", key: "status");
+    }
 
-        FillInput("create", createName, "guild-name-hint");
-        FillInput("rename", newName, "guild-name-hint");
-        FillInput("home", homeName, "guild-home-name");
-        FillInput("ally", allyName, "guild-ally-name");
-        FillInput("rank", rankName, "guild-rank-name");
-        FillInput("claim", claimName, "claim-name");
-        FillInput("claim-player", claimPlayer, "claim-player-name");
-        FillInput("search", search, tab == Tab.Invitations && CanInvite ? "guild-search-online" : "guild-search");
+    protected override void OnBuilt(UiPage page)
+    {
         if (tab == Tab.Ranks) List!.SetRows(RankRows());
         if (tab == Tab.Ranks) List!.Select(Math.Min(1, state.Ranks.Count - 1));
-        SetSwitch("hud", hud.Visible);
-        SetSwitch("notices", state.NoticesOn);
-        SetSwitch("home-allies", state.AlliesUseHomes);
-        if (tab == Tab.Manage && Group != null && May(GuildRights.Appearance)) SingleComposer.ColorListPickerSetValue("color", Group.Color); // Marks none if it is an own colour.
 
         UpdateRows();
-        if (tab == Tab.Homes && state.Homes.Count == 0) ShowStatus(Text(May(GuildRights.UseHomes) ? "guild-home-none" : "guild-home-maynotuse"), GuiStyle.DialogDefaultTextColor);
-        else if (tab == Tab.Allies && state.Allies.Count == 0) ShowStatus(Text("guild-ally-empty"), GuiStyle.DialogDefaultTextColor);
-        else if (tab == Tab.Claims && !state.Claims!.MayClaim) ShowStatus(Text("claim-notallowed"), GuiStyle.DialogDefaultTextColor);
-        else if (tab == Tab.Claims && Draft == null && state.Claims!.List.Count == 0) ShowStatus(Text("claim-empty"), GuiStyle.DialogDefaultTextColor);
-        else if (tab == Tab.Members && Group?.IsGuest == true) ShowStatus(Text("guild-guest-hint"), GuiStyle.DialogDefaultTextColor);
+        if (tab == Tab.Homes && state.Homes.Count == 0) ShowStatus(Text(May(GuildRights.UseHomes) ? "guild-home-none" : "guild-home-maynotuse"));
+        else if (tab == Tab.Allies && state.Allies.Count == 0) ShowStatus(Text("guild-ally-empty"));
+        else if (tab == Tab.Claims && !state.Claims!.MayClaim) ShowStatus(Text("claim-notallowed"));
+        else if (tab == Tab.Claims && Draft == null && state.Claims!.List.Count == 0) ShowStatus(Text("claim-empty"));
+        else if (tab == Tab.Members && Group?.IsGuest == true) ShowStatus(Text("guild-guest-hint"));
     }
-
-    private void FillInput(string key, string value, string placeholder)
-    {
-        if (SingleComposer.GetTextInput(key) is not { } input) return;
-        input.SetPlaceHolderText(Text(placeholder));
-        input.SetValue(value);
-    }
-
-    private void SetSwitch(string key, bool on) => SingleComposer.GetSwitch(key)?.SetValue(on);
 
     private string TabName(Tab item) => item switch
     {
@@ -245,28 +220,29 @@ public partial class GuildDialog : GuiDialog
 
     private static string Counted(string key, int count) => count == 0 ? Text(key) : $"{Text(key)} ({count})";
 
-    private static ElementBounds Column(int column, double y) => ElementBounds.Fixed(column * (Third + 8), y, Third, 30);
+    /// <summary>One of three buttons next to each other.</summary>
+    private static UiButton ColumnButton(UiPage page, int column, double y, string text, System.Action onClick, string? key = null, UiButtonKind kind = UiButtonKind.Normal)
+        => page.Button(column * (Third + 8), y, Third, text, onClick, kind, key);
 
-    private void AddListTab(GuiComposer composer, double y)
+    private void AddListTab(UiPage page, double y)
     {
-        void AddInputRow(bool allowed, string key, Action<string> onChanged, string button, ActionConsumable onClick, string notAllowed)
+        void AddInputRow(bool allowed, string key, string value, Action<string> onTyped, string button, System.Action onClick, string notAllowed)
         {
             if (!allowed)
             {
-                composer.AddStaticText(Text(notAllowed), CairoFont.WhiteSmallText(), ElementBounds.Fixed(0, y + 4, Width, 24));
+                page.Text(0, y + 4, Width, Text(notAllowed));
                 return;
             }
-            composer
-                .AddTextInput(ElementBounds.Fixed(0, y, Width - ButtonWidth - 14, 30), onChanged, CairoFont.WhiteSmallishText(), key)
-                .AddSmallButton(Text(button), onClick, ElementBounds.Fixed(Width - ButtonWidth, y, ButtonWidth, 30));
+            page.Input(0, y, Width - ButtonWidth - 14, value, onTyped: onTyped, key: key, placeholder: Text($"guild-{key}-name"));
+            page.Button(Width - ButtonWidth, y - 1, ButtonWidth, Text(button), onClick);
         }
 
-        if (tab == Tab.Allies) AddInputRow(May(GuildRights.Alliances), "ally", text => allyName = text, "guild-ally-ask", () => Send(GuildAction.AskAlly, allyName), "guild-ally-maynot");
-        else if (tab == Tab.Homes) AddInputRow(May(GuildRights.SetHomes), "home", text => homeName = text, "guild-home-sethere", () => Send(GuildAction.SetHome, homeName), "guild-home-maynotset");
-        else composer.AddTextInput(ElementBounds.Fixed(0, y, Width, 30), OnSearch, CairoFont.WhiteSmallishText(), "search");
+        if (tab == Tab.Allies) AddInputRow(May(GuildRights.Alliances), "ally", allyName, text => allyName = text, "guild-ally-ask", () => Send(GuildAction.AskAlly, allyName), "guild-ally-maynot");
+        else if (tab == Tab.Homes) AddInputRow(May(GuildRights.SetHomes), "home", homeName, text => homeName = text, "guild-home-sethere", () => Send(GuildAction.SetHome, homeName), "guild-home-maynotset");
+        else page.Input(0, y, Width, search, onTyped: OnSearch, key: "search", placeholder: Text(tab == Tab.Invitations && CanInvite ? "guild-search-online" : "guild-search"));
         y += 38;
 
-        AddList(composer, y, Width);
+        AddList(page, y, Width);
         y += ListHeight + 10;
 
         switch (tab)
@@ -275,170 +251,201 @@ public partial class GuildDialog : GuiDialog
                 var ranks = state.Ranks.Where(rank => rank.IsBelow).ToList();
                 if (May(GuildRights.AssignRanks) && ranks.Count > 0)
                 {
-                    composer
-                        .AddDropDown(ranks.Select(rank => rank.Id.ToString()).ToArray(), ranks.Select(rank => rank.Name).ToArray(), 0, (_, _) => { }, ElementBounds.Fixed(0, y, 2 * Third + 8, 30), "newrank")
-                        .AddSmallButton(Text("guild-assign"), OnAssign, Column(2, y), key: "assign");
+                    page.DropDown(0, y + 1, 2 * Third + 8, ranks.Select(rank => rank.Id.ToString()).ToArray(), ranks.Select(rank => rank.Name).ToArray(), ranks[0].Id.ToString(), _ => { }, "newrank");
+                    ColumnButton(page, 2, y, Text("guild-assign"), OnAssign, "assign");
                 }
-                y += 38;
-                if (IsMember && hud.IsAllowed) composer.AddSmallButton(Text(hud.Visible ? "guild-hud-hide" : "guild-hud-show"), OnToggleHud, Column(1, y));
-                if (Group!.IsLeader) composer.AddSmallButton(Text("guild-handover"), OnHandOver, Column(0, y), key: "handover");
-                if (May(GuildRights.Kick)) composer.AddSmallButton(Text("guild-kick"), () => SendForSelected(GuildAction.Kick), Column(2, y), key: "kick");
+                y += 40;
+                if (Group!.IsLeader) ColumnButton(page, 0, y, Text("guild-handover"), OnHandOver, "handover");
+                if (IsMember && hud.IsAllowed) ColumnButton(page, 1, y, Text(hud.Visible ? "guild-hud-hide" : "guild-hud-show"), OnToggleHud);
+                if (May(GuildRights.Kick)) ColumnButton(page, 2, y, Text("guild-kick"), () => SendForSelected(GuildAction.Kick), "kick");
                 break;
             case Tab.Members:
                 if (IsGroupOwner)
                 {
-                    composer
-                        .AddSmallButton(Text("guild-promote"), () => SendForSelected(GuildAction.Promote), Column(0, y), key: "promote")
-                        .AddSmallButton(Text("guild-demote"), () => SendForSelected(GuildAction.Demote), Column(1, y), key: "demote");
+                    ColumnButton(page, 0, y, Text("guild-promote"), () => SendForSelected(GuildAction.Promote), "promote");
+                    ColumnButton(page, 1, y, Text("guild-demote"), () => SendForSelected(GuildAction.Demote), "demote");
                 }
-                if (CanInvite) composer.AddSmallButton(Text("guild-kick"), () => SendForSelected(GuildAction.Kick), Column(2, y), key: "kick");
+                if (CanInvite) ColumnButton(page, 2, y, Text("guild-kick"), () => SendForSelected(GuildAction.Kick), "kick");
                 break;
             case Tab.Invitations:
-                composer
-                    .AddSmallButton(Text("guild-decline"), () => SendForInvitation(GuildAction.DeclineInvite), Column(0, y), key: "decline")
-                    .AddSmallButton(Text("guild-accept"), () => SendForInvitation(GuildAction.AcceptInvite), Column(1, y), key: "accept");
-                if (CanInvite) composer.AddSmallButton(Text("guild-invite"), () => SendForSelected(GuildAction.Invite), Column(2, y), key: "invite");
-                AddJoinBlock(composer, y + 38);
+                ColumnButton(page, 0, y, Text("guild-decline"), () => SendForInvitation(GuildAction.DeclineInvite), "decline");
+                ColumnButton(page, 1, y, Text("guild-accept"), () => SendForInvitation(GuildAction.AcceptInvite), "accept");
+                if (CanInvite) ColumnButton(page, 2, y, Text("guild-invite"), () => SendForSelected(GuildAction.Invite), "invite");
+                AddJoinBlock(page, 0, y + 40, Width);
                 break;
             case Tab.Homes:
                 if (May(GuildRights.SetHomes))
                 {
-                    composer.AddSmallButton(Text("guild-home-delete"), () => SelectedHome is not { } home || Send(GuildAction.DeleteHome, home.Name), Column(0, y), key: "home-delete");
-                    AddSwitch(composer, 0, y + 40, "guild-home-allies-label", "home-allies", on => send(new GuildRequest { Action = GuildAction.SetHomesForAllies, GroupId = state.SelectedId, On = on }));
+                    ColumnButton(page, 0, y, Text("guild-home-delete"), () => SendForHome(GuildAction.DeleteHome), "home-delete");
+                    AddSwitch(page, 0, y + 46, Width, Text("guild-home-allies-label"), "home-allies", state.AlliesUseHomes, on => send(new GuildRequest { Action = GuildAction.SetHomesForAllies, GroupId = state.SelectedId, On = on }));
                 }
-                composer.AddSmallButton(Text("guild-home-go"), GoHome, Column(2, y), key: "home-go");
+                ColumnButton(page, 2, y, Text("guild-home-go"), GoHome, "home-go", UiButtonKind.Primary);
                 break;
             case Tab.Claims:
-                AddClaimButtons(composer, y);
+                AddClaimButtons(page, y);
                 break;
             case Tab.Allies when May(GuildRights.Alliances):
-                composer
-                    .AddSmallButton(Text("guild-ally-end"), EndAlliance, Column(0, y), key: "ally-end")
-                    .AddSmallButton(Text("guild-accept"), () => SelectedAlly is not { } ally || Send(GuildAction.AskAlly, ally.Name), Column(2, y), key: "ally-accept");
+                ColumnButton(page, 0, y, Text("guild-ally-end"), EndAlliance, "ally-end");
+                ColumnButton(page, 2, y, Text("guild-accept"), AcceptAlliance, "ally-accept");
                 break;
         }
     }
 
-    private void AddList(GuiComposer composer, double y, double width)
+    private void AddList(UiPage page, double y, double width)
     {
-        var bounds = ElementBounds.Fixed(0, y, width - 26, ListHeight);
-        composer
-            .AddInset(bounds.FlatCopy(), 3)
-            .AddInteractiveElement(new RowList(capi, bounds, OnSelected), "list")
-            .AddVerticalScrollbar(offset => List!.ScrollOffset = offset, ElementBounds.Fixed(width - 20, y, 20, ListHeight), "scrollbar");
+        double listWidth = width - UiScrollbar.Width - 6;
+        page.Inset(0, y, listWidth, ListHeight);
+        page.Add(new RowList(capi, page.At(0, y, listWidth, ListHeight), OnSelected), "list", isInteractive: true);
+        page.Scrollbar(width - UiScrollbar.Width, y, ListHeight, offset => List!.ScrollOffset = offset, "listbar");
     }
 
     /// <summary>The ranks on the left, what the selected one allows on the right.</summary>
-    private void AddRanksTab(GuiComposer composer, double y)
+    private void AddRanksTab(UiPage page, double y)
     {
-        const double listWidth = 270;
+        const double listWidth = 290, space = 14;
         bool mayEdit = May(GuildRights.EditRanks);
         if (mayEdit)
         {
-            composer
-                .AddTextInput(ElementBounds.Fixed(0, y, Width - 2 * ButtonWidth - 22, 30), text => rankName = text, CairoFont.WhiteSmallishText(), "rank")
-                .AddSmallButton(Text("guild-rank-add"), () => Send(GuildAction.AddRank, rankName), ElementBounds.Fixed(Width - 2 * ButtonWidth - 8, y, ButtonWidth, 30))
-                .AddSmallButton(Text("guild-rename"), () => SendForRank(GuildAction.RenameRank), ElementBounds.Fixed(Width - ButtonWidth, y, ButtonWidth, 30), key: "rank-rename");
+            page.Input(0, y, Width - 2 * ButtonWidth - 22, rankName, onTyped: text => rankName = text, key: "rank", placeholder: Text("guild-rank-name"));
+            page.Button(Width - 2 * ButtonWidth - 8, y - 1, ButtonWidth, Text("guild-rank-add"), () => Send(GuildAction.AddRank, rankName));
+            page.Button(Width - ButtonWidth, y - 1, ButtonWidth, Text("guild-rename"), () => SendForRank(GuildAction.RenameRank), key: "rank-rename");
         }
-        else composer.AddStaticText(Text("guild-rank-maynotedit"), CairoFont.WhiteSmallText(), ElementBounds.Fixed(0, y + 4, Width, 24));
+        else page.Text(0, y + 4, Width, Text("guild-rank-maynotedit"));
         y += 38;
 
-        AddList(composer, y, listWidth);
-        double rightY = y + 6;
-        foreach (var right in GuildRank.SingleRights)
+        AddList(page, y, listWidth);
+        const double left = listWidth + space, width = Width - left;
+        page.Inset(left, y, width, ListHeight);
+        var rights = GuildRank.SingleRights.ToList();
+        double row = (ListHeight - 8) / rights.Count;
+        for (int i = 0; i < rights.Count; i++)
         {
-            AddSwitch(composer, listWidth + 16, rightY, RightLabel(right), RightKey(right), on => OnRight(right, on));
-            rightY += 30;
+            var right = rights[i];
+            if (i > 0) page.Divider(left + space, y + 4 + i * row, width - 2 * space);
+            AddSwitch(page, left + space, y + 4 + i * row + (row - UiSwitch.Height) / 2, width - 2 * space, Text(RightLabel(right)), RightKey(right), false, on => OnRight(right, on));
         }
         y += ListHeight + 10;
 
         if (!mayEdit) return;
-        composer
-            .AddSmallButton(Text("guild-rank-up"), () => SendForRank(GuildAction.MoveRank, -1), Column(0, y), key: "rank-up")
-            .AddSmallButton(Text("guild-rank-down"), () => SendForRank(GuildAction.MoveRank, 1), Column(1, y), key: "rank-down")
-            .AddSmallButton(Text("guild-rank-delete"), OnDeleteRank, Column(2, y), key: "rank-delete")
-            .AddStaticText(Text("guild-rank-hint"), CairoFont.WhiteDetailText(), ElementBounds.Fixed(0, y + 40, Width, 22));
+        ColumnButton(page, 0, y, Text("guild-rank-up"), () => SendForRank(GuildAction.MoveRank, -1), "rank-up");
+        ColumnButton(page, 1, y, Text("guild-rank-down"), () => SendForRank(GuildAction.MoveRank, 1), "rank-down");
+        ColumnButton(page, 2, y, Text("guild-rank-delete"), OnDeleteRank, "rank-delete");
+        page.Muted(0, y + 42, Width, Text("guild-rank-hint"));
     }
 
     private static string RightKey(GuildRights right) => "right-" + right.ToString().ToLowerInvariant();
 
     private static string RightLabel(GuildRights right) => "guild-" + RightKey(right);
 
-    private static void AddSwitch(GuiComposer composer, double x, double y, string label, string key, Action<bool> onChanged)
-        => composer
-            .AddSwitch(onChanged, ElementBounds.Fixed(x, y, 24, 24), key, 24)
-            .AddStaticText(Text(label), CairoFont.WhiteSmallText(), ElementBounds.Fixed(x + 36, y + 3, Width - x - 36, 22));
-
-    private static void AddJoinBlock(GuiComposer composer, double y) => composer.AddDynamicText("", CairoFont.WhiteDetailText(), ElementBounds.Fixed(0, y, Width, 36), "joinblock");
-
-    private void AddManageTab(GuiComposer composer, double y)
+    /// <summary>The name on the left, the switch on the right.</summary>
+    private static void AddSwitch(UiPage page, double x, double y, double width, string label, string key, bool isOn, Action<bool> onChanged)
     {
-        var font = CairoFont.WhiteSmallText();
-        void AddNameRow(string label, string button, string key, Action<string> onChanged, ActionConsumable onClick)
-        {
-            composer.AddStaticText(Text(label), font, ElementBounds.Fixed(0, y, Width, 22));
-            y += 24;
-            composer
-                .AddTextInput(ElementBounds.Fixed(0, y, Width - ButtonWidth - 14, 30), onChanged, CairoFont.WhiteSmallishText(), key)
-                .AddSmallButton(Text(button), onClick, ElementBounds.Fixed(Width - ButtonWidth, y, ButtonWidth, 30));
-            y += 42;
-        }
-        void AddButtonRow(string text, string button, ActionConsumable onClick, bool withCancel = false)
-        {
-            composer
-                .AddStaticText(text, font, ElementBounds.Fixed(0, y, Width - ButtonWidth - 14, 44))
-                .AddSmallButton(button, onClick, ElementBounds.Fixed(Width - ButtonWidth, y, ButtonWidth, 30));
-            if (withCancel) composer.AddSmallButton(Text("guild-cancel"), () => Ask(""), ElementBounds.Fixed(Width - ButtonWidth, y + 38, ButtonWidth, 30));
-            y += 56;
-        }
-
-        AddSwitch(composer, 0, y, "guild-hud-label", "hud", on => hud.Visible = on);
-        composer.AddSmallButton(Text("guild-hud-adjust"), OnAdjustHud, ElementBounds.Fixed(Width - ButtonWidth, y - 3, ButtonWidth, 30));
-        AddSwitch(composer, 0, y + 30, "guild-notices-label", "notices", on => send(new GuildRequest { Action = GuildAction.SetNotices, On = on }));
-        y += 66;
-
-        // While the guild still has a question open, its answer is all that counts.
-        if (CanFound && asking == "") AddNameRow("guild-create-label", "guild-create", "create", text => createName = text, () => Send(GuildAction.Found, createName));
-        else if (asking == "")
-        {
-            AddJoinBlock(composer, y);
-            y += 40;
-        }
-        if (Group == null) return;
-
-        if (asking == "" && (IsGroupOwner || May(GuildRights.Appearance)))
-            AddNameRow(IsGuild ? "guild-rename-label" : "guild-grouprename-label", "guild-rename", "rename", text => newName = text, () => Send(GuildAction.Rename, newName));
-        if (May(GuildRights.Appearance))
-        {
-            composer
-                .AddStaticText(Text("guild-color-label"), font, ElementBounds.Fixed(0, y + 2, 200, 22))
-                .AddStaticCustomDraw(ElementBounds.Fixed(210, y, 48, 24), DrawColor)
-                .AddColorListPicker(GuildColors.ForPicker(), OnColor, ElementBounds.Fixed(274, y, 24, 24), (int)(Width - ButtonWidth - 14 - 274), "color")
-                .AddSmallButton(Text("guild-color-own"), OnOwnColor, ElementBounds.Fixed(Width - ButtonWidth, y - 3, ButtonWidth, 30));
-            y += 38;
-        }
-        if (asking == "" && IsGroupOwner && CanFound) AddButtonRow(Text("guild-convert-label", Group.Name), Text("guild-convert"), () => Send(GuildAction.Convert, ""));
-        if (asking == "" && Group.IsGuest && CanFound) AddButtonRow(Text("guild-guest-hint"), Text("guild-join"), () => Send(GuildAction.Join, ""));
-
-        // Without a leader nobody could manage the group any more, so leaders can only disband it here.
-        string action = Group.IsLeader ? "disband" : "leave";
-        bool isSure = asking == action;
-        AddButtonRow(Text(isSure ? $"guild-{action}-sure" : $"guild-{action}-label", Group.Name), Text($"guild-{action}"),
-            () => isSure ? Send(Group.IsLeader ? GuildAction.Disband : GuildAction.Leave, "") : Ask(action), withCancel: isSure);
+        page.Text(x, y + 2, width - UiSwitch.Width - 10, label);
+        page.Switch(x + width - UiSwitch.Width, y, isOn, onChanged, key);
     }
 
-    private bool Ask(string action)
+    private static void AddJoinBlock(UiPage page, double x, double y, double width) => page.ChangingText(x, y, width, 36, "", UiLook.Current.Muted, "joinblock");
+
+    /// <summary>Everything about the guild itself, one thing below the other with a line in between.</summary>
+    private void AddManageTab(UiPage page, double top)
+    {
+        const double border = 6, space = 14, rowSpace = 11;
+        double height = BodyHeight - 8;
+        page.Inset(0, top, Width, height);
+        Scroll(page, border, top + border, Width - 2 * border, height - 2 * border, list =>
+        {
+            double y = 0, width = list.Width - 2 * space, right = list.Width - space - ButtonWidth, textWidth = width - ButtonWidth - space;
+            void Line()
+            {
+                if (y > 0) list.Divider(space, y, width);
+                y += rowSpace;
+            }
+            void AddNameRow(string label, string button, string key, string value, Action<string> onTyped, System.Action onClick)
+            {
+                Line();
+                y += list.Text(space, y, width, Text(label)) + 5;
+                list.Input(space, y, textWidth, value, onTyped: onTyped, key: key, placeholder: Text("guild-name-hint"));
+                list.Button(right, y - 1, ButtonWidth, Text(button), onClick);
+                y += 32 + rowSpace;
+            }
+            void AddButtonRow(string text, string button, System.Action onClick, bool withCancel = false)
+            {
+                Line();
+                double textHeight = list.HeightOf(text, UiLook.Current.Text, textWidth), rowHeight = Math.Max(withCancel ? 72 : 32, textHeight);
+                list.Text(space, y + (rowHeight - textHeight) / 2, textWidth, text);
+                list.Button(right, withCancel ? y : y + (rowHeight - 32) / 2, ButtonWidth, button, onClick);
+                if (withCancel) list.Button(right, y + 40, ButtonWidth, Text("guild-cancel"), () => Ask(""));
+                y += rowHeight + rowSpace;
+            }
+
+            // While the guild still has a question open, its answer is all that counts.
+            if (asking == "")
+            {
+                if (Group != null && (IsGroupOwner || May(GuildRights.Appearance)))
+                    AddNameRow(IsGuild ? "guild-rename-label" : "guild-grouprename-label", "guild-rename", "rename", newName, text => newName = text, () => Send(GuildAction.Rename, newName));
+                if (Group != null && May(GuildRights.Appearance))
+                {
+                    Line();
+                    list.Text(space, y + 6, 170, Text("guild-color-label"));
+                    double x = space + 180;
+                    bool isOwn = true;
+                    for (int i = 0; i < GuildColors.Count; i++)
+                    {
+                        int color = i;
+                        list.Add(new UiSwatch(capi, list.At(x, y + 3, 26, 26), GuildColors.HexOf(i), () => OnColor(color)) { IsSelected = Group.Color == i }, isInteractive: true);
+                        isOwn &= Group.Color != i;
+                        x += 32;
+                    }
+                    if (isOwn) list.Add(new UiSwatch(capi, list.At(x + 8, y + 3, 40, 26), GuildColors.HexOf(Group.Color), null) { IsSelected = true }, isInteractive: true);
+                    list.Button(right, y, ButtonWidth, Text("guild-color-own"), OnOwnColor);
+                    y += 32 + rowSpace;
+                }
+
+                Line();
+                AddSwitch(list, space, y, width, Text("guild-hud-label"), "hud", hud.Visible, on => hud.Visible = on);
+                y += UiSwitch.Height + 8;
+                list.Button(right, y, ButtonWidth, Text("guild-hud-adjust"), adjustHud);
+                list.Muted(space, y + 7, textWidth, Text("guild-hud-adjust-about"));
+                y += 32 + rowSpace;
+                Line();
+                AddSwitch(list, space, y, width, Text("guild-notices-label"), "notices", state.NoticesOn, on => send(new GuildRequest { Action = GuildAction.SetNotices, On = on }));
+                y += UiSwitch.Height + rowSpace;
+
+                if (CanFound) AddNameRow("guild-create-label", "guild-create", "create", createName, text => createName = text, () => Send(GuildAction.Found, createName));
+                else
+                {
+                    Line();
+                    AddJoinBlock(list, space, y, width);
+                    y += 36 + rowSpace;
+                }
+                if (Group != null && IsGroupOwner && CanFound) AddButtonRow(Text("guild-convert-label", Group.Name), Text("guild-convert"), () => Send(GuildAction.Convert, ""));
+                if (Group is { IsGuest: true } && CanFound) AddButtonRow(Text("guild-guest-hint"), Text("guild-join"), () => Send(GuildAction.Join, ""));
+            }
+            if (Group == null) return;
+
+            // Without a leader nobody could manage the group any more, so leaders can only disband it here.
+            string action = Group.IsLeader ? "disband" : "leave";
+            bool isSure = asking == action;
+            AddButtonRow(Text(isSure ? $"guild-{action}-sure" : $"guild-{action}-label", Group.Name), Text($"guild-{action}"),
+                () =>
+                {
+                    if (isSure) Send(Group.IsLeader ? GuildAction.Disband : GuildAction.Leave, "");
+                    else Ask(action);
+                }, withCancel: isSure);
+        });
+    }
+
+    private void Ask(string action)
     {
         asking = action;
-        Compose();
-        return true;
+        Rebuild(toTop: true);
     }
 
     // ---- Filling it ----
 
     private void UpdateRows()
     {
-        if (SingleComposer.GetDynamicText("joinblock") is { } block) block.SetNewText(state.JoinBlock);
+        if (Page!.Get<GuiElementDynamicText>("joinblock") is { } block) block.SetNewText(state.JoinBlock);
         if (tab == Tab.Claims) UpdateClaims();
         if (List is not { } list) return;
 
@@ -454,7 +461,7 @@ public partial class GuildDialog : GuiDialog
         };
         string filter = tab is Tab.Members or Tab.Invitations or Tab.Claims ? search.Trim() : "";
         list.SetRows(rows.Where(row => row.Label.Contains(filter, StringComparison.CurrentCultureIgnoreCase)).ToList());
-        SingleComposer.GetScrollbar("scrollbar").SetHeights((float)list.Bounds.InnerHeight, Math.Max(1, list.TotalHeight));
+        Page.Get<UiScrollbar>("listbar")!.SetHeights((float)list.Bounds.InnerHeight, Math.Max(1, list.TotalHeight));
         UpdateButtons();
     }
 
@@ -470,7 +477,7 @@ public partial class GuildDialog : GuiDialog
     private void OnSelected()
     {
         asking = "";
-        if (SelectedMember is { RankId: > 0 } member && SingleComposer.GetDropDown("newrank") is { } dropDown) dropDown.SetSelectedValue(member.RankId.ToString());
+        if (SelectedMember is { RankId: > 0 } member && Page!.Get<UiDropDown>("newrank") is { } dropDown) dropDown.SetSelectedValue(member.RankId.ToString());
         UpdateButtons();
     }
 
@@ -478,7 +485,7 @@ public partial class GuildDialog : GuiDialog
     {
         void Enable(string key, bool enabled)
         {
-            if (SingleComposer.GetButton(key) is { } button) button.Enabled = enabled;
+            if (Page!.Get<UiButton>(key) is { } button) button.Enabled = enabled;
         }
 
         object? selected = List?.Selected?.Value;
@@ -507,8 +514,8 @@ public partial class GuildDialog : GuiDialog
         Enable("rank-down", mayEdit && position < state.Ranks.Count - 1);
         foreach (var right in GuildRank.SingleRights)
         {
-            var toggle = SingleComposer.GetSwitch(RightKey(right));
-            toggle.SetValue(rank?.Rights.HasFlag(right) == true);
+            var toggle = Page!.Get<UiSwitch>(RightKey(right))!;
+            toggle.IsOn = rank?.Rights.HasFlag(right) == true;
             toggle.Enabled = mayEdit && May(right);
         }
     }
@@ -521,26 +528,18 @@ public partial class GuildDialog : GuiDialog
 
     // ---- What the player does ----
 
-    private bool OnToggleHud()
+    private void OnToggleHud()
     {
         hud.Visible = !hud.Visible;
         object? selected = List?.Selected?.Value;
-        Compose();
+        Rebuild(toTop: true);
         if (selected != null) Reselect(selected);
-        return true;
     }
 
-    private bool OnAdjustHud()
+    private void OnAssign()
     {
-        adjustHud();
-        return true;
-    }
-
-    private bool OnAssign()
-    {
-        if (SelectedMember is { } member && int.TryParse(SingleComposer.GetDropDown("newrank")?.SelectedValue, out int rank))
+        if (SelectedMember is { } member && int.TryParse(Page?.Get<UiDropDown>("newrank")?.SelectedValue, out int rank))
             send(new GuildRequest { Action = GuildAction.AssignRank, GroupId = state.SelectedId, Name = member.Name, Value = rank });
-        return true;
     }
 
     /// <summary>For buttons where one click too many would hurt. True with the second click.</summary>
@@ -556,16 +555,14 @@ public partial class GuildDialog : GuiDialog
         return false;
     }
 
-    private bool OnHandOver()
+    private void OnHandOver()
     {
         if (SelectedMember is { } member && IsSure("handover " + member.Name, "guild-handover-sure", member.Name)) Send(GuildAction.HandOver, member.Name);
-        return true;
     }
 
-    private bool OnDeleteRank()
+    private void OnDeleteRank()
     {
         if (SelectedRank is { } rank && (rank.Members == 0 || IsSure("rank " + rank.Id, "guild-rank-delete-sure", rank.Name, rank.Members))) SendForRank(GuildAction.DeleteRank);
-        return true;
     }
 
     private void OnRight(GuildRights right, bool on)
@@ -573,55 +570,49 @@ public partial class GuildDialog : GuiDialog
         if (SelectedRank is { } rank) send(new GuildRequest { Action = GuildAction.SetRight, GroupId = state.SelectedId, TargetId = rank.Id, Value = (int)right, On = on });
     }
 
-    private bool SendForRank(GuildAction action, int value = 0)
+    private void SendForRank(GuildAction action, int value = 0)
     {
         if (SelectedRank is { } rank) send(new GuildRequest { Action = action, GroupId = state.SelectedId, TargetId = rank.Id, Name = rankName, Value = value });
-        return true;
     }
 
-    private bool EndAlliance()
+    private void EndAlliance()
     {
         if (SelectedAlly is { } ally) send(new GuildRequest { Action = GuildAction.EndAlliance, GroupId = state.SelectedId, TargetId = ally.Id });
-        return true;
     }
 
-    private bool GoHome()
+    private void AcceptAlliance()
     {
-        if (SelectedHome is { } home) send(new GuildRequest { Action = GuildAction.GoHome, GroupId = state.SelectedId, TargetId = home.GuildId, Name = home.Name });
-        return true;
+        if (SelectedAlly is { } ally) Send(GuildAction.AskAlly, ally.Name);
+    }
+
+    private void GoHome() => SendForHome(GuildAction.GoHome);
+
+    private void SendForHome(GuildAction action)
+    {
+        if (SelectedHome is { } home) send(new GuildRequest { Action = action, GroupId = state.SelectedId, TargetId = home.GuildId, Name = home.Name });
     }
 
     private void OnColor(int index) => send(new GuildRequest { Action = GuildAction.SetColor, GroupId = state.SelectedId, Value = index });
 
-    private bool OnOwnColor()
+    private void OnOwnColor()
     {
         new GuildColorDialog(capi, Group!.Name, GuildColors.HexOf(Group.Color), hex => OnColor(GuildColors.FromHex(hex))).TryOpen();
-        return true;
-    }
-
-    /// <summary>The colour the guild has now.</summary>
-    private void DrawColor(Cairo.Context context, Cairo.ImageSurface surface, ElementBounds bounds)
-    {
-        double[] rgb = GuildColors.Rgba(Group!.Color);
-        GuiElement.RoundRectangle(context, bounds.drawX, bounds.drawY, bounds.InnerWidth, bounds.InnerHeight, 3);
-        context.SetSourceRGB(rgb[0], rgb[1], rgb[2]);
-        context.Fill();
     }
 
     private void OnSearch(string text)
     {
         if (text == search) return;
         search = text;
-        SingleComposer.GetScrollbar("scrollbar").CurrentYPosition = 0;
+        Page!.Get<UiScrollbar>("listbar")!.CurrentYPosition = 0;
         List!.ScrollOffset = 0;
         UpdateRows();
     }
 
-    private void OnTab(int newTab)
+    private void OnTab(string newTab)
     {
-        tab = (Tab)newTab;
+        tab = Enum.Parse<Tab>(newTab);
         search = asking = openClaim = "";
-        Compose();
+        Rebuild(toTop: true);
     }
 
     private void OnGroup(string id)
@@ -629,24 +620,25 @@ public partial class GuildDialog : GuiDialog
         if (id != state.SelectedId.ToString()) send(new GuildRequest { Action = GuildAction.Select, GroupId = int.Parse(id) });
     }
 
-    private bool SendForSelected(GuildAction action) => List?.Selected?.Value is not string name || Send(action, name);
+    private void SendForSelected(GuildAction action)
+    {
+        if (List?.Selected?.Value is string name) Send(action, name);
+    }
 
-    private bool SendForInvitation(GuildAction action)
+    private void SendForInvitation(GuildAction action)
     {
         if (List?.Selected?.Value is int groupId) send(new GuildRequest { Action = action, GroupId = groupId });
-        return true;
     }
 
-    private bool Send(GuildAction action, string name)
+    private void Send(GuildAction action, string name)
     {
         send(new GuildRequest { Action = action, GroupId = state.SelectedId, Name = name });
-        return true;
     }
 
-    private void ShowStatus(string text, double[] color)
+    private void ShowStatus(string text, double[]? color = null)
     {
-        var status = SingleComposer.GetDynamicText("status");
-        status.Font.Color = color;
+        var status = Page!.Get<GuiElementDynamicText>("status")!;
+        status.Font.Color = color ?? UiLook.Current.TextColor;
         status.SetNewText(text, forceRedraw: true);
     }
 }
