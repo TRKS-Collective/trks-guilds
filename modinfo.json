@@ -1,11 +1,11 @@
 {
   "type": "code",
   "modid": "trksguilds",
-  "name": "TRKS Guilds & Companions",
+  "name": "TRKS Guilds",
   "authors": ["TRKS-Collective"],
-  "description": "Guilds with your own ranks and rights, guild homes, alliances, colours and a health display, based on the player groups of the game. And tame wolves and raccoons as companions.",
+  "description": "Guilds with your own ranks and rights, guild homes, alliances, colours and a health display, based on the player groups of the game.",
   "website": "https://github.com/TRKS-Collective/trks-guilds",
-  "version": "0.5.0",
+  "version": "0.3.0",
   "side": "Universal",
   "dependencies": {
     "game": "1.23.0-pre.5",

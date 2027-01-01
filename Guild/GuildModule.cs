@@ -5,7 +5,6 @@ using System.Text;
 using TrksCore.Api;
 using TrksCore.Internal;
 using TrksGuilds.Claims;
-using TrksGuilds.Companions;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
 using Vintagestory.API.Server;
@@ -67,9 +66,6 @@ public sealed class GuildModule : IDisposable
         notices = new GuildNotices(api, store);
     }
 
-    /// <summary>Set before Start. The commands of the guilds and of the companions share one main command.</summary>
-    public CompanionModule? Companions { get; set; }
-
     public bool AreInSameGuild(string uid, string otherUid) => store.GuildsOf(uid).Any(guild => guilds.IsMember(guild, otherUid));
 
     public void Start()
@@ -120,14 +116,14 @@ public sealed class GuildModule : IDisposable
     {
         // "/trks-guilds" lists the commands, "/guild" opens the window. What follows behind them is the same.
         AddSubcommands(commands.Root);
-        commands.OwnWords = SuggestAll;
+        commands.OwnWords = Suggest;
         commands.AddShortcut(Command, commands.Main, () => CreateShortcut(Command), Suggest);
         commands.AddHelp(new(Command, commands.Main, Command, $"{commands.Main} open"));
 
         // The name until TRKS Essentials 0.4.3. Another mod may own it by now.
         commands.AddShortcut(OldCommand, commands.Main, () => CreateShortcut(OldCommand), Suggest, isOptional: true);
 
-        admin = new GuildAdmin(api, groups, store, guilds, limits, Companions!);
+        admin = new GuildAdmin(api, groups, store, guilds, limits);
         IEnumerable<KeyValuePair<string, string>> AdminWords(IServerPlayer player, string[] arguments) => ToWords(admin.Suggest(player, arguments));
         if (commands.AddAdmin(GuildAdmin.Area, AdminWords) is not { } command) return;
         admin.Register(command);
@@ -178,14 +174,6 @@ public sealed class GuildModule : IDisposable
     }
 
     private static IEnumerable<KeyValuePair<string, string>> ToWords(IEnumerable<Suggestion> suggestions) => suggestions.Select(word => KeyValuePair.Create(word.Value, word.Hint));
-
-    /// <summary>Behind /trks-guilds there are also the companions, which /guild does not have.</summary>
-    private IEnumerable<KeyValuePair<string, string>> SuggestAll(IServerPlayer player, string[] arguments)
-    {
-        if (arguments is [CompanionCommands.Command, ..]) return new CompanionCommands(api, Companions!).Suggest(player, arguments[1..]);
-        var words = Suggest(player, arguments);
-        return arguments.Length == 0 ? words.Append(KeyValuePair.Create(CompanionCommands.Command, player.Translate("help-companion"))) : words;
-    }
 
     private IEnumerable<KeyValuePair<string, string>> Suggest(IServerPlayer player, string[] arguments) => ToWords(FindWords(player, arguments));
 

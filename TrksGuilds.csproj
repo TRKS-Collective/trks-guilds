@@ -6,7 +6,7 @@
     <GenerateDependencyFile>false</GenerateDependencyFile>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <OutputPath>bin/$(Configuration)/Mods/trksguilds</OutputPath>
-    <Version>0.5.0</Version>
+    <Version>0.3.0</Version>
     <!-- The game cannot load a second dll with the same name. With the version in it, an update works without a restart of the game. -->
     <AssemblyName>TrksGuilds-$(Version)</AssemblyName>
     <TRKS_CORE Condition="'$(TRKS_CORE)' == ''">../trks-core/bin/Release/Mods/trkscore</TRKS_CORE>

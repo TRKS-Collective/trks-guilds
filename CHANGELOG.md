@@ -1,42 +1,17 @@
 # Changelog
 
-## 0.5.0
-
-- New: companions can work. "Work" in the menu on number pad 4 opens a second wheel: search, gather, dig, hunt. They search for food, animals, danger, resin or ore and lead you there, and bring what they gather or dig up. A wolf carries 16 pieces, a raccoon 4.
-- New: companions also notice things on their own and tell you in the chat. In "Condition and name" you choose what yours looks for.
-- New: send a companion with the ping. Ping the same place twice and it goes there, fetches what lies there, or attacks the animal you pinged. This needs TRKS Essentials 0.8.0.
-- New: better pet food. Power food and complete food make your companion healthier, calmer, tougher and faster, as long as it gets them regularly.
-- New: companions also learn endurance, agility and sense. They get tired later, dodge attacks more often and notice things from farther away.
-- New: companions leave dung outside after eating. It is a weak fertilizer for your fields.
-- New: admins can switch off each part with `Companions.Work`, `Companions.FindAlone`, `Companions.FindOres`, `Companions.Dung` and `Companions.PingSends`.
-
-## 0.4.0
-
-- New: tame wolves and raccoons, also their pups. Put food on the ground, then the animal gets calm. After that, feed it from your hand with the right mouse button until it trusts you. Pups need fewer meals.
-- New: up to two companions for each player. They follow you, wait, guard a place or a whole claim, help you in fights and warn you of danger. When nothing happens they walk around, visit each other and hunt when they are hungry.
-- New: a menu for orders. Press 4 on the number pad. "Condition and name" shows how your companion feels and what it has learned, and there you can rename it, share it or let it go.
-- New: companions need food, water and sleep, and they learn. Trust, obedience, strength and more grow with what you do together. From 85 % trust, your guild or everybody can give orders too, if you allow it.
-- New: in a fight companions do not die, they are badly hurt and recover at their sleeping place. You get a message when that happens.
-- New: bowl for food or water, sleeping place, two kinds of pet food, and a live trap that catches animals without hurting them. You can also carry your companion in it.
-- New: companions that trust you stay calm longer in temporally unstable places.
-- New: the bowl also takes the water of the mod Hydrate or Diedrate, such as boiled water or rain water. Animals leave salty, tainted and poisoned water alone.
-- New: companions that follow you and are near come along when you teleport, for example with `/home`.
-- New: the health display also shows your companions, even without a guild.
-- New: `/companion` does the same as the menu.
-- New: admins can change or switch off all of it with the settings that begin with `Companions.`. `/op-trks guilds tame` tames an animal at once, for trying it out.
-- New: claims are marked with an item. "New claim" closes the window and gives you the claim marker: left click for one corner, right click for the other, also from afar. A small panel shows the size and what is wrong. Shift + right click opens the window to finish.
-- New: you decide in detail who may do what on your claim: doors, chests, devices, harvest, build. For your guild, from a rank up, for allied guilds, single players or all players.
-- New: mix your own guild colour with sliders or a colour code, next to the ready colours.
-- Changed: the tab for claims is simpler. The height is set by itself, or you choose it. Claims can be renamed.
-- Changed: the mod is now called TRKS Guilds & Companions. Because of the new blocks, **every player needs it in their own game**, together with TRKS Core. Settings and guilds stay as they are.
-
 ## 0.3.0
 
 - New: claims in the guild window. In the tab "Claims" you mark an area, name it and share it with your guild or an allied guild, either to use doors and chests or also to build. You can extend claims, show their borders in the world or give them up. The rules and limits of `/land` stay the same, and claims you already have show up there too.
-- New: your own claims and those shared with your guild are on the map, in the guild colour. A tab of the map hides them. Like the window, this needs the mod in your own game.
+- New: claims are marked with an item. "New claim" closes the window and gives you the claim marker: left click for one corner, right click for the other, also from afar. A small panel shows the size and what is wrong. Shift + right click opens the window to finish.
+- New: you decide in detail who may do what on your claim: doors, chests, devices, harvest, build. For your guild, from a rank up, for allied guilds, single players or all players.
+- New: your own claims and those shared with your guild are on the map, in the guild colour. A tab of the map hides them.
 - New: whoever leaves the guild keeps their claims, but they are closed for the guild right away. The same happens when an alliance ends. The owner and the leader get a message, also if they were offline, and the owner can share the claim again with one click.
-- New: `/guild land {none|use|build}` shares the claim you stand on with your guild. It also works without the mod in your own game.
+- New: `/guild land {none|use|build}` shares the claim you stand on with your guild.
 - New: admins can switch off claims for guilds with `Claims`, and only their display on the map with `ClaimsOnMap`.
+- New: mix your own guild colour with sliders or a colour code, next to the ready colours.
+- New: with the new mod TRKS Companions, your guild can give orders to your animal companions too, if you allow it.
+- Changed: because of the claim marker, a new item, **every player needs TRKS Guilds in their own game**, together with TRKS Core.
 - Fixed: the health display can be moved directly. Whenever the mouse pointer is free, for example with your inventory open, drag it with the left mouse button. Before, that only worked while the window "Adjust ..." was open.
 - Changed: when the mouse is on the health display, it gets a frame and a short hint how to move and adjust it.
 

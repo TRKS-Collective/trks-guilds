@@ -1,12 +1,12 @@
 | Wo | Installieren? | Was es bewirkt |
 | --- | --- | --- |
 | **Server** | **Pflicht** | Ohne die Mod auf dem Server funktioniert nichts. |
-| **Client** (dein eigenes Spiel) | **Pflicht** | Die neuen Blöcke und Tiere brauchen die Mod in jedem Spiel. Ohne sie kannst du nicht beitreten. |
+| **Client** (dein eigenes Spiel) | **Pflicht** | Der Markierstab für Grundstücke ist ein neuer Gegenstand und braucht die Mod in jedem Spiel. Ohne sie kannst du nicht beitreten. |
 | **Einzelspieler** | **Einmal installieren** | Dein Spiel ist zugleich der Server, daher funktioniert alles. |
 
 Sie braucht [TRKS Core](https://github.com/TRKS-Collective/trks-core/blob/main/README.de.md), die gemeinsame Basis aller TRKS-Mods, überall, wo du sie installierst. Version 0.1.0 braucht Core noch nicht.
 
-> **Bis 0.3.0** war die Mod im eigenen Spiel freiwillig.
+> **Bis 0.2.0** war die Mod im eigenen Spiel freiwillig.
 
 Alle auf dem Server brauchen TRKS Guilds und TRKS Core, in denselben Versionen wie auf dem Server. Das Spiel kann sie beim Beitreten zum Herunterladen anbieten, wenn der Server Versionen aus der Mod-Datenbank nutzt.
 

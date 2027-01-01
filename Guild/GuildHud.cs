@@ -2,14 +2,13 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Cairo;
-using TrksGuilds.Companions;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
 
 namespace TrksGuilds.Guild;
 
-/// <summary>Name and health of the other online members and of the own companions. The player moves it with the mouse whenever the mouse is free. GuildHudDialog changes its size and how it looks.</summary>
+/// <summary>Name and health of the other online members. The player moves it with the mouse whenever the mouse is free. GuildHudDialog changes its size and how it looks.</summary>
 public class GuildHud : HudElement
 {
     public const int DefaultSize = 100, DefaultOpacity = 50;
@@ -23,7 +22,6 @@ public class GuildHud : HudElement
     private static int DefaultLeft => (int)GuiStyle.DialogToScreenPadding;
 
     private GuildOverview overview = new();
-    private List<CompanionInfo> companions = new();
     private bool isAdjusting, isHovered;
 
     // Where the player holds the display while moving it, from its corner. Null if they do not.
@@ -102,14 +100,6 @@ public class GuildHud : HudElement
     {
         overview = newOverview;
         Compose();
-    }
-
-    public void Update(List<CompanionInfo> newCompanions)
-    {
-        // The news come each time a companion gets a little hungrier, but only these are visible here.
-        bool isSame = newCompanions.Select(LineOf).SequenceEqual(companions.Select(LineOf));
-        companions = newCompanions;
-        if (!isSame) Compose();
     }
 
     public override void Dispose()
@@ -199,14 +189,11 @@ public class GuildHud : HudElement
         // Building it anew would take it out of the hand of the player.
         if (grip != null) return;
 
-        // Two groups below each other: the members of the guild and the companions.
         List<GuildPerson> members = overview.ShowHealth ? overview.Members : [];
         if (isAdjusting && members.Count == 0) members = [Sample("Alva", 15), Sample("Bero", 9), Sample("Cara", 3)];
         int shown = Math.Min(members.Count, GuildOverview.MaxShown);
         var lines = members.Take(shown).Select(member => new Line(member.Name, member.Health <= 0 ? GuildClient.Text("guild-dead") : $"{member.Health}/{member.MaxHealth}", member.MaxHealth <= 0 ? 0 : member.Health / (double)member.MaxHealth)).ToList();
         if (members.Count > shown) lines.Add(new($"+ {members.Count - shown}", "", null));
-        if (companions.Count > 0) lines.Add(new(GuildClient.Text("companion-hud-title"), "", null));
-        lines.AddRange(companions.Select(LineOf));
         if (!isAdjusting && !Visible || lines.Count == 0)
         {
             isHovered = false;
@@ -254,8 +241,6 @@ public class GuildHud : HudElement
 
     /// <param name="Share">How full the bar is, from 0 to 1. Null for a line without one.</param>
     private sealed record Line(string Name, string Value, double? Share);
-
-    private static Line LineOf(CompanionInfo info) => new(info.Name, info.HurtHours > 0 ? $"{info.HurtHours} h" : $"{info.Health} %", info.Health / 100.0);
 
     private static GuildPerson Sample(string name, int health) => new() { Name = name, Health = health, MaxHealth = 15 };
 

@@ -2,9 +2,9 @@
   <a href="https://github.com/TRKS-Collective"><img src="docs/banner.png" width="600" alt="TRKS Collective"></a>
 </p>
 
-<h1 align="center">TRKS Guilds & Companions</h1>
+<h1 align="center">TRKS Guilds</h1>
 
-<p align="center">Guilds for your Vintage Story server: your own ranks,<br>guild homes, alliances and colours, in one window.<br>And tamed wolves and raccoons that stay with you.</p>
+<p align="center">Guilds for your Vintage Story server: your own ranks,<br>guild homes, alliances and colours, in one window.</p>
 
 <p align="center">
   <a href="https://github.com/TRKS-Collective/trks-guilds/releases"><img src="https://img.shields.io/github/v/release/TRKS-Collective/trks-guilds?include_prereleases&amp;label=Version&amp;color=f08c00&amp;style=for-the-badge&amp;labelColor=2b3040&amp;logo=data:image/svg%2Bxml;base64,PHN2ZyBmaWxsPSJ3aGl0ZSIgdmlld0JveD0iMCAwIDI0IDI0IiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTAuOTA0MiAyLjEwMDI1TDIwLjgwMzcgMy41MTQ0NkwyMi4yMTc5IDEzLjQxNEwxMy4wMjU1IDIyLjYwNjNDMTIuNjM1IDIyLjk5NjkgMTIuMDAxOSAyMi45OTY5IDExLjYxMTMgMjIuNjA2M0wxLjcxMTg0IDEyLjcwNjlDMS4zMjEzMSAxMi4zMTYzIDEuMzIxMzEgMTEuNjgzMiAxLjcxMTg0IDExLjI5MjZMMTAuOTA0MiAyLjEwMDI1Wk0xMS42MTEzIDQuMjIxNTdMMy44MzMxNiAxMS45OTk3TDEyLjMxODQgMjAuNDg1TDIwLjA5NjYgMTIuNzA2OUwxOS4wMzYgNS4yODIyM0wxMS42MTEzIDQuMjIxNTdaTTEzLjczMjcgMTAuNTg1NUMxMi45NTE2IDkuODA0NDggMTIuOTUxNiA4LjUzODE1IDEzLjczMjcgNy43NTcxQzE0LjUxMzcgNi45NzYwNiAxNS43OCA2Ljk3NjA2IDE2LjU2MTEgNy43NTcxQzE3LjM0MjEgOC41MzgxNSAxNy4zNDIxIDkuODA0NDggMTYuNTYxMSAxMC41ODU1QzE1Ljc4IDExLjM2NjYgMTQuNTEzNyAxMS4zNjY2IDEzLjczMjcgMTAuNTg1NVoiLz48L3N2Zz4%3D" alt="Version"></a>
@@ -24,7 +24,7 @@
 | Where | Install it? | What it does |
 | --- | --- | --- |
 | **Server** | **Required** | Without the mod on the server, nothing works. |
-| **Client** (your own game) | **Required** | The new blocks and animals need the mod in every game. Without it you cannot join. |
+| **Client** (your own game) | **Required** | The claim marker is a new item and needs the mod in every game. Without it you cannot join. |
 | **Single player** | **Install it once** | Your game is the server too, so everything works. |
 
 Everybody on the server needs TRKS Guilds and TRKS Core, in the same versions as on the server. The game can offer to download them when you join, if the server uses versions from the mod database.
@@ -32,16 +32,6 @@ Everybody on the server needs TRKS Guilds and TRKS Core, in the same versions as
 ## <img src="docs/icons/features.svg" width="24" height="24" align="top" alt=""> Features
 
 <table>
-  <tr>
-    <td width="50%" valign="top">
-      <h3><img src="docs/icons/health.svg" width="24" height="24" align="top" alt=""> Companions</h3>
-      <p>Tame wolves and raccoons. They follow you, guard your claim and help you in a fight.</p>
-    </td>
-    <td width="50%" valign="top">
-      <h3><img src="docs/icons/home.svg" width="24" height="24" align="top" alt=""> New blocks</h3>
-      <p>Bowl, sleeping place, pet food and a live trap that hurts no animal.</p>
-    </td>
-  </tr>
   <tr>
     <td width="50%" valign="top">
       <h3><img src="docs/icons/ranks.svg" width="24" height="24" align="top" alt=""> Your own ranks</h3>
@@ -157,80 +147,7 @@ Every command also has a long name that starts with `/trks-guilds`: `/trks-guild
 | `/op-trks guilds delhome {guild} {home}` | Deletes a guild home. |
 | `/op-trks guilds disband {guild}` | Disbands a guild, after you confirm it. |
 | `/op-trks guilds clearwait {player}` | Lets a player join or found a guild right away. |
-| `/op-trks guilds tame` | Makes the wolf or raccoon you look at your companion at once, for trying it out. |
 | `/op-trks guilds {setting} {value}` | Changes a setting, for example `MaxHomes 1`. |
-
-## <img src="docs/icons/health.svg" width="24" height="24" align="top" alt=""> Companions
-
-Wolves and raccoons can become your companions, grown up or as pups. You can have two at the same time.
-
-**Taming**
-
-1. Drop food on the ground near the animal and keep your distance. Once it has eaten, it leaves you alone for a few hours.
-2. Go there with food in your hand and give it with the right mouse button. The display above the animal shows how much it trusts you.
-3. Wait until it is hungry again and repeat. A raccoon pup needs 3 meals, a wolf pup 4, a grown raccoon 6 and a grown wolf 8. Pet food counts one and a half times.
-
-A live trap makes it easier: put food in, wait, carry the animal home and tame it there.
-
-**Orders.** Press `4` on the number pad. You can change the key in the controls settings of the game. Click an order. A click in the middle of the menu, or the mouse wheel, switches between your companions. "Condition and name" opens the window with everything your companion can do and how it feels.
-
-| Order | What it does |
-|---|---|
-| Follow | Stays near you, warns you of danger and helps you in a fight. |
-| Stay | Waits, but moves around a little. |
-| Come | Comes to you and waits there. |
-| Go there | Goes to the place you look at. |
-| Guard | Guards the place, or the whole claim it stands on. |
-| Go home | Lives freely around its sleeping place. |
-| Pet | Makes it happy and builds trust. |
-
-**Work.** Click "Work" in the menu. A second wheel opens. Only grown companions work, and working makes them tired.
-
-| Work | What it does |
-|---|---|
-| Search | Searches the surroundings, leads you to what it found and waits there. In "Condition and name" you choose what for: anything, food, animals, danger, resin or ore. |
-| Gather | Brings you what lies around: dropped items, sticks, flint, mushrooms and ripe berries. |
-| Dig | Digs in soft ground and sometimes finds something: bones, flint, clay, seeds and more. The ground stays as it is. |
-| Hunt | Hunts small wild animals. The prey stays where it was caught. Only wolves hunt. |
-| Stop working | Goes back to its last order. |
-
-A companion carries one kind of thing at a time, in its mouth: a wolf up to 16 pieces, a raccoon up to 4. It takes nothing from claims where you may not. With more sense it notices things from farther away, 10 to 32 blocks. Now and then it also notices something on its own and tells you in the chat.
-
-**With [TRKS Essentials](https://github.com/TRKS-Collective/trks-essentials) from 0.8.0 on.** Ping the same place twice and your companion goes there. If something lies there, it fetches it. If you ping a wild animal, it attacks it.
-
-**What it needs.** Food, water and sleep. It eats and drinks from a bowl nearby and sleeps at its sleeping place, and you can also feed it by hand. Hungry companions sometimes hunt small animals on their own. What it does often, it learns: obedience, strength, attention and more. The more it trusts you, the longer it stays calm in temporally unstable places.
-
-**Good food.** What your companion eats shows in "Nutrition". From 50 % on it helps: up to a quarter more health, more endurance and stability, it dodges more often and trusts faster. Raw food alone is not enough for that. Without good food it sinks again within some days.
-
-**Dung.** After eating, companions leave dung outside. Pick it up and use it on farmland, it is a weak fertilizer. What nobody takes is gone after ten days.
-
-**With the mod [Hydrate or Diedrate](https://mods.vintagestory.at/hydrateordiedrate).** The bowl also takes its water: boiled, rain, distilled and well water. Animals do not drink salty, tainted or poisoned water.
-
-**Badly hurt instead of dead.** A companion does not die in a fight. It is badly hurt, gets to its sleeping place and recovers there within a day of the game. You get a message. Admins can change that.
-
-**Teleports.** Companions that follow you and are within 15 blocks come along. The others stay where they are, and you get a message.
-
-**Sharing.** From 85 % trust you can let your guild or everybody give orders too. Only you can rename it, share it or let it go.
-
-| New thing | Recipe | What it is for |
-|---|---|---|
-| Bowl | 5 planks | Food or water, also for two animals. Fill it with food or a bucket of water. |
-| Sleeping place | 12 dry grass, 6 planks | Click it with the right mouse button to give it to your companion. |
-| Pet food with meat | 1 raw meat, 2 grain | For wolves and raccoons. |
-| Pet food with fruit | 2 fruits, 2 grain | For raccoons. |
-| Power food | 1 raw meat, 1 vegetable, 1 grain | For wolves and raccoons, makes them stronger. |
-| Complete food | 1 raw meat, 1 vegetable, 1 fruit, 1 grain | For wolves and raccoons, the best there is. |
-| Live trap | 16 sticks, 12 planks, 2 ropes | Catches animals without hurting them, put food in as bait. To carry your companion, click it with the trap in your hand. You need an empty place for a backpack. |
-
-| Command | What it does |
-|---|---|
-| `/companion` | Lists your companions and how they are. |
-| `/companion follow`, `stay`, `guard`, `home`, `come`, `go`, `pet` | Gives an order. Add a name if you have two. |
-| `/companion search {name} {anything\|food\|animals\|danger\|resin\|ore}` | Searches. Name and kind can be left out. |
-| `/companion gather`, `dig`, `hunt`, `stop` | Starts a work or ends it. |
-| `/companion name {old} {new}` | Renames one. |
-| `/companion share {name} {nobody\|guild\|everybody}` | Chooses who else may give orders. |
-| `/companion release {name}` | Lets it go for good, after you confirm it. |
 
 ## <img src="docs/icons/settings.svg" width="24" height="24" align="top" alt=""> Settings
 
@@ -252,25 +169,7 @@ Admins can also change them in the game, without touching the file: `/op-trks gu
   "HomeCooldownSeconds": 0,
   "MaxGuildsPerPlayer": 1,
   "HoursBeforeNextGuild": 24.0,
-  "MaxNewGuildsPerWeek": 2,
-  "Companions": {
-    "Enabled": true,
-    "MaxPerPlayer": 2,
-    "TamingSpeed": 1.0,
-    "NeedsSpeed": 1.0,
-    "CanDie": false,
-    "RecoveryHours": 24.0,
-    "DieOfOldAge": false,
-    "PlayersCanHurt": false,
-    "HuntAlone": true,
-    "Work": true,
-    "FindAlone": true,
-    "FindOres": true,
-    "Dung": true,
-    "PingSends": true,
-    "TravelAlong": true,
-    "TravelDistance": 15
-  }
+  "MaxNewGuildsPerWeek": 2
 }
 ```
 
@@ -289,22 +188,6 @@ Admins can also change them in the game, without touching the file: `/op-trks gu
 | `MaxGuildsPerPlayer` | `1` | How many guilds a player can be in at the same time. |
 | `HoursBeforeNextGuild` | `24` | Real hours until the next guild after leaving or disbanding one. `0` switches it off. |
 | `MaxNewGuildsPerWeek` | `2` | How many new guilds a player can join or found within seven days. `0` means no limit. |
-| `Companions.Enabled` | `true` | Players can tame wolves and raccoons. Off: tame animals stay peaceful and wait. |
-| `Companions.MaxPerPlayer` | `2` | How many companions a player can have. |
-| `Companions.TamingSpeed` | `1` | How fast animals become tame, 2 is twice as fast. |
-| `Companions.NeedsSpeed` | `1` | How fast companions get hungry, thirsty and tired, 0 switches it off. |
-| `Companions.CanDie` | `false` | Companions can die in a fight. Off: they are only badly hurt. |
-| `Companions.RecoveryHours` | `24` | Hours (game time) a badly hurt companion needs to recover. |
-| `Companions.DieOfOldAge` | `false` | Companions die when they reach the highest age of their kind. |
-| `Companions.PlayersCanHurt` | `false` | Players can hurt companions. |
-| `Companions.HuntAlone` | `true` | Hungry companions sometimes hunt small wild animals on their own. |
-| `Companions.Work` | `true` | Companions can search, gather, dig and hunt on order. |
-| `Companions.FindAlone` | `true` | Companions sometimes notice something on their own and say so in the chat. |
-| `Companions.FindOres` | `true` | Companions also smell ore that lies a few blocks deep. |
-| `Companions.Dung` | `true` | Companions leave dung, a fertilizer. |
-| `Companions.PingSends` | `true` | Two pings at the same place send a companion there, needs TRKS Essentials. |
-| `Companions.TravelAlong` | `true` | Companions that follow come along when you teleport, for example with /home. |
-| `Companions.TravelDistance` | `15` | How near they have to be for that, in blocks. |
 
 The chat message, the update check, the popup and the start message are set in `ModConfig/trkscore.json`, once for all TRKS mods. [TRKS Core](https://github.com/TRKS-Collective/trks-core#settings) takes over your old values at the first start.
 

@@ -1,12 +1,12 @@
 | Where | Install it? | What it does |
 | --- | --- | --- |
 | **Server** | **Required** | Without the mod on the server, nothing works. |
-| **Client** (your own game) | **Required** | The new blocks and animals need the mod in every game. Without it you cannot join. |
+| **Client** (your own game) | **Required** | The claim marker is a new item and needs the mod in every game. Without it you cannot join. |
 | **Single player** | **Install it once** | Your game is the server too, so everything works. |
 
 It needs [TRKS Core](https://github.com/TRKS-Collective/trks-core), the shared base of all TRKS mods, everywhere you install it. Version 0.1.0 does not need it yet.
 
-> **Up to 0.3.0** the mod in your own game was optional.
+> **Up to 0.2.0** the mod in your own game was optional.
 
 Everybody on the server needs TRKS Guilds and TRKS Core, in the same versions as on the server. The game can offer to download them when you join, if the server uses versions from the mod database.
 

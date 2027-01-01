@@ -1,5 +1,4 @@
 using TrksCore.Api;
-using TrksGuilds.Companions;
 
 namespace TrksGuilds.Guild;
 
@@ -52,7 +51,4 @@ public class GuildConfig
     /// <summary>How many new guilds a player can join or found within seven days. 0 means no limit.</summary>
     [SettingRange(0)]
     public int MaxNewGuildsPerWeek { get; set; } = 2;
-
-    /// <summary>Tame animals. All settings for them are together in this section.</summary>
-    public CompanionConfig Companions { get; set; } = new();
 }

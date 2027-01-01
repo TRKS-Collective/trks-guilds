@@ -2,9 +2,9 @@
   <a href="https://github.com/TRKS-Collective"><img src="docs/banner.png" width="600" alt="TRKS Collective"></a>
 </p>
 
-<h1 align="center">TRKS Guilds & Companions</h1>
+<h1 align="center">TRKS Guilds</h1>
 
-<p align="center">Gilden für deinen Vintage-Story-Server: eigene Ränge,<br>Gilden-Homes, Allianzen und Farben, in einem Fenster.<br>Dazu gezähmte Wölfe und Waschbären, die bei dir bleiben.</p>
+<p align="center">Gilden für deinen Vintage-Story-Server: eigene Ränge,<br>Gilden-Homes, Allianzen und Farben, in einem Fenster.</p>
 
 <p align="center">
   <a href="https://github.com/TRKS-Collective/trks-guilds/releases"><img src="https://img.shields.io/github/v/release/TRKS-Collective/trks-guilds?include_prereleases&amp;label=Version&amp;color=f08c00&amp;style=for-the-badge&amp;labelColor=2b3040&amp;logo=data:image/svg%2Bxml;base64,PHN2ZyBmaWxsPSJ3aGl0ZSIgdmlld0JveD0iMCAwIDI0IDI0IiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTAuOTA0MiAyLjEwMDI1TDIwLjgwMzcgMy41MTQ0NkwyMi4yMTc5IDEzLjQxNEwxMy4wMjU1IDIyLjYwNjNDMTIuNjM1IDIyLjk5NjkgMTIuMDAxOSAyMi45OTY5IDExLjYxMTMgMjIuNjA2M0wxLjcxMTg0IDEyLjcwNjlDMS4zMjEzMSAxMi4zMTYzIDEuMzIxMzEgMTEuNjgzMiAxLjcxMTg0IDExLjI5MjZMMTAuOTA0MiAyLjEwMDI1Wk0xMS42MTEzIDQuMjIxNTdMMy44MzMxNiAxMS45OTk3TDEyLjMxODQgMjAuNDg1TDIwLjA5NjYgMTIuNzA2OUwxOS4wMzYgNS4yODIyM0wxMS42MTEzIDQuMjIxNTdaTTEzLjczMjcgMTAuNTg1NUMxMi45NTE2IDkuODA0NDggMTIuOTUxNiA4LjUzODE1IDEzLjczMjcgNy43NTcxQzE0LjUxMzcgNi45NzYwNiAxNS43OCA2Ljk3NjA2IDE2LjU2MTEgNy43NTcxQzE3LjM0MjEgOC41MzgxNSAxNy4zNDIxIDkuODA0NDggMTYuNTYxMSAxMC41ODU1QzE1Ljc4IDExLjM2NjYgMTQuNTEzNyAxMS4zNjY2IDEzLjczMjcgMTAuNTg1NVoiLz48L3N2Zz4%3D" alt="Version"></a>
@@ -24,7 +24,7 @@
 | Wo | Installieren? | Was es bewirkt |
 | --- | --- | --- |
 | **Server** | **Pflicht** | Ohne die Mod auf dem Server funktioniert nichts. |
-| **Client** (dein eigenes Spiel) | **Pflicht** | Die neuen Blöcke und Tiere brauchen die Mod in jedem Spiel. Ohne sie kannst du nicht beitreten. |
+| **Client** (dein eigenes Spiel) | **Pflicht** | Der Markierstab für Grundstücke ist ein neuer Gegenstand und braucht die Mod in jedem Spiel. Ohne sie kannst du nicht beitreten. |
 | **Einzelspieler** | **Einmal installieren** | Dein Spiel ist zugleich der Server, daher funktioniert alles. |
 
 Alle auf dem Server brauchen TRKS Guilds und TRKS Core, in denselben Versionen wie auf dem Server. Das Spiel kann sie beim Beitreten zum Herunterladen anbieten, wenn der Server Versionen aus der Mod-Datenbank nutzt.
@@ -32,16 +32,6 @@ Alle auf dem Server brauchen TRKS Guilds und TRKS Core, in denselben Versionen w
 ## <img src="docs/icons/features.svg" width="24" height="24" align="top" alt=""> Funktionen
 
 <table>
-  <tr>
-    <td width="50%" valign="top">
-      <h3><img src="docs/icons/health.svg" width="24" height="24" align="top" alt=""> Gefährten</h3>
-      <p>Zähme Wölfe und Waschbären. Sie folgen dir, bewachen dein Grundstück und helfen dir im Kampf.</p>
-    </td>
-    <td width="50%" valign="top">
-      <h3><img src="docs/icons/home.svg" width="24" height="24" align="top" alt=""> Neue Blöcke</h3>
-      <p>Napf, Schlafplatz, Tierfutter und eine Lebendfalle, die kein Tier verletzt.</p>
-    </td>
-  </tr>
   <tr>
     <td width="50%" valign="top">
       <h3><img src="docs/icons/ranks.svg" width="24" height="24" align="top" alt=""> Eigene Ränge</h3>
@@ -157,80 +147,7 @@ Jeder Befehl hat auch einen langen Namen, der mit `/trks-guilds` beginnt: `/trks
 | `/op-trks guilds delhome {Gilde} {Home}` | Löscht ein Gilden-Home. |
 | `/op-trks guilds disband {Gilde}` | Löst eine Gilde auf, nachdem du es bestätigt hast. |
 | `/op-trks guilds clearwait {Spieler}` | Lässt einen Spieler sofort einer Gilde beitreten oder eine gründen. |
-| `/op-trks guilds tame` | Macht den Wolf oder Waschbären, den du ansiehst, sofort zu deinem Gefährten, zum Ausprobieren. |
 | `/op-trks guilds {Einstellung} {Wert}` | Ändert eine Einstellung, zum Beispiel `MaxHomes 1`. |
-
-## <img src="docs/icons/health.svg" width="24" height="24" align="top" alt=""> Gefährten
-
-Wölfe und Waschbären können deine Gefährten werden, erwachsen oder als Welpen. Du kannst zwei gleichzeitig haben.
-
-**Zähmen**
-
-1. Lass in der Nähe des Tieres Futter fallen und halte Abstand. Hat es gefressen, lässt es dich einige Stunden in Ruhe.
-2. Geh mit Futter in der Hand hin und gib es ihm mit der rechten Maustaste. Die Anzeige über dem Tier zeigt, wie sehr es dir vertraut.
-3. Warte, bis es wieder hungrig ist, und wiederhole das. Ein Waschbärwelpe braucht 3 Mahlzeiten, ein Wolfswelpe 4, ein erwachsener Waschbär 6 und ein erwachsener Wolf 8. Tierfutter zählt anderthalbfach.
-
-Mit einer Lebendfalle geht es leichter: Futter hineinlegen, warten, das Tier nach Hause tragen und dort zähmen.
-
-**Befehle geben.** Drück die `4` auf dem Nummernblock. Die Taste änderst du in den Steuerungseinstellungen des Spiels. Klick auf einen Befehl. Mit einem Klick in die Mitte des Menüs oder mit dem Mausrad wechselst du zwischen deinen Gefährten. „Zustand und Name“ öffnet das Fenster mit allem, was dein Gefährte kann und wie es ihm geht.
-
-| Befehl | Was er bewirkt |
-|---|---|
-| Folgen | Bleibt bei dir, warnt dich vor Gefahr und hilft dir im Kampf. |
-| Bleib | Wartet, bewegt sich dabei aber ein wenig. |
-| Komm her | Kommt zu dir und wartet dort. |
-| Geh dorthin | Geht zu der Stelle, auf die du schaust. |
-| Bewachen | Bewacht den Ort oder das ganze Grundstück, auf dem es steht. |
-| Nach Hause | Lebt frei rund um seinen Schlafplatz. |
-| Streicheln | Macht es glücklich und stärkt das Vertrauen. |
-
-**Arbeiten.** Klick im Menü auf „Arbeiten“. Dann öffnet sich ein zweites Rad. Nur erwachsene Gefährten arbeiten, und Arbeit macht müde.
-
-| Arbeit | Was er macht |
-|---|---|
-| Suchen | Sucht die Umgebung ab, führt dich zum Fund und wartet dort. Unter „Zustand und Name“ wählst du, wonach: alles, Nahrung, Tiere, Gefahren, Harz oder Erze. |
-| Sammeln | Bringt dir, was herumliegt: fallen gelassene Dinge, Stöcke, Feuerstein, Pilze und reife Beeren. |
-| Graben | Gräbt in weichem Boden und findet manchmal etwas: Knochen, Feuerstein, Ton, Samen und mehr. Der Boden bleibt, wie er ist. |
-| Jagen | Jagt kleine Wildtiere. Die Beute bleibt dort liegen, wo er sie gefangen hat. Nur Wölfe jagen. |
-| Aufhören | Kehrt zu seinem letzten Befehl zurück. |
-
-Ein Gefährte trägt immer nur eine Sorte auf einmal, im Maul: ein Wolf bis zu 16 Stück, ein Waschbär bis zu 4. Von Grundstücken, auf denen du nichts nehmen darfst, nimmt er nichts. Mit mehr Spürsinn bemerkt er Dinge aus größerer Entfernung, 10 bis 32 Blöcke. Ab und zu bemerkt er auch von selbst etwas und sagt es dir im Chat.
-
-**Mit [TRKS Essentials](https://github.com/TRKS-Collective/trks-essentials) ab 0.8.0.** Ping dieselbe Stelle zweimal an, dann geht dein Gefährte dorthin. Liegt dort etwas, holt er es. Pingst du ein wildes Tier an, greift er es an.
-
-**Was es braucht.** Futter, Wasser und Schlaf. Es frisst und trinkt aus einem Napf in der Nähe und schläft an seinem Schlafplatz, und du kannst es auch aus der Hand füttern. Hungrige Gefährten jagen manchmal selbst kleine Tiere. Was es oft macht, lernt es: Gehorsam, Stärke, Wachsamkeit und mehr. Je mehr es dir vertraut, desto länger bleibt es an zeitlich instabilen Orten ruhig.
-
-**Gutes Futter.** Was dein Gefährte frisst, siehst du an „Ernährung“. Ab 50 % hilft sie ihm: bis zu ein Viertel mehr Gesundheit, mehr Ausdauer und Stabilität, er weicht öfter aus und vertraut schneller. Rohes Futter allein reicht dafür nicht. Ohne gutes Futter sinkt sie in einigen Tagen wieder.
-
-**Dung.** Nach dem Fressen hinterlassen Gefährten draußen Dung. Heb ihn auf und benutz ihn auf einem Feld, er ist ein schwacher Dünger. Was niemand nimmt, ist nach zehn Tagen weg.
-
-**Mit der Mod [Hydrate or Diedrate](https://mods.vintagestory.at/hydrateordiedrate).** Der Napf nimmt auch ihr Wasser: abgekochtes, Regen-, destilliertes und Brunnenwasser. Salziges, verunreinigtes oder vergiftetes Wasser trinken die Tiere nicht.
-
-**Schwer verletzt statt tot.** Ein Gefährte stirbt nicht im Kampf. Er ist schwer verletzt, kommt zu seinem Schlafplatz und erholt sich dort innerhalb eines Spieltags. Du bekommst eine Nachricht. Admins können das ändern.
-
-**Teleportieren.** Gefährten, die dir folgen und höchstens 15 Blöcke entfernt sind, kommen mit. Die anderen bleiben, wo sie sind, und du bekommst eine Nachricht.
-
-**Teilen.** Ab 85 % Vertrauen kannst du auch deine Gilde oder alle Befehle geben lassen. Umbenennen, teilen und freilassen kannst nur du.
-
-| Neu | Rezept | Wofür |
-|---|---|---|
-| Napf | 5 Bretter | Futter oder Wasser, auch für zwei Tiere. Füll ihn mit Futter oder einem Eimer Wasser. |
-| Schlafplatz | 12 trockenes Gras, 6 Bretter | Klick ihn mit der rechten Maustaste an, um ihn deinem Gefährten zu geben. |
-| Tierfutter mit Fleisch | 1 rohes Fleisch, 2 Getreide | Für Wölfe und Waschbären. |
-| Tierfutter mit Obst | 2 Früchte, 2 Getreide | Für Waschbären. |
-| Kraftfutter | 1 rohes Fleisch, 1 Gemüse, 1 Getreide | Für Wölfe und Waschbären, macht sie kräftiger. |
-| Vollwertfutter | 1 rohes Fleisch, 1 Gemüse, 1 Frucht, 1 Getreide | Für Wölfe und Waschbären, das beste Futter. |
-| Lebendfalle | 16 Stöcke, 12 Bretter, 2 Seile | Fängt Tiere, ohne sie zu verletzen, mit Futter als Köder. Um deinen Gefährten zu tragen, klick ihn mit der Falle in der Hand an. Du brauchst einen freien Platz für einen Rucksack. |
-
-| Befehl | Was er bewirkt |
-|---|---|
-| `/companion` | Zeigt deine Gefährten und wie es ihnen geht. |
-| `/companion follow`, `stay`, `guard`, `home`, `come`, `go`, `pet` | Gibt einen Befehl. Bei zwei Gefährten den Namen dahinter. |
-| `/companion search {Name} {anything\|food\|animals\|danger\|resin\|ore}` | Sucht. Name und Art kannst du weglassen. |
-| `/companion gather`, `dig`, `hunt`, `stop` | Beginnt eine Arbeit oder beendet sie. |
-| `/companion name {alt} {neu}` | Benennt einen um. |
-| `/companion share {Name} {nobody\|guild\|everybody}` | Legt fest, wer noch Befehle geben darf. |
-| `/companion release {Name}` | Lässt ihn für immer frei, nachdem du es bestätigt hast. |
 
 ## <img src="docs/icons/settings.svg" width="24" height="24" align="top" alt=""> Einstellungen
 
@@ -252,25 +169,7 @@ Admins können sie auch im Spiel ändern, ohne die Datei anzufassen: `/op-trks g
   "HomeCooldownSeconds": 0,
   "MaxGuildsPerPlayer": 1,
   "HoursBeforeNextGuild": 24.0,
-  "MaxNewGuildsPerWeek": 2,
-  "Companions": {
-    "Enabled": true,
-    "MaxPerPlayer": 2,
-    "TamingSpeed": 1.0,
-    "NeedsSpeed": 1.0,
-    "CanDie": false,
-    "RecoveryHours": 24.0,
-    "DieOfOldAge": false,
-    "PlayersCanHurt": false,
-    "HuntAlone": true,
-    "Work": true,
-    "FindAlone": true,
-    "FindOres": true,
-    "Dung": true,
-    "PingSends": true,
-    "TravelAlong": true,
-    "TravelDistance": 15
-  }
+  "MaxNewGuildsPerWeek": 2
 }
 ```
 
@@ -289,22 +188,6 @@ Admins können sie auch im Spiel ändern, ohne die Datei anzufassen: `/op-trks g
 | `MaxGuildsPerPlayer` | `1` | In wie vielen Gilden ein Spieler gleichzeitig sein kann. |
 | `HoursBeforeNextGuild` | `24` | Echte Stunden bis zur nächsten Gilde, nachdem man eine verlassen oder aufgelöst hat. `0` schaltet es aus. |
 | `MaxNewGuildsPerWeek` | `2` | Wie viele neue Gilden ein Spieler innerhalb von sieben Tagen betreten oder gründen kann. `0` heißt ohne Grenze. |
-| `Companions.Enabled` | `true` | Spieler können Wölfe und Waschbären zähmen. Aus: gezähmte Tiere bleiben friedlich und warten. |
-| `Companions.MaxPerPlayer` | `2` | So viele Gefährten kann ein Spieler haben. |
-| `Companions.TamingSpeed` | `1` | Wie schnell Tiere zahm werden, 2 ist doppelt so schnell. |
-| `Companions.NeedsSpeed` | `1` | Wie schnell Gefährten hungrig, durstig und müde werden, 0 schaltet es aus. |
-| `Companions.CanDie` | `false` | Gefährten können im Kampf sterben. Aus: sie sind nur schwer verletzt. |
-| `Companions.RecoveryHours` | `24` | Stunden (Spielzeit), die sich ein schwer verletzter Gefährte erholt. |
-| `Companions.DieOfOldAge` | `false` | Gefährten sterben, wenn sie das höchste Alter ihrer Art erreichen. |
-| `Companions.PlayersCanHurt` | `false` | Spieler können Gefährten verletzen. |
-| `Companions.HuntAlone` | `true` | Hungrige Gefährten jagen manchmal selbst kleine Wildtiere. |
-| `Companions.Work` | `true` | Gefährten können auf Befehl suchen, sammeln, graben und jagen. |
-| `Companions.FindAlone` | `true` | Gefährten bemerken ab und zu von selbst etwas und sagen es im Chat. |
-| `Companions.FindOres` | `true` | Gefährten wittern auch Erz, das ein paar Blöcke tief liegt. |
-| `Companions.Dung` | `true` | Gefährten hinterlassen Dung, einen Dünger. |
-| `Companions.PingSends` | `true` | Zweimal dieselbe Stelle anpingen schickt einen Gefährten hin, braucht TRKS Essentials. |
-| `Companions.TravelAlong` | `true` | Gefährten, die folgen, kommen beim Teleportieren mit, zum Beispiel mit /home. |
-| `Companions.TravelDistance` | `15` | So nah müssen sie dafür sein, in Blöcken. |
 
 Chatmeldung, Update-Prüfung, Popup und Startmeldung stellst du in `ModConfig/trkscore.json` ein, einmal für alle TRKS-Mods. [TRKS Core](https://github.com/TRKS-Collective/trks-core/blob/main/README.de.md#einstellungen) übernimmt deine alten Werte beim ersten Start.
 
