@@ -10,7 +10,7 @@
   <a href="https://github.com/TRKS-Collective/trks-guilds/releases"><img src="https://img.shields.io/github/v/release/TRKS-Collective/trks-guilds?include_prereleases&amp;label=Version&amp;color=f08c00&amp;style=for-the-badge&amp;labelColor=2b3040&amp;logo=data:image/svg%2Bxml;base64,PHN2ZyBmaWxsPSJ3aGl0ZSIgdmlld0JveD0iMCAwIDI0IDI0IiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTAuOTA0MiAyLjEwMDI1TDIwLjgwMzcgMy41MTQ0NkwyMi4yMTc5IDEzLjQxNEwxMy4wMjU1IDIyLjYwNjNDMTIuNjM1IDIyLjk5NjkgMTIuMDAxOSAyMi45OTY5IDExLjYxMTMgMjIuNjA2M0wxLjcxMTg0IDEyLjcwNjlDMS4zMjEzMSAxMi4zMTYzIDEuMzIxMzEgMTEuNjgzMiAxLjcxMTg0IDExLjI5MjZMMTAuOTA0MiAyLjEwMDI1Wk0xMS42MTEzIDQuMjIxNTdMMy44MzMxNiAxMS45OTk3TDEyLjMxODQgMjAuNDg1TDIwLjA5NjYgMTIuNzA2OUwxOS4wMzYgNS4yODIyM0wxMS42MTEzIDQuMjIxNTdaTTEzLjczMjcgMTAuNTg1NUMxMi45NTE2IDkuODA0NDggMTIuOTUxNiA4LjUzODE1IDEzLjczMjcgNy43NTcxQzE0LjUxMzcgNi45NzYwNiAxNS43OCA2Ljk3NjA2IDE2LjU2MTEgNy43NTcxQzE3LjM0MjEgOC41MzgxNSAxNy4zNDIxIDkuODA0NDggMTYuNTYxMSAxMC41ODU1QzE1Ljc4IDExLjM2NjYgMTQuNTEzNyAxMS4zNjY2IDEzLjczMjcgMTAuNTg1NVoiLz48L3N2Zz4%3D" alt="Version"></a>
   <a href="https://github.com/TRKS-Collective/trks-guilds/releases"><img src="https://img.shields.io/github/downloads/TRKS-Collective/trks-guilds/total?label=Downloads&amp;color=0ea5d9&amp;style=for-the-badge&amp;labelColor=2b3040&amp;logo=data:image/svg%2Bxml;base64,PHN2ZyBmaWxsPSJ3aGl0ZSIgdmlld0JveD0iMCAwIDI0IDI0IiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTMgMTBIMThMMTIgMTZMNiAxMEgxMVYzSDEzVjEwWk00IDE5SDIwVjEySDIyVjIwQzIyIDIwLjU1MjMgMjEuNTUyMyAyMSAyMSAyMUgzQzIuNDQ3NzIgMjEgMiAyMC41NTIzIDIgMjBWMTJINFYxOVoiLz48L3N2Zz4%3D" alt="Downloads"></a>
   <a href="https://www.vintagestory.at/"><img src="https://img.shields.io/badge/Vintage_Story-1.23.0--pre.5-8b3ff0?style=for-the-badge&amp;labelColor=2b3040&amp;logo=data:image/svg%2Bxml;base64,PHN2ZyBmaWxsPSJ3aGl0ZSIgdmlld0JveD0iMCAwIDI0IDI0IiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTcgNEMyMC4zMTM3IDQgMjMgNi42ODYyOSAyMyAxMFYxNEMyMyAxNy4zMTM3IDIwLjMxMzcgMjAgMTcgMjBIN0MzLjY4NjI5IDIwIDEgMTcuMzEzNyAxIDE0VjEwQzEgNi42ODYyOSAzLjY4NjI5IDQgNyA0SDE3Wk0xNyA2SDdDNC44NTc4IDYgMy4xMDg5MiA3LjY4Mzk3IDMuMDA0OSA5LjgwMDM2TDMgMTBWMTRDMyAxNi4xNDIyIDQuNjgzOTcgMTcuODkxMSA2LjgwMDM2IDE3Ljk5NTFMNyAxOEgxN0MxOS4xNDIyIDE4IDIwLjg5MTEgMTYuMzE2IDIwLjk5NTEgMTQuMTk5NkwyMSAxNFYxMEMyMSA3Ljg1NzggMTkuMzE2IDYuMTA4OTIgMTcuMTk5NiA2LjAwNDlMMTcgNlpNMTAgOVYxMUgxMlYxM0g5Ljk5OUwxMCAxNUg4TDcuOTk5IDEzSDZWMTFIOFY5SDEwWk0xOCAxM1YxNUgxNlYxM0gxOFpNMTYgOVYxMUgxNFY5SDE2WiIvPjwvc3ZnPg%3D%3D" alt="Vintage Story: 1.23.0-pre.5"></a>
-  <img src="https://img.shields.io/badge/Seite-Server,_beim_Spieler_optional-0ea5d9?style=for-the-badge&amp;labelColor=2b3040&amp;logo=data:image/svg%2Bxml;base64,PHN2ZyBmaWxsPSJ3aGl0ZSIgdmlld0JveD0iMCAwIDI0IDI0IiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNNSAxMUgxOVY1SDVWMTFaTTIxIDRWMjBDMjEgMjAuNTUyMyAyMC41NTIzIDIxIDIwIDIxSDRDMy40NDc3MiAyMSAzIDIwLjU1MjMgMyAyMFY0QzMgMy40NDc3MiAzLjQ0NzcyIDMgNCAzSDIwQzIwLjU1MjMgMyAyMSAzLjQ0NzcyIDIxIDRaTTE5IDEzSDVWMTlIMTlWMTNaTTcgMTVIMTBWMTdIN1YxNVpNNyA3SDEwVjlIN1Y3WiIvPjwvc3ZnPg%3D%3D" alt="Seite: Server, beim Spieler optional">
+  <img src="https://img.shields.io/badge/Seite-Server_+_Client-0ea5d9?style=for-the-badge&amp;labelColor=2b3040&amp;logo=data:image/svg%2Bxml;base64,PHN2ZyBmaWxsPSJ3aGl0ZSIgdmlld0JveD0iMCAwIDI0IDI0IiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNNSAxMUgxOVY1SDVWMTFaTTIxIDRWMjBDMjEgMjAuNTUyMyAyMC41NTIzIDIxIDIwIDIxSDRDMy40NDc3MiAyMSAzIDIwLjU1MjMgMyAyMFY0QzMgMy40NDc3MiAzLjQ0NzcyIDMgNCAzSDIwQzIwLjU1MjMgMyAyMSAzLjQ0NzcyIDIxIDRaTTE5IDEzSDVWMTlIMTlWMTNaTTcgMTVIMTBWMTdIN1YxNVpNNyA3SDEwVjlIN1Y3WiIvPjwvc3ZnPg%3D%3D" alt="Seite: Server, beim Spieler optional">
   <img src="https://img.shields.io/badge/.NET-10-8b3ff0?style=for-the-badge&amp;labelColor=2b3040&amp;logo=data:image/svg%2Bxml;base64,PHN2ZyBmaWxsPSJ3aGl0ZSIgdmlld0JveD0iMCAwIDI0IDI0IiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMjQgMTJMMTguMzQzMSAxNy42NTY5TDE2LjkyODkgMTYuMjQyNkwyMS4xNzE2IDEyTDE2LjkyODkgNy43NTczNkwxOC4zNDMxIDYuMzQzMTVMMjQgMTJaTTIuODI4NDMgMTJMNy4wNzEwNyAxNi4yNDI2TDUuNjU2ODUgMTcuNjU2OUwwIDEyTDUuNjU2ODUgNi4zNDMxNUw3LjA3MTA3IDcuNzU3MzZMMi44Mjg0MyAxMlpNOS43ODg0NSAyMUg3LjY2MDA5TDE0LjIxMTYgM0gxNi4zMzk5TDkuNzg4NDUgMjFaIi8%2BPC9zdmc%2B" alt=".NET: 10">
   <a href="https://discord.gg/jAdVBVCfq"><img src="https://img.shields.io/badge/Discord-Komm_dazu-8b3ff0?style=for-the-badge&amp;labelColor=2b3040&amp;logo=discord&amp;logoColor=white" alt="Discord: Komm dazu"></a>
   <a href="https://github.com/TRKS-Collective"><img src="https://img.shields.io/badge/GitHub-TRKS--Collective-f08c00?style=for-the-badge&amp;labelColor=2b3040&amp;logo=github&amp;logoColor=white" alt="GitHub: TRKS-Collective"></a>
@@ -24,22 +24,10 @@
 | Wo | Installieren? | Was es bewirkt |
 | --- | --- | --- |
 | **Server** | **Pflicht** | Ohne die Mod auf dem Server funktioniert nichts. |
-| **Client** (dein eigenes Spiel) | **Freiwillig**, empfohlen | Bringt das Fenster, die Lebensanzeige und farbige Namen dazu. Wer sie nicht hat, kann trotzdem beitreten. |
+| **Client** (dein eigenes Spiel) | **Pflicht** | Der Markierstab für Grundstücke ist ein neuer Gegenstand und braucht die Mod in jedem Spiel. Ohne sie kannst du nicht beitreten. |
 | **Einzelspieler** | **Einmal installieren** | Dein Spiel ist zugleich der Server, daher funktioniert alles. |
 
-Was wo funktioniert:
-
-| Funktion | Mod nur auf dem Server | Auch auf dem Client |
-| --- | --- | --- |
-| **Deine Gilde** | `/guild` und `/group` | + Gildenfenster (`Strg+P`) |
-| **Ränge** | Ränge geben mit `/guild rank` | + Ränge anlegen und ihre Rechte festlegen |
-| **Gilden-Homes** | `/guild home`, `/guild sethome`, `/guild delhome` | + im Fenster, auch für Verbündete |
-| **Allianzen und Farben** | Sie gelten für alle | + im Fenster anfragen, zustimmen und wählen |
-| **Auf dem Bildschirm** | Nichts | + Lebensanzeige, farbige Namen, Pings auf der Karte |
-| **Admins** | `/op-trks guilds`, `/op-trks reload guilds` | Nichts weiter nötig |
-| **Chat** | `/help guilds` | + `.guild` geht wie `/guild` |
-
-Ist die Mod nur auf dem Client, kannst du Servern ohne sie ganz normal beitreten. Das Spiel schaltet sie dort ab.
+Alle auf dem Server brauchen TRKS Guilds und TRKS Core, in denselben Versionen wie auf dem Server. Das Spiel kann sie beim Beitreten zum Herunterladen anbieten, wenn der Server Versionen aus der Mod-Datenbank nutzt.
 
 ## <img src="docs/icons/features.svg" width="24" height="24" align="top" alt=""> Funktionen
 
@@ -78,7 +66,7 @@ Ist die Mod nur auf dem Client, kannst du Servern ohne sie ganz normal beitreten
 
 ## <img src="docs/icons/install.svg" width="24" height="24" align="top" alt=""> Installieren
 
-1. Zwei Zips herunterladen: TRKS Guilds unter [Releases](https://github.com/TRKS-Collective/trks-guilds/releases), dazu [TRKS Core](https://github.com/TRKS-Collective/trks-core/releases), die gemeinsame Basis aller TRKS-Mods. Ohne sie startet TRKS Guilds nicht. **Server:** beide in den `Mods`-Ordner des Servers legen. **Client, freiwillig:** dieselben zwei Zips in `VintagestoryData/Mods` deines eigenen Spiels legen, in denselben Versionen wie auf dem Server. Im Einzelspieler reicht das allein.
+1. Zwei Zips herunterladen: TRKS Guilds unter [Releases](https://github.com/TRKS-Collective/trks-guilds/releases), dazu [TRKS Core](https://github.com/TRKS-Collective/trks-core/releases), die gemeinsame Basis aller TRKS-Mods. Ohne sie startet TRKS Guilds nicht. **Server:** beide in den `Mods`-Ordner des Servers legen. **Client:** jeder Spieler muss dieselben zwei Zips in `VintagestoryData/Mods` des eigenen Spiels legen, in denselben Versionen wie auf dem Server. Im Einzelspieler reicht das allein.
 2. Nutzt du TRKS Essentials 0.5.0 oder 0.6.0, aktualisiere es gleichzeitig auf 0.6.1 oder neuer.
 3. Spiel oder Server einmal starten. Dabei entsteht die Datei mit den Einstellungen.
 4. Bei späteren Updates die alten Zips löschen. Nach einem Update von TRKS Core das ganze Spiel neu starten.
@@ -99,15 +87,25 @@ Drück `Strg+P` oder gib `/guild` ein, um das Fenster zu öffnen. Die Taste kann
 | Homes | Bis zu zwei Gilden-Homes setzen und dorthin teleportieren. Auf Wunsch dürfen auch Verbündete sie benutzen. |
 | Allianzen | Andere Gilden anfragen, zustimmen oder eine Allianz beenden. |
 | Ränge | Ränge anlegen, benennen, sortieren und löschen und festlegen, was jeder darf. |
-| Verwalten | Eine Gilde gründen, eine Gruppe zur Gilde machen, sie umbenennen, eine Farbe wählen, sie verlassen oder auflösen. |
+| Grundstücke | Grundstücke anlegen, festlegen, wer dort was darf, sie erweitern, ihre Grenzen zeigen oder sie aufgeben. |
+| Verwalten | Eine Gilde gründen, eine Gruppe zur Gilde machen, sie umbenennen, eine Farbe wählen oder mischen, sie verlassen oder auflösen. |
 
 **Ränge.** Jede Gilde beginnt mit Offizier, Mitglied und Neuling unter dem Leiter. Du kannst sie ändern oder eigene anlegen, bis zu zehn. Diese Rechte lassen sich je Rang einschalten: Gilden-Homes benutzen, einladen, Mitglieder entfernen, Ränge vergeben, Gilden-Homes setzen, Allianzen schließen, Name und Farbe ändern, Ränge bearbeiten. Jeder kann nur vergeben und ändern, was unter ihm steht und was sein eigener Rang erlaubt. Neue Mitglieder beginnen mit dem untersten Rang. Die Leitung übergeben und die Gilde auflösen kann immer nur der Leiter.
 
-**Auf dem Bildschirm.** Die Namen deiner Gilde und deiner Verbündeten erscheinen in den Gildenfarben. Eine kleine Anzeige am Bildschirmrand zeigt das Leben deiner Mitglieder, bei mehr als acht die nächsten. In der Liste der Mitglieder kannst du sie zeigen oder ausblenden. Unter Verwalten öffnet „Anpassen ...“ ein kleines Fenster: Solange es offen ist, ziehst du die Anzeige mit der Maus an ihren Platz und wählst ihre Größe, wie durchsichtig der Hintergrund ist und ob jedes Mitglied eine oder zwei Zeilen bekommt.
+**Auf dem Bildschirm.** Die Namen deiner Gilde und deiner Verbündeten erscheinen in den Gildenfarben. Eine kleine Anzeige am Bildschirmrand zeigt das Leben deiner Mitglieder, bei mehr als acht die nächsten. In der Liste der Mitglieder kannst du sie zeigen oder ausblenden. So verschiebst du sie: Öffne dein Inventar, das Gildenfenster oder ein anderes Fenster, damit der Mauszeiger frei ist. Dann ziehst du die Anzeige mit der linken Maustaste an ihren Platz. Dort bleibt sie, auch nach einem Neustart. Unter Verwalten öffnet „Anpassen ...“ ein kleines Fenster. Dort wählst du ihre Größe, wie durchsichtig der Hintergrund ist und ob jedes Mitglied eine oder zwei Zeilen bekommt. „Zurücksetzen“ bringt sie an ihren ersten Platz zurück.
 
-**Pings auf der Karte.** Klick mit der mittleren Maustaste auf einen Ort der Karte. Alle Mitglieder deiner Gilde, die online sind, sehen dort 8 Sekunden lang eine Markierung mit deinem Namen, auf der Karte und auf der kleinen Karte, egal wie weit weg sie sind. Liegt der Ort außerhalb ihrer Karte, bleibt die Markierung am Rand in der richtigen Richtung. Nach drei Pings hintereinander musst du 10 Sekunden warten. Verbündete und Spieler ohne die Mod sehen sie nicht. Einen Ping in der Welt für alle in der Nähe gibt es in [TRKS Essentials](https://github.com/TRKS-Collective/trks-essentials).
+**Pings auf der Karte.** Klick mit der mittleren Maustaste auf einen Ort der Karte. Alle Mitglieder deiner Gilde, die online sind, sehen dort 8 Sekunden lang eine Markierung mit deinem Namen, auf der Karte und auf der kleinen Karte, egal wie weit weg sie sind. Liegt der Ort außerhalb ihrer Karte, bleibt die Markierung am Rand in der richtigen Richtung. Nach drei Pings hintereinander musst du 10 Sekunden warten. Verbündete sehen sie nicht. Einen Ping in der Welt für alle in der Nähe gibt es in [TRKS Essentials](https://github.com/TRKS-Collective/trks-essentials).
 
-**Gilde im Chat.** Hinter dem Namen steht die Gilde in ihrer Farbe: `Alva [Wolves]: Hallo`. Alle sehen das, auch ohne die Mod. Im Chat der eigenen Gilde fehlt sie, weil sie dort jeder kennt. Wer in mehreren Gilden ist, zeigt die, die im Fenster gewählt ist.
+**Grundstücke.** Öffne den Reiter „Grundstücke“ und klick auf „Neues Grundstück“. Das Fenster schließt sich und du hast den Markierstab in der Hand. Schau einen Block an, auch einen weit entfernten: Linksklick setzt die erste Ecke, Rechtsklick die gegenüberliegende. Die Fläche leuchtet in der Welt blau, oder rot, wenn etwas nicht passt, und eine kleine Anzeige sagt, wie groß sie ist. Mit einem weiteren Klick verschiebst du eine Ecke. Umschalt + Rechtsklick öffnet das Fenster wieder. Dort wählst du die Höhe, verschiebst einzelne Seiten, gibst einen Namen ein und sagst, was deine Gilde darf. „Grundstück anlegen“ speichert es, und der Markierstab verschwindet. „32 × 32 um mich“ markiert ohne Stab ein Quadrat um dich herum. Der Stab braucht einen freien Platz in der Schnellleiste.
+
+- **Ein Grundstück gehört immer einem Spieler**, nie der Gilde. Es zählt zu deiner eigenen Grenze und ist dasselbe, das du mit `/land` siehst.
+- **Rechte:** Wähl ein Grundstück und klick auf „Rechte und Name“. Such aus, für wen sie gelten: für deine Gilde, für alle ab einem Rang, für eine verbündete Gilde, für einen einzelnen Spieler oder für alle Spieler. Dann schaltest du ein, was sie dürfen: Türen, Truhen und Lager, Geräte, Ernten von reifen Feldfrüchten, Beeren und Obst, oder Bauen und Abbauen. Bauen schließt alles andere ein und geht nicht für alle Spieler. Rechte einer Gilde gelten für alle in ihrem Gruppenchat, auch für Gäste. Rechte eines Rangs gelten nur für Mitglieder.
+- **Erweitern** geht genauso wie ein neues Grundstück. Die neue Fläche muss das alte berühren.
+- **Verlässt jemand die Gilde** oder endet eine Allianz, ist das Grundstück für diese Gilde sofort gesperrt. Besitzer und Leiter bekommen eine Nachricht, auch später, wenn sie offline sind. Mit dem Link darin kann der Besitzer es wieder teilen.
+- **Auf der Karte** siehst du deine eigenen Grundstücke und die, auf denen du Rechte hast. Mit deiner Gilde geteilte haben die Gildenfarbe, die anderen sind weiß. Der Reiter „Grundstücke“ am Rand der Karte blendet sie aus.
+- **Mit einem Befehl:** `/guild land build` teilt das Grundstück, auf dem du stehst.
+
+**Gilde im Chat.** Hinter dem Namen steht die Gilde in ihrer Farbe: `Alva [Wolves]: Hallo`. Alle sehen das. Im Chat der eigenen Gilde fehlt sie, weil sie dort jeder kennt. Wer in mehreren Gilden ist, zeigt die, die im Fenster gewählt ist.
 
 **Kurze Hinweise.** Im Gilden-Chat steht, wenn ein Mitglied stirbt, einen anderen Rang bekommt oder eine Allianz beginnt oder endet. Jeder kann das für sich ausschalten. Die Meldungen über Beitritt und Verlassen kommen vom Spiel und bleiben immer.
 
@@ -119,12 +117,12 @@ Drück `Strg+P` oder gib `/guild` ein, um das Fenster zu öffnen. Die Taste kann
 - Gewöhnliche Gruppen bleiben, wie sie sind, und du kannst sie weiterhin im Fenster verwalten. Ihr Besitzer kann sie mit einem Knopf zur Gilde machen. Das lässt sich nicht zurücknehmen. Wer in dem Moment keiner Gilde beitreten kann, bleibt als Gast im Chat und kann später beitreten.
 - `/group` hält sich bei Gilden an die Ränge. `/group op` geht dort nicht, nimm stattdessen `/guild rank`.
 - Admins können Spieler weiterhin mit `/group addplayer` und `/group removeplayer` in eine Gilde setzen oder herausnehmen. Stufe 3 macht jemanden zum Leiter, zum Beispiel wenn der alte nicht mehr spielt.
-- Ränge anlegen, Allianzen schließen und die Farbe wählen geht nur im Fenster, deshalb sollte mindestens der Leiter die Mod auch bei sich installieren. Alles andere geht auch mit den Befehlen unten und mit `/group`.
+- Ränge anlegen, Allianzen schließen und die Farbe wählen geht nur im Fenster. Alles andere geht auch mit den Befehlen unten und mit `/group`.
 - Namen von Gilden dürfen nur A bis Z, Zahlen und `_` enthalten.
 
 | Befehl | Was er macht |
 |---|---|
-| `/guild` | Öffnet das Fenster. Ohne diese Mod und TRKS Core bei dir zeigt er die Mitglieder im Chat. |
+| `/guild` | Öffnet das Fenster. |
 | `/guild home {Name}` | Teleportiert dich zu einem Gilden-Home. |
 | `/guild sethome {Name}`, `/guild delhome {Name}` | Setzt oder löscht ein Gilden-Home. |
 | `/guild create {Name}` | Gründet eine Gilde. |
@@ -132,6 +130,7 @@ Drück `Strg+P` oder gib `/guild` ein, um das Fenster zu öffnen. Die Taste kann
 | `/guild join` | Macht dich zum Mitglied, wenn du nur Gast bist. |
 | `/guild rank {Spieler} {Rang}` | Gibt einem Mitglied einen Rang. |
 | `/guild leader {Spieler}` | Übergibt die Leitung, nachdem du es bestätigt hast. |
+| `/guild land {none\|use\|build}` | Teilt das Grundstück, auf dem du stehst, mit deiner Gilde: gar nicht, zum Benutzen und Ernten oder auch zum Bauen. |
 | `/guild notices {on\|off}` | Schaltet die kurzen Hinweise ein oder aus. |
 
 Jeder Befehl hat auch einen langen Namen, der mit `/trks-guilds` beginnt: `/trks-guilds home` macht dasselbe wie `/guild home`. Die langen Namen gehen immer. Belegt eine andere Mod schon einen kurzen, fehlt nur dieser, und die Startmeldung in der Server-Konsole sagt es dir. `/trks-guilds open` öffnet das Fenster, und `/trks-guilds` allein listet die Befehle auf.
@@ -164,6 +163,8 @@ Admins können sie auch im Spiel ändern, ohne die Datei anzufassen: `/op-trks g
   "MapPingSeconds": 8,
   "MapPingMaxInARow": 3,
   "MapPingPauseSeconds": 10,
+  "Claims": true,
+  "ClaimsOnMap": true,
   "MaxHomes": 2,
   "HomeCooldownSeconds": 0,
   "MaxGuildsPerPlayer": 1,
@@ -180,6 +181,8 @@ Admins können sie auch im Spiel ändern, ohne die Datei anzufassen: `/op-trks g
 | `MapPingSeconds` | `8` | Sekunden, bis ein Ping von der Karte verschwindet. |
 | `MapPingMaxInARow` | `3` | Wie viele Pings hintereinander erlaubt sind, bevor ein Spieler warten muss. |
 | `MapPingPauseSeconds` | `10` | Sekunden, die er dann wartet. `0` schaltet das ab. |
+| `Claims` | `true` | Mitglieder können Grundstücke im Gildenfenster anlegen und mit der Gilde teilen. Schaltest du es aus, bleiben vorhandene, wie sie sind. |
+| `ClaimsOnMap` | `true` | Zeigt eigene und geteilte Grundstücke auf der Karte. |
 | `MaxHomes` | `2` | Wie viele Homes eine Gilde haben kann, höchstens 2. `0` schaltet sie aus. |
 | `HomeCooldownSeconds` | `0` | Wartezeit zwischen zwei Teleports zu einem Gilden-Home. |
 | `MaxGuildsPerPlayer` | `1` | In wie vielen Gilden ein Spieler gleichzeitig sein kann. |
@@ -199,6 +202,7 @@ Mit `/op-trks debug on` probieren Admins aus, was sonst eine neue Version oder a
 | `/op-trks debug guild-health` | Zeigt 30 Sekunden lang vier erfundene Mitglieder in der Lebensanzeige. |
 | `/op-trks debug map-ping` | Zeigt den Ping eines erfundenen Mitglieds auf deiner Karte. Nur du siehst ihn. |
 | `/op-trks debug guild-notices` | Zeigt die Hinweise aus dem Gilden-Chat mit erfundenen Namen, im allgemeinen Chat. |
+| `/op-trks debug guild-claims` | Zeigt die Hinweise zu gesperrten Grundstücken mit erfundenen Namen im allgemeinen Chat. |
 | `/op-trks debug guild-chat` | Zeigt den Gildennamen im Chat in allen Farben. |
 | `/op-trks debug popup` | Das Update-Popup mit erfundenen Versionen. |
 | `/op-trks debug chat` | Die Chatmeldung mit erfundenen Versionen. |

@@ -24,6 +24,9 @@ public class TrksGuildsModSystem : ModSystem
     private GuildModule? guilds;
     private GuildClient? client;
 
+    /// <summary>In the ObjectCache of the game: a function that says whether two players are in the same guild. TRKS Companions uses it, never rename it.</summary>
+    private const string SameGuildKey = "trksguilds-sameguild";
+
     // After TRKS Essentials (11), so it is clear whether an old version of it already runs the guilds.
     public override double ExecuteOrder() => 12;
 
@@ -41,10 +44,10 @@ public class TrksGuildsModSystem : ModSystem
         var commands = new ModCommands(api, Mod, PlayerText.Texts, "trks-guilds", "guilds");
         guilds = new GuildModule(api, settings.Current, commands, new SafeTeleport(api), Mod.Logger);
         guilds.Start();
+        api.ObjectCache[SameGuildKey] = (System.Func<string, string, bool>)guilds.AreInSameGuild;
         commands.UseSettings(settings);
     }
 
-    /// <summary>Only runs for players who installed the mod. Everybody else can join and use the commands.</summary>
     public override void StartClientSide(ICoreClientAPI api)
     {
         client = new GuildClient(api, Mod.Logger);

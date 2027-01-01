@@ -1,28 +1,18 @@
 | Wo | Installieren? | Was es bewirkt |
 | --- | --- | --- |
 | **Server** | **Pflicht** | Ohne die Mod auf dem Server funktioniert nichts. |
-| **Client** (dein eigenes Spiel) | **Freiwillig**, empfohlen | Bringt das Fenster, die Lebensanzeige und farbige Namen dazu. Wer sie nicht hat, kann trotzdem beitreten. |
+| **Client** (dein eigenes Spiel) | **Pflicht** | Der Markierstab für Grundstücke ist ein neuer Gegenstand und braucht die Mod in jedem Spiel. Ohne sie kannst du nicht beitreten. |
 | **Einzelspieler** | **Einmal installieren** | Dein Spiel ist zugleich der Server, daher funktioniert alles. |
 
 Sie braucht [TRKS Core](https://github.com/TRKS-Collective/trks-core/blob/main/README.de.md), die gemeinsame Basis aller TRKS-Mods, überall, wo du sie installierst. Version 0.1.0 braucht Core noch nicht.
 
-Was wo funktioniert:
+> **Bis 0.2.0** war die Mod im eigenen Spiel freiwillig.
 
-| Funktion | Mod nur auf dem Server | Auch auf dem Client |
-| --- | --- | --- |
-| **Deine Gilde** | `/guild` und `/group` | + Gildenfenster (`Strg+P`) |
-| **Ränge** | Ränge geben mit `/guild rank` | + Ränge anlegen und ihre Rechte festlegen |
-| **Gilden-Homes** | `/guild home`, `/guild sethome`, `/guild delhome` | + im Fenster, auch für Verbündete |
-| **Allianzen und Farben** | Sie gelten für alle | + im Fenster anfragen, zustimmen und wählen |
-| **Auf dem Bildschirm** | Nichts | + Lebensanzeige, farbige Namen, Pings auf der Karte |
-| **Admins** | `/op-trks guilds`, `/op-trks reload guilds` | Nichts weiter nötig |
-| **Chat** | `/help guilds` | + `.guild` geht wie `/guild` |
-
-Ist die Mod nur auf dem Client, kannst du Servern ohne sie ganz normal beitreten. Das Spiel schaltet sie dort ab.
+Alle auf dem Server brauchen TRKS Guilds und TRKS Core, in denselben Versionen wie auf dem Server. Das Spiel kann sie beim Beitreten zum Herunterladen anbieten, wenn der Server Versionen aus der Mod-Datenbank nutzt.
 
 ## Installieren
 
-1. Zwei Zips herunterladen: TRKS Guilds unter [Releases](https://github.com/TRKS-Collective/trks-guilds/releases), dazu [TRKS Core](https://github.com/TRKS-Collective/trks-core/releases), die gemeinsame Basis aller TRKS-Mods. Ohne sie startet TRKS Guilds nicht. **Server:** beide in den `Mods`-Ordner des Servers legen. **Client, freiwillig:** dieselben zwei Zips in `VintagestoryData/Mods` deines eigenen Spiels legen, in denselben Versionen wie auf dem Server. Im Einzelspieler reicht das allein.
+1. Zwei Zips herunterladen: TRKS Guilds unter [Releases](https://github.com/TRKS-Collective/trks-guilds/releases), dazu [TRKS Core](https://github.com/TRKS-Collective/trks-core/releases), die gemeinsame Basis aller TRKS-Mods. Ohne sie startet TRKS Guilds nicht. **Server:** beide in den `Mods`-Ordner des Servers legen. **Client:** jeder Spieler muss dieselben zwei Zips in `VintagestoryData/Mods` des eigenen Spiels legen, in denselben Versionen wie auf dem Server. Im Einzelspieler reicht das allein.
 2. Nutzt du TRKS Essentials 0.5.0 oder 0.6.0, aktualisiere es gleichzeitig auf 0.6.1 oder neuer.
 3. Spiel oder Server einmal starten. Dabei entsteht die Datei mit den Einstellungen.
 4. Bei späteren Updates die alten Zips löschen. Nach einem Update von TRKS Core das ganze Spiel neu starten.

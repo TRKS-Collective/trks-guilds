@@ -12,6 +12,8 @@ Admins can also change them in the game, without touching the file: `/op-trks gu
   "MapPingSeconds": 8,
   "MapPingMaxInARow": 3,
   "MapPingPauseSeconds": 10,
+  "Claims": true,
+  "ClaimsOnMap": true,
   "MaxHomes": 2,
   "HomeCooldownSeconds": 0,
   "MaxGuildsPerPlayer": 1,
@@ -28,6 +30,8 @@ Admins can also change them in the game, without touching the file: `/op-trks gu
 | `MapPingSeconds` | `8` | Seconds until a ping disappears from the map. |
 | `MapPingMaxInARow` | `3` | How many pings in a row are allowed before a player has to wait. |
 | `MapPingPauseSeconds` | `10` | Seconds of that wait. `0` switches it off. |
+| `Claims` | `true` | Lets members make claims in the guild window and share them with the guild. Claims that exist stay as they are if you switch it off. |
+| `ClaimsOnMap` | `true` | Shows own and shared claims on the map. |
 | `MaxHomes` | `2` | How many homes a guild can have, at most 2. `0` switches them off. |
 | `HomeCooldownSeconds` | `0` | Wait between two uses of a guild home. |
 | `MaxGuildsPerPlayer` | `1` | How many guilds a player can be in at the same time. |

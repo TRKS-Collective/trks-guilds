@@ -10,7 +10,7 @@
   <a href="https://github.com/TRKS-Collective/trks-guilds/releases"><img src="https://img.shields.io/github/v/release/TRKS-Collective/trks-guilds?include_prereleases&amp;label=Version&amp;color=f08c00&amp;style=for-the-badge&amp;labelColor=2b3040&amp;logo=data:image/svg%2Bxml;base64,PHN2ZyBmaWxsPSJ3aGl0ZSIgdmlld0JveD0iMCAwIDI0IDI0IiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTAuOTA0MiAyLjEwMDI1TDIwLjgwMzcgMy41MTQ0NkwyMi4yMTc5IDEzLjQxNEwxMy4wMjU1IDIyLjYwNjNDMTIuNjM1IDIyLjk5NjkgMTIuMDAxOSAyMi45OTY5IDExLjYxMTMgMjIuNjA2M0wxLjcxMTg0IDEyLjcwNjlDMS4zMjEzMSAxMi4zMTYzIDEuMzIxMzEgMTEuNjgzMiAxLjcxMTg0IDExLjI5MjZMMTAuOTA0MiAyLjEwMDI1Wk0xMS42MTEzIDQuMjIxNTdMMy44MzMxNiAxMS45OTk3TDEyLjMxODQgMjAuNDg1TDIwLjA5NjYgMTIuNzA2OUwxOS4wMzYgNS4yODIyM0wxMS42MTEzIDQuMjIxNTdaTTEzLjczMjcgMTAuNTg1NUMxMi45NTE2IDkuODA0NDggMTIuOTUxNiA4LjUzODE1IDEzLjczMjcgNy43NTcxQzE0LjUxMzcgNi45NzYwNiAxNS43OCA2Ljk3NjA2IDE2LjU2MTEgNy43NTcxQzE3LjM0MjEgOC41MzgxNSAxNy4zNDIxIDkuODA0NDggMTYuNTYxMSAxMC41ODU1QzE1Ljc4IDExLjM2NjYgMTQuNTEzNyAxMS4zNjY2IDEzLjczMjcgMTAuNTg1NVoiLz48L3N2Zz4%3D" alt="Version"></a>
   <a href="https://github.com/TRKS-Collective/trks-guilds/releases"><img src="https://img.shields.io/github/downloads/TRKS-Collective/trks-guilds/total?label=Downloads&amp;color=0ea5d9&amp;style=for-the-badge&amp;labelColor=2b3040&amp;logo=data:image/svg%2Bxml;base64,PHN2ZyBmaWxsPSJ3aGl0ZSIgdmlld0JveD0iMCAwIDI0IDI0IiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTMgMTBIMThMMTIgMTZMNiAxMEgxMVYzSDEzVjEwWk00IDE5SDIwVjEySDIyVjIwQzIyIDIwLjU1MjMgMjEuNTUyMyAyMSAyMSAyMUgzQzIuNDQ3NzIgMjEgMiAyMC41NTIzIDIgMjBWMTJINFYxOVoiLz48L3N2Zz4%3D" alt="Downloads"></a>
   <a href="https://www.vintagestory.at/"><img src="https://img.shields.io/badge/Vintage_Story-1.23.0--pre.5-8b3ff0?style=for-the-badge&amp;labelColor=2b3040&amp;logo=data:image/svg%2Bxml;base64,PHN2ZyBmaWxsPSJ3aGl0ZSIgdmlld0JveD0iMCAwIDI0IDI0IiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTcgNEMyMC4zMTM3IDQgMjMgNi42ODYyOSAyMyAxMFYxNEMyMyAxNy4zMTM3IDIwLjMxMzcgMjAgMTcgMjBIN0MzLjY4NjI5IDIwIDEgMTcuMzEzNyAxIDE0VjEwQzEgNi42ODYyOSAzLjY4NjI5IDQgNyA0SDE3Wk0xNyA2SDdDNC44NTc4IDYgMy4xMDg5MiA3LjY4Mzk3IDMuMDA0OSA5LjgwMDM2TDMgMTBWMTRDMyAxNi4xNDIyIDQuNjgzOTcgMTcuODkxMSA2LjgwMDM2IDE3Ljk5NTFMNyAxOEgxN0MxOS4xNDIyIDE4IDIwLjg5MTEgMTYuMzE2IDIwLjk5NTEgMTQuMTk5NkwyMSAxNFYxMEMyMSA3Ljg1NzggMTkuMzE2IDYuMTA4OTIgMTcuMTk5NiA2LjAwNDlMMTcgNlpNMTAgOVYxMUgxMlYxM0g5Ljk5OUwxMCAxNUg4TDcuOTk5IDEzSDZWMTFIOFY5SDEwWk0xOCAxM1YxNUgxNlYxM0gxOFpNMTYgOVYxMUgxNFY5SDE2WiIvPjwvc3ZnPg%3D%3D" alt="Vintage Story: 1.23.0-pre.5"></a>
-  <img src="https://img.shields.io/badge/Side-Server_+_optional_client-0ea5d9?style=for-the-badge&amp;labelColor=2b3040&amp;logo=data:image/svg%2Bxml;base64,PHN2ZyBmaWxsPSJ3aGl0ZSIgdmlld0JveD0iMCAwIDI0IDI0IiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNNSAxMUgxOVY1SDVWMTFaTTIxIDRWMjBDMjEgMjAuNTUyMyAyMC41NTIzIDIxIDIwIDIxSDRDMy40NDc3MiAyMSAzIDIwLjU1MjMgMyAyMFY0QzMgMy40NDc3MiAzLjQ0NzcyIDMgNCAzSDIwQzIwLjU1MjMgMyAyMSAzLjQ0NzcyIDIxIDRaTTE5IDEzSDVWMTlIMTlWMTNaTTcgMTVIMTBWMTdIN1YxNVpNNyA3SDEwVjlIN1Y3WiIvPjwvc3ZnPg%3D%3D" alt="Side: Server, optional on the client">
+  <img src="https://img.shields.io/badge/Side-Server_+_client-0ea5d9?style=for-the-badge&amp;labelColor=2b3040&amp;logo=data:image/svg%2Bxml;base64,PHN2ZyBmaWxsPSJ3aGl0ZSIgdmlld0JveD0iMCAwIDI0IDI0IiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNNSAxMUgxOVY1SDVWMTFaTTIxIDRWMjBDMjEgMjAuNTUyMyAyMC41NTIzIDIxIDIwIDIxSDRDMy40NDc3MiAyMSAzIDIwLjU1MjMgMyAyMFY0QzMgMy40NDc3MiAzLjQ0NzcyIDMgNCAzSDIwQzIwLjU1MjMgMyAyMSAzLjQ0NzcyIDIxIDRaTTE5IDEzSDVWMTlIMTlWMTNaTTcgMTVIMTBWMTdIN1YxNVpNNyA3SDEwVjlIN1Y3WiIvPjwvc3ZnPg%3D%3D" alt="Side: Server, optional on the client">
   <img src="https://img.shields.io/badge/.NET-10-8b3ff0?style=for-the-badge&amp;labelColor=2b3040&amp;logo=data:image/svg%2Bxml;base64,PHN2ZyBmaWxsPSJ3aGl0ZSIgdmlld0JveD0iMCAwIDI0IDI0IiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMjQgMTJMMTguMzQzMSAxNy42NTY5TDE2LjkyODkgMTYuMjQyNkwyMS4xNzE2IDEyTDE2LjkyODkgNy43NTczNkwxOC4zNDMxIDYuMzQzMTVMMjQgMTJaTTIuODI4NDMgMTJMNy4wNzEwNyAxNi4yNDI2TDUuNjU2ODUgMTcuNjU2OUwwIDEyTDUuNjU2ODUgNi4zNDMxNUw3LjA3MTA3IDcuNzU3MzZMMi44Mjg0MyAxMlpNOS43ODg0NSAyMUg3LjY2MDA5TDE0LjIxMTYgM0gxNi4zMzk5TDkuNzg4NDUgMjFaIi8%2BPC9zdmc%2B" alt=".NET: 10">
   <a href="https://discord.gg/jAdVBVCfq"><img src="https://img.shields.io/badge/Discord-Join_us-8b3ff0?style=for-the-badge&amp;labelColor=2b3040&amp;logo=discord&amp;logoColor=white" alt="Discord: Join us"></a>
   <a href="https://github.com/TRKS-Collective"><img src="https://img.shields.io/badge/GitHub-TRKS--Collective-f08c00?style=for-the-badge&amp;labelColor=2b3040&amp;logo=github&amp;logoColor=white" alt="GitHub: TRKS-Collective"></a>
@@ -24,22 +24,10 @@
 | Where | Install it? | What it does |
 | --- | --- | --- |
 | **Server** | **Required** | Without the mod on the server, nothing works. |
-| **Client** (your own game) | **Optional**, recommended | Adds the window, the health display and coloured names. Players without it can still join. |
+| **Client** (your own game) | **Required** | The claim marker is a new item and needs the mod in every game. Without it you cannot join. |
 | **Single player** | **Install it once** | Your game is the server too, so everything works. |
 
-What works where:
-
-| Feature | Mod only on the server | Also on the client |
-| --- | --- | --- |
-| **Your guild** | `/guild` and `/group` | + guild window (`Ctrl+P`) |
-| **Ranks** | Give ranks with `/guild rank` | + create ranks and choose their rights |
-| **Guild homes** | `/guild home`, `/guild sethome`, `/guild delhome` | + in the window, also open to allies |
-| **Alliances and colours** | They count for everyone | + ask, agree and choose in the window |
-| **On the screen** | Nothing | + health display, coloured names, pings on the map |
-| **Admins** | `/op-trks guilds`, `/op-trks reload guilds` | Nothing more needed |
-| **Chat** | `/help guilds` | + `.guild` works like `/guild` |
-
-If the mod is only on the client, you can join servers without it as usual. The game switches it off there.
+Everybody on the server needs TRKS Guilds and TRKS Core, in the same versions as on the server. The game can offer to download them when you join, if the server uses versions from the mod database.
 
 ## <img src="docs/icons/features.svg" width="24" height="24" align="top" alt=""> Features
 
@@ -78,7 +66,7 @@ If the mod is only on the client, you can join servers without it as usual. The 
 
 ## <img src="docs/icons/install.svg" width="24" height="24" align="top" alt=""> Install
 
-1. Download two zips: TRKS Guilds from the [releases](https://github.com/TRKS-Collective/trks-guilds/releases), and [TRKS Core](https://github.com/TRKS-Collective/trks-core/releases), the shared base of all TRKS mods. Without it TRKS Guilds does not start. **Server:** put both into the `Mods` folder of the server. **Client, optional:** put the same two zips into `VintagestoryData/Mods` of your own game, in the same versions as on the server. For single player, only there.
+1. Download two zips: TRKS Guilds from the [releases](https://github.com/TRKS-Collective/trks-guilds/releases), and [TRKS Core](https://github.com/TRKS-Collective/trks-core/releases), the shared base of all TRKS mods. Without it TRKS Guilds does not start. **Server:** put both into the `Mods` folder of the server. **Client:** every player puts the same two zips into `VintagestoryData/Mods` of their own game, in the same versions as on the server. For single player, only there.
 2. If you use TRKS Essentials 0.5.0 or 0.6.0, update it to 0.6.1 or newer at the same time.
 3. Start the game or server once. The settings file is created.
 4. When you update later, delete the old zips. After an update of TRKS Core, restart the whole game.
@@ -99,15 +87,25 @@ Press `Ctrl+P` or type `/guild` to open the window. You can change the key in th
 | Homes | Set up to two guild homes and teleport to them. If you like, allies may use them too. |
 | Alliances | Ask other guilds, agree, or end an alliance. |
 | Ranks | Create, name, sort and delete ranks, and choose what each one may do. |
-| Manage | Found a guild, turn a group into one, rename it, choose a colour, leave or disband it. |
+| Claims | Mark claims, set who may do what there, extend them, show their borders or give them up. |
+| Manage | Found a guild, turn a group into one, rename it, choose or mix a colour, leave or disband it. |
 
 **Ranks.** Every guild starts with Officer, Member and Recruit below the leader. You can change them or create your own, up to ten. These rights can be switched on for each rank: use guild homes, invite, remove members, give ranks, set guild homes, make alliances, change name and colour, edit ranks. Everybody can only give and change what stands below them and what their own rank allows. New members start with the lowest rank. Handing over the leadership and disbanding is always up to the leader.
 
-**On the screen.** The names of your guild and of your allies appear in the guild colours. A small display at the edge of the screen shows the health of your members, with more than eight members the nearest ones. You can show or hide it in the list of members. Under Manage, "Adjust ..." opens a small window: while it is open, drag the display with the mouse to where you want it, and choose its size, how transparent the background is, and whether each member takes one line or two.
+**On the screen.** The names of your guild and of your allies appear in the guild colours. A small display at the edge of the screen shows the health of your members, with more than eight members the nearest ones. You can show or hide it in the list of members. To move it, open your inventory, the guild window or another window, so the mouse pointer is free. Then drag the display with the left mouse button to where you want it. It stays there, also after a restart. Under Manage, "Adjust ..." opens a small window for its size, how transparent the background is, and whether each member takes one line or two. "Reset" puts it back in its first place.
 
-**Pings on the map.** Click a place on the map with the middle mouse button. All members of your guild who are online see a mark there with your name for 8 seconds, on the map and on the small map, no matter how far away they are. If the place is outside their map, the mark stays at the edge in the right direction. After three pings in a row you have to wait 10 seconds. Allies and players without the mod do not see it. For a ping in the world, for everyone nearby, there is [TRKS Essentials](https://github.com/TRKS-Collective/trks-essentials).
+**Pings on the map.** Click a place on the map with the middle mouse button. All members of your guild who are online see a mark there with your name for 8 seconds, on the map and on the small map, no matter how far away they are. If the place is outside their map, the mark stays at the edge in the right direction. After three pings in a row you have to wait 10 seconds. Allies do not see it. For a ping in the world, for everyone nearby, there is [TRKS Essentials](https://github.com/TRKS-Collective/trks-essentials).
 
-**Guild in the chat.** The guild stands behind the name in its colour: `Alva [Wolves]: Hello`. Everyone sees it, even without the mod. In the chat of the guild itself it is left out, because everybody there knows it. Whoever is in several guilds shows the one selected in the window.
+**Claims.** Open the tab "Claims" and click "New claim". The window closes and you get the claim marker in your hand. Look at a block, also far away: a left click sets the first corner, a right click the opposite one. The area glows blue in the world, or red if something is wrong, and a small panel says how big it is. Another click moves a corner. Shift + right click opens the window again. There you choose the height, move single sides, give it a name and say what your guild may do. "Create the claim" saves it, and the marker goes away. "32 × 32 here" marks a square around you without the marker. The marker needs a free slot in your hotbar.
+
+- **A claim always belongs to one player**, never to the guild. It counts towards your own limit, and it is the same claim you see in `/land`.
+- **Rights:** select a claim and click "Rights and name". Choose for whom they count: your guild, everybody from a rank up, an allied guild, a single player, or all players. Then switch on what they may do: doors, chests and storage, devices, harvest ripe crops, berries and fruit, or build and break. Building includes everything else, and it is not possible for all players. Rights of a guild count for everyone in its group chat, guests included. Rights of a rank count only for members.
+- **Extend** works like a new claim. The new area has to touch the old one.
+- **When somebody leaves** or an alliance ends, the claim is closed for that guild right away. Owner and leader get a message, also later if they are offline. With the link in it, the owner can share the claim again.
+- **On the map** you see your own claims and those where you have rights. The ones shared with your guild have the guild colour, the others are white. The tab "Claims" at the edge of the map hides them.
+- **With a command:** `/guild land build` shares the claim you stand on.
+
+**Guild in the chat.** The guild stands behind the name in its colour: `Alva [Wolves]: Hello`. Everyone sees it. In the chat of the guild itself it is left out, because everybody there knows it. Whoever is in several guilds shows the one selected in the window.
 
 **Short messages.** The guild chat tells you when a member dies, gets another rank, or when an alliance starts or ends. Everybody can switch that off for themselves. The messages about joining and leaving come from the game and always stay.
 
@@ -119,12 +117,12 @@ Press `Ctrl+P` or type `/guild` to open the window. You can change the key in th
 - Ordinary groups stay as they are, and you can still manage them in the window. Their owner can turn them into a guild with one button. This cannot be undone. Whoever cannot join a guild at that moment stays as a guest in the chat and can join later.
 - `/group` follows the ranks when it is used for a guild. `/group op` does not work there, use `/guild rank` instead.
 - Admins can still put players into a guild or take them out with `/group addplayer` and `/group removeplayer`. Level 3 makes somebody the leader, for example if the old one no longer plays.
-- Creating ranks, making alliances and choosing a colour need the window, so at least the leader should install the mod too. Everything else also works with the commands below and with `/group`.
+- Creating ranks, making alliances and choosing a colour need the window. Everything else also works with the commands below and with `/group`.
 - Names of guilds may only use A to Z, numbers and `_`.
 
 | Command | What it does |
 |---|---|
-| `/guild` | Opens the window. Without this mod and TRKS Core on your side, it lists the members in the chat. |
+| `/guild` | Opens the window. |
 | `/guild home {name}` | Teleports you to a guild home. |
 | `/guild sethome {name}`, `/guild delhome {name}` | Sets or deletes a guild home. |
 | `/guild create {name}` | Founds a guild. |
@@ -132,6 +130,7 @@ Press `Ctrl+P` or type `/guild` to open the window. You can change the key in th
 | `/guild join` | Makes you a member if you are only a guest. |
 | `/guild rank {player} {rank}` | Gives a member a rank. |
 | `/guild leader {player}` | Hands over the leadership, after you confirm it. |
+| `/guild land {none\|use\|build}` | Shares the claim you stand on with your guild: not at all, to use everything and harvest, or also to build. |
 | `/guild notices {on\|off}` | Switches the short messages on or off. |
 
 Every command also has a long name that starts with `/trks-guilds`: `/trks-guilds home` does the same as `/guild home`. The long names always work. If another mod already uses a short name, only that one is missing, and the start message in the server console tells you. `/trks-guilds open` opens the window, and `/trks-guilds` alone lists the commands.
@@ -164,6 +163,8 @@ Admins can also change them in the game, without touching the file: `/op-trks gu
   "MapPingSeconds": 8,
   "MapPingMaxInARow": 3,
   "MapPingPauseSeconds": 10,
+  "Claims": true,
+  "ClaimsOnMap": true,
   "MaxHomes": 2,
   "HomeCooldownSeconds": 0,
   "MaxGuildsPerPlayer": 1,
@@ -180,6 +181,8 @@ Admins can also change them in the game, without touching the file: `/op-trks gu
 | `MapPingSeconds` | `8` | Seconds until a ping disappears from the map. |
 | `MapPingMaxInARow` | `3` | How many pings in a row are allowed before a player has to wait. |
 | `MapPingPauseSeconds` | `10` | Seconds of that wait. `0` switches it off. |
+| `Claims` | `true` | Lets members make claims in the guild window and share them with the guild. Claims that exist stay as they are if you switch it off. |
+| `ClaimsOnMap` | `true` | Shows own and shared claims on the map. |
 | `MaxHomes` | `2` | How many homes a guild can have, at most 2. `0` switches them off. |
 | `HomeCooldownSeconds` | `0` | Wait between two uses of a guild home. |
 | `MaxGuildsPerPlayer` | `1` | How many guilds a player can be in at the same time. |
@@ -199,6 +202,7 @@ With `/op-trks debug on` admins can try what otherwise needs a new version or ot
 | `/op-trks debug guild-health` | Shows four invented members in the health display for 30 seconds. |
 | `/op-trks debug map-ping` | Shows a ping of an invented member on your map. Only you see it. |
 | `/op-trks debug guild-notices` | Shows the messages of the guild chat with invented names, in the general chat. |
+| `/op-trks debug guild-claims` | Shows the messages about closed claims with invented names, in the general chat. |
 | `/op-trks debug guild-chat` | Shows the guild name in the chat in all colours. |
 | `/op-trks debug popup` | The update popup with invented versions. |
 | `/op-trks debug chat` | The chat message with invented versions. |

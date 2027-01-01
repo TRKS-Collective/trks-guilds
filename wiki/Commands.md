@@ -4,7 +4,7 @@
 
 | Command | What it does |
 |---|---|
-| `/guild` | Opens the window. Without this mod and TRKS Core on your side, it lists the members in the chat. |
+| `/guild` | Opens the window. Up to 0.2.0: without this mod and TRKS Core on your side, it lists the members in the chat. |
 | `/guild home {name}` | Teleports you to a guild home. |
 | `/guild sethome {name}`, `/guild delhome {name}` | Sets or deletes a guild home. |
 | `/guild create {name}` | Founds a guild. |
@@ -12,6 +12,7 @@
 | `/guild join` | Makes you a member if you are only a guest. |
 | `/guild rank {player} {rank}` | Gives a member a rank. |
 | `/guild leader {player}` | Hands over the leadership, after you confirm it. |
+| `/guild land {none\|use\|build}` | Shares the claim you stand on with your guild: not at all, to use everything and harvest, or also to build. |
 | `/guild notices {on\|off}` | Switches the short messages on or off. |
 
 `/party` opens the window too. `/help guilds` lists all commands. With the mod in your own game, `.guild` works like `/guild`.

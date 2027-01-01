@@ -1,6 +1,6 @@
 ## Welche Version beschreibt dieses Wiki?
 
-Version **0.2.0**, die [neueste zum Herunterladen](https://github.com/TRKS-Collective/trks-guilds/releases/tag/v0.2.0). Neu seit 0.1.0:
+Version **0.3.0**, die [neueste zum Herunterladen](https://github.com/TRKS-Collective/trks-guilds/releases/tag/v0.3.0). Neu in 0.3.0: Ecken von Grundstücken mit dem Markierstab setzen, feinere Rechte dafür, eigene Gildenfarben, und jeder Spieler braucht die Mod. Außerdem: Grundstücke im Gildenfenster anlegen und teilen, auch auf der Karte. Und du kannst die Lebensanzeige direkt mit der Maus verschieben. Neu in 0.2.0:
 
 - Die Mod braucht [TRKS Core](https://github.com/TRKS-Collective/trks-core/blob/main/README.de.md), die gemeinsame Basis aller TRKS-Mods
 - Lange Namen für alle Befehle, zum Beispiel `/trks-guilds home`
@@ -38,6 +38,7 @@ Mit `/op-trks debug on` probieren Admins aus, was sonst eine neue Version oder a
 | `/op-trks debug guild-health` | Zeigt 30 Sekunden lang vier erfundene Mitglieder in der Lebensanzeige. |
 | `/op-trks debug map-ping` | Zeigt den Ping eines erfundenen Mitglieds auf deiner Karte. Nur du siehst ihn. |
 | `/op-trks debug guild-notices` | Zeigt die Hinweise aus dem Gilden-Chat mit erfundenen Namen, im allgemeinen Chat. |
+| `/op-trks debug guild-claims` | Zeigt die Hinweise zu gesperrten Grundstücken mit erfundenen Namen im allgemeinen Chat. |
 | `/op-trks debug guild-chat` | Zeigt den Gildennamen im Chat in allen Farben. |
 | `/op-trks debug popup` | Das Update-Popup mit erfundenen Versionen. |
 | `/op-trks debug chat` | Die Chatmeldung mit erfundenen Versionen. |

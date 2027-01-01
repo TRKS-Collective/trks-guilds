@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using ProtoBuf;
+using TrksGuilds.Claims;
 using Vintagestory.API.Common;
 
 namespace TrksGuilds.Guild;
@@ -10,7 +11,7 @@ public static class GuildNetwork
     public const string ChannelName = "trksguilds";
 
     // Order matters, it has to be the same on both sides.
-    public static readonly Type[] MessageTypes = [typeof(GuildRequest), typeof(GuildState), typeof(GuildReply), typeof(GuildOverview), typeof(GuildPingRequest), typeof(GuildPing)];
+    public static readonly Type[] MessageTypes = [typeof(GuildRequest), typeof(GuildState), typeof(GuildReply), typeof(GuildOverview), typeof(GuildPingRequest), typeof(GuildPing), typeof(ClaimMapState), typeof(ClaimMarkState), typeof(ClaimRightsState)];
 }
 
 public enum GuildAction
@@ -41,7 +42,7 @@ public enum GuildAction
     /// <summary>A guest becomes a member.</summary>
     Join = 31,
     HandOver = 32,
-    /// <summary>Value is the index in GuildColors.</summary>
+    /// <summary>Value is a number of GuildColors.</summary>
     SetColor = 33,
     /// <summary>Give the member called Name the rank Value.</summary>
     AssignRank = 34,
@@ -64,7 +65,35 @@ public enum GuildAction
     GoHome = 44,
     SetHomesForAllies = 45,
     /// <summary>Whether the player wants the short messages in the guild chat.</summary>
-    SetNotices = 46
+    SetNotices = 46,
+
+    // Only for guilds, about claims. Name is the key of the claim. ClaimsModule does all of them.
+    /// <summary>Give the ClaimReceiver called Receiver the ClaimRights Value.</summary>
+    ShareClaim = 50,
+    /// <summary>Show the borders in the world.</summary>
+    ShowClaim = 51,
+    /// <summary>Start to mark a new claim.</summary>
+    ClaimNew = 52,
+    /// <summary>Start to mark an area that is added to a claim.</summary>
+    ClaimExtend = 53,
+    ClaimFree = 54,
+    /// <summary>Corner Value (1 or 2) is the block X, Y, Z. Also starts a new claim if there is none, because it comes from the marker.</summary>
+    ClaimCorner = 55,
+    /// <summary>Mark an area of a fixed size around the player.</summary>
+    ClaimAround = 56,
+    /// <summary>Value is the ClaimHeight.</summary>
+    ClaimHeight = 57,
+    /// <summary>Move the side called Name by Value blocks.</summary>
+    ClaimGrow = 58,
+    ClaimCancel = 59,
+    /// <summary>Name is the name of a new claim. It is shared with the guild, Value is the ClaimRights.</summary>
+    ClaimSave = 60,
+    /// <summary>Get the marker again.</summary>
+    ClaimMark = 61,
+    /// <summary>Receiver is the new name.</summary>
+    ClaimRename = 62,
+    /// <summary>Give the player called Receiver the ClaimRights Value.</summary>
+    ShareClaimWithPlayer = 63
 }
 
 /// <summary>Client to server: the player did something in the window. The server checks everything again.</summary>
@@ -81,6 +110,14 @@ public class GuildRequest
     [ProtoMember(4)] public int TargetId { get; set; }
     [ProtoMember(5)] public int Value { get; set; }
     [ProtoMember(6)] public bool On { get; set; }
+
+    /// <summary>For claims: who or what gets changed, see GuildAction.</summary>
+    [ProtoMember(7)] public string Receiver { get; set; } = "";
+
+    /// <summary>A block, only for the corners of claims.</summary>
+    [ProtoMember(8)] public int X { get; set; }
+    [ProtoMember(9)] public int Y { get; set; }
+    [ProtoMember(10)] public int Z { get; set; }
 }
 
 public enum AllyStatus
@@ -226,6 +263,9 @@ public class GuildState
     /// <summary>Why the player cannot join or found a guild now. Empty if they can.</summary>
     [ProtoMember(11)] public string JoinBlock { get; set; } = "";
     [ProtoMember(12)] public bool NoticesOn { get; set; }
+
+    /// <summary>Only set if the player is a member of the shown guild.</summary>
+    [ProtoMember(13)] public ClaimsState? Claims { get; set; }
 }
 
 /// <summary>Client to server: the player clicked on this place of the map. The server checks if that is allowed.</summary>
@@ -242,7 +282,7 @@ public class GuildPing
 {
     [ProtoMember(1)] public string Name { get; set; } = "";
 
-    /// <summary>Colour of the guild, as an index in GuildColors.</summary>
+    /// <summary>Colour of the guild, as a number of GuildColors.</summary>
     [ProtoMember(2)] public int Color { get; set; }
     [ProtoMember(3)] public double X { get; set; }
     [ProtoMember(4)] public double Z { get; set; }

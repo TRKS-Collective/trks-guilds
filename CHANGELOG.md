@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.3.0
+
+- New: claims in the guild window. In the tab "Claims" you mark an area, name it and share it with your guild or an allied guild, either to use doors and chests or also to build. You can extend claims, show their borders in the world or give them up. The rules and limits of `/land` stay the same, and claims you already have show up there too.
+- New: claims are marked with an item. "New claim" closes the window and gives you the claim marker: left click for one corner, right click for the other, also from afar. A small panel shows the size and what is wrong. Shift + right click opens the window to finish.
+- New: you decide in detail who may do what on your claim: doors, chests, devices, harvest, build. For your guild, from a rank up, for allied guilds, single players or all players.
+- New: your own claims and those shared with your guild are on the map, in the guild colour. A tab of the map hides them.
+- New: whoever leaves the guild keeps their claims, but they are closed for the guild right away. The same happens when an alliance ends. The owner and the leader get a message, also if they were offline, and the owner can share the claim again with one click.
+- New: `/guild land {none|use|build}` shares the claim you stand on with your guild.
+- New: admins can switch off claims for guilds with `Claims`, and only their display on the map with `ClaimsOnMap`.
+- New: mix your own guild colour with sliders or a colour code, next to the ready colours.
+- New: with the new mod TRKS Companions, your guild can give orders to your animal companions too, if you allow it.
+- Changed: because of the claim marker, a new item, **every player needs TRKS Guilds in their own game**, together with TRKS Core.
+- Fixed: the health display can be moved directly. Whenever the mouse pointer is free, for example with your inventory open, drag it with the left mouse button. Before, that only worked while the window "Adjust ..." was open.
+- Changed: when the mouse is on the health display, it gets a frame and a short hint how to move and adjust it.
+
 ## 0.2.0
 
 - Changed: TRKS Guilds now needs [TRKS Core](https://github.com/TRKS-Collective/trks-core), the shared base of all TRKS mods. Put its zip into the same `Mods` folder, on the server and, if you have TRKS Guilds there, in your own game too. Without it the game leaves TRKS Guilds out.

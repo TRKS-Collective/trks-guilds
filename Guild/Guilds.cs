@@ -213,7 +213,8 @@ public class Guilds
     public Answer SetColor(IServerPlayer player, int id, int color)
     {
         if (!May(id, player.PlayerUID, GuildRights.Appearance)) return Fail(player, "guild-notallowed");
-        if (color < 0 || color >= GuildColors.Count) return Fail(player, "guild-failed");
+        if (!GuildColors.Exists(color)) return Fail(player, "guild-failed");
+        if (GuildColors.IsTooDark(color)) return Fail(player, "guild-color-dark");
         store.Find(id)!.Color = color + 1;
         return Done(player, "guild-done-color");
     }
