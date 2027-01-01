@@ -11,6 +11,7 @@
 - New: admins can switch off claims for guilds with `Claims`, and only their display on the map with `ClaimsOnMap`.
 - New: mix your own guild colour with sliders or a colour code, next to the ready colours.
 - New: with the new mod TRKS Companions, your guild can give orders to your animal companions too, if you allow it.
+- New: pings on the map make no sound if you have switched off the sound of pings in TRKS Essentials 0.8.0.
 - Changed: because of the claim marker, a new item, **every player needs TRKS Guilds in their own game**, together with TRKS Core.
 - Fixed: the health display can be moved directly. Whenever the mouse pointer is free, for example with your inventory open, drag it with the left mouse button. Before, that only worked while the window "Adjust ..." was open.
 - Changed: when the mouse is on the health display, it gets a frame and a short hint how to move and adjust it.

@@ -24,6 +24,8 @@ Die Namen deiner Gilde und deiner Verbündeten erscheinen in den Gildenfarben. E
 
 Ab 0.2.0. Klick mit der mittleren Maustaste auf einen Ort der Karte. Alle Mitglieder deiner Gilde, die online sind, sehen dort 8 Sekunden lang eine Markierung mit deinem Namen, auf der Karte und auf der kleinen Karte, egal wie weit weg sie sind. Liegt der Ort außerhalb ihrer Karte, bleibt die Markierung am Rand in der richtigen Richtung. Nach drei Pings hintereinander musst du 10 Sekunden warten. Verbündete und Spieler ohne die Mod sehen sie nicht. Einen Ping in der Welt für alle in der Nähe gibt es in [TRKS Essentials](https://github.com/TRKS-Collective/trks-essentials).
 
+Mit TRKS Essentials ab 0.8.0 kannst du ihren Ton für dich ausschalten: TRKS-Fenster (`Num 0` oder `/trks`), Essentials, „Ton bei Pings“.
+
 ## Grundstücke
 
 Öffne den Reiter „Grundstücke“ und klick auf „Neues Grundstück“. Das Fenster schließt sich und du hast den Markierstab in der Hand. Schau einen Block an, auch einen weit entfernten: Linksklick setzt die erste Ecke, Rechtsklick die gegenüberliegende. Die Fläche leuchtet in der Welt blau, oder rot, wenn etwas nicht passt, und eine kleine Anzeige sagt, wie groß sie ist. Mit einem weiteren Klick verschiebst du eine Ecke. Umschalt + Rechtsklick öffnet das Fenster wieder. Dort wählst du die Höhe, verschiebst einzelne Seiten, gibst einen Namen ein und sagst, was deine Gilde darf. „Grundstück anlegen“ speichert es, und der Markierstab verschwindet. „32 × 32 um mich“ markiert ohne Stab ein Quadrat um dich herum. Der Stab braucht einen freien Platz in der Schnellleiste.
