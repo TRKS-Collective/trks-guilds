@@ -14,6 +14,7 @@
 - New: pings on the map make no sound if you have switched off the sound of pings in TRKS Essentials 0.8.0.
 - Changed: because of the claim marker, a new item, **every player needs TRKS Guilds in their own game**, together with TRKS Core.
 - Fixed: the health display can be moved directly. Whenever the mouse pointer is free, for example with your inventory open, drag it with the left mouse button. Before, that only worked while the window "Adjust ..." was open.
+- Changed: all windows and the health display have the new look of the TRKS mods, soft leather, and every tab says what it is for. The guild window also opens from the shared TRKS window. This needs TRKS Core 0.2.0.
 - Changed: when the mouse is on the health display, it gets a frame and a short hint how to move and adjust it.
 
 ## 0.2.0

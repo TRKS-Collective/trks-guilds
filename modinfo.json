@@ -10,6 +10,6 @@
   "dependencies": {
     "game": "1.23.0-pre.5",
     "survival": "",
-    "trkscore": "0.1.0"
+    "trkscore": "0.2.0"
   }
 }

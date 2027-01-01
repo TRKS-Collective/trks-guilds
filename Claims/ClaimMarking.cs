@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using TrksCore.Internal.Ui;
 using TrksGuilds.Guild;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
@@ -164,9 +165,7 @@ public sealed class ClaimMarking : IDisposable
 public class ClaimMarkPanel : HudElement
 {
     private const double Width = 470;
-    private static readonly double[] GoodColor = GuiStyle.DialogDefaultTextColor, Highlighted = GuiStyle.ActiveButtonTextColor;
-
-    private string shown = "";
+        private string shown = "";
 
     public ClaimMarkPanel(ICoreClientAPI capi) : base(capi)
     {
@@ -199,19 +198,19 @@ public class ClaimMarkPanel : HudElement
 
         void Line(string text, double[] color, int lines = 1)
         {
-            composer.AddStaticText(text, CairoFont.WhiteSmallText().WithColor(color), ElementBounds.Fixed(0, y, Width, lines * line));
+            composer.AddStaticText(text, UiLook.Current.Text.WithColor(color), ElementBounds.Fixed(0, y, Width, lines * line));
             y += lines * line;
         }
 
-        Line(draft.IsNew ? Text("claim-panel-new") : Text("claim-panel-extend", draft.Name == "" ? Text("claim-unnamed") : draft.Name), Highlighted);
+        Line(draft.IsNew ? Text("claim-panel-new") : Text("claim-panel-extend", draft.Name == "" ? Text("claim-unnamed") : draft.Name), UiLook.Current.AccentColor);
         if (!isInHand) Line(Text("claim-panel-hand"), GuiStyle.WarningTextColor);
-        Line(Text(has1 ? "claim-panel-corner1-set" : "claim-panel-corner1"), has1 ? GuiStyle.SuccessTextColor : GoodColor);
-        Line(Text(has2 ? "claim-panel-corner2-set" : "claim-panel-corner2"), has2 ? GuiStyle.SuccessTextColor : GoodColor);
-        Line(Text(has1 && has2 ? "claim-panel-finish" : "claim-panel-cancel"), GoodColor);
+        Line(Text(has1 ? "claim-panel-corner1-set" : "claim-panel-corner1"), has1 ? GuiStyle.SuccessTextColor : UiLook.Current.TextColor);
+        Line(Text(has2 ? "claim-panel-corner2-set" : "claim-panel-corner2"), has2 ? GuiStyle.SuccessTextColor : UiLook.Current.TextColor);
+        Line(Text(has1 && has2 ? "claim-panel-finish" : "claim-panel-cancel"), UiLook.Current.TextColor);
         if (draft.Area is [var x1, var y1, var z1, var x2, var y2, var z2])
         {
             long volume = (long)(x2 - x1) * (y2 - y1) * (z2 - z1);
-            Line(Text("claim-panel-size", x2 - x1, z2 - z1, y2 - y1, ClaimRules.Grouped(volume), ClaimRules.Grouped(draft.FreeVolume)), GoodColor);
+            Line(Text("claim-panel-size", x2 - x1, z2 - z1, y2 - y1, ClaimRules.Grouped(volume), ClaimRules.Grouped(draft.FreeVolume)), UiLook.Current.TextColor);
         }
         if (draft.Problem != "") Line(draft.Problem, GuiStyle.ErrorTextColor, lines: 2);
         SingleComposer = composer.EndChildElements().Compose();

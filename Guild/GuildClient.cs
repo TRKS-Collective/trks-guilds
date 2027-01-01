@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using TrksCore.Internal.Ui;
+using TrksCore.Internal.Window;
 using TrksGuilds.Claims;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
@@ -19,7 +21,7 @@ public class GuildClient : IDisposable
     private IClientNetworkChannel? channel;
     private GuildDialog? dialog;
     private GuildHud? hud;
-    private GuildHudDialog? hudDialog;
+    private UiHudDialog? hudDialog;
     private GuildPings? pings;
     private ClaimMap? claimMap;
     private ClaimMarking? claimMarking;
@@ -57,6 +59,8 @@ public class GuildClient : IDisposable
         // Not P alone: the game uses it for visors and the night vision device.
         api.Input.RegisterHotKey(HotkeyCode, Text("guild-hotkey"), GlKeys.P, HotkeyType.GUIOrOtherControls, ctrlPressed: true);
         api.Input.SetHotKeyHandler(HotkeyCode, OnHotkey);
+
+        TrksWindow.AddButton(api, TrksGuildsModSystem.LangDomain, () => Text("guild-title"), () => Text("guild-window-about"), OpenWindow, () => channel is { Connected: true });
 
         // The game gives a key to the first hotkey that takes it, and some take every press. This event comes before all of them.
         api.Event.KeyDown += OnKeyDown;
@@ -110,7 +114,7 @@ public class GuildClient : IDisposable
     private void AdjustHud()
     {
         dialog?.TryClose();
-        hudDialog ??= new GuildHudDialog(api, Hud);
+        hudDialog ??= new UiHudDialog(api, Hud, "trksguilds-hudlook", () => Text("guild-hud-title"));
         hudDialog.TryOpen();
     }
 
